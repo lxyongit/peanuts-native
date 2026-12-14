@@ -427,7 +427,6 @@ public final class Library {
             t.setVisibility(View.GONE);
             bar.addView(t);
         }
-        bar.addView(UpdateHint.button(a));   // a newer version of the app, where its download is
         return bar;
     }
 
@@ -1732,7 +1731,7 @@ public final class Library {
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
         words.addView(PUi.text(a, "Continue", 11, R.color.bn_accent, 800));
-        TextView n = PUi.text(a, r.name(), 14, R.color.bn_text, 700);
+        TextView n = PUi.literal(a, r.name(), 14, R.color.bn_text, 700);
         n.setSingleLine(true);
         n.setEllipsize(TextUtils.TruncateAt.END);
         n.setMaxWidth(PUi.dp(a, Math.max(220, widthDp() * 2 / 5)));   // a game's whole name where the tabs leave room (220 dp cut the Thor's short)
@@ -1817,7 +1816,7 @@ public final class Library {
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
         words.addView(PUi.text(a, "Continue", 12, R.color.bn_accent, 800));
-        TextView n = PUi.text(a, r.name(), 17, R.color.bn_text, 800);
+        TextView n = PUi.literal(a, r.name(), 17, R.color.bn_text, 800);
         n.setMaxLines(2);
         n.setEllipsize(TextUtils.TruncateAt.END);
         words.addView(n);
@@ -2012,7 +2011,7 @@ public final class Library {
         Sheet.Body wrap = new Sheet.Body(a);
         android.widget.RadioGroup g = new android.widget.RadioGroup(a);
         for (int i = 0; i < LibrarySort.MODES.length; i++) {
-            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            android.widget.RadioButton rb = new UiText.Radio(a);
             rb.setId(View.generateViewId());
             rb.setText(LibrarySort.HINTS[i] == null ? LibrarySort.LABELS[i] : PUi.joined(LibrarySort.LABELS[i], LibrarySort.HINTS[i]));
             rb.setMinHeight(PUi.dp(a, 48));
@@ -2022,7 +2021,7 @@ public final class Library {
         }
         wrap.group(g);
         android.widget.Switch apart = new android.widget.Switch(a);
-        apart.setText("Keep Ready, Build needed and Not supported yet apart");
+        apart.setText(UiText.label(a, "Keep Ready, Build needed and Not supported yet apart"));
         apart.setChecked(PeanutsPrefs.librarySortGrouped(a));
         apart.setMinHeight(PUi.dp(a, 48));
         wrap.group(apart);
@@ -2039,7 +2038,7 @@ public final class Library {
 
     private void findDialog() {
         EditText e = new EditText(a);
-        e.setHint("A game's name");
+        e.setHint(UiText.label(e.getContext(), "A game's name"));
         e.setText(find);
         e.setSingleLine(true);
         e.setSelection(find.length());
@@ -2136,7 +2135,7 @@ public final class Library {
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(PUi.dp(a, cover), PUi.dp(a, cover));
         tp.gravity = Gravity.CENTER_HORIZONTAL;
         paneBox.addView(tile, tp);
-        TextView n = PUi.text(a, k.name, 22, R.color.bn_text, 800);
+        TextView n = PUi.literal(a, k.name, 22, R.color.bn_text, 800);
         n.setMaxLines(3);
         n.setEllipsize(TextUtils.TruncateAt.END);
         PUi.add(paneBox, n, 14);
@@ -2491,7 +2490,7 @@ public final class Library {
         int nameColor = !k.building && r.status() == NO_PROFILE ? R.color.bn_text_2 : R.color.bn_text;
         TextView n = null;
         if (named) {
-            n = PUi.text(a, k.name, 14, nameColor, 600);
+            n = PUi.literal(a, k.name, 14, nameColor, 600);
             n.setMaxLines(2);
             n.setEllipsize(TextUtils.TruncateAt.END);
             n.setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE);
@@ -2569,7 +2568,7 @@ public final class Library {
         LinearLayout words = new LinearLayout(a);
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPadding(PUi.dp(a, 14), 0, PUi.dp(a, 10), 0);
-        TextView n = PUi.text(a, k.name, 16, !k.building && r.status() == NO_PROFILE ? R.color.bn_text_2 : R.color.bn_text, 600);
+        TextView n = PUi.literal(a, k.name, 16, !k.building && r.status() == NO_PROFILE ? R.color.bn_text_2 : R.color.bn_text, 600);
         n.setSingleLine(true);
         n.setEllipsize(TextUtils.TruncateAt.END);
         words.addView(n);
@@ -2851,7 +2850,7 @@ public final class Library {
             keyHint("A", p, primary, k.plays);
             keyHint("Y", q, second, false);
         }
-        TextView n = PUi.text(a, k.name, upright ? 24 : dual ? 18 : 21, R.color.bn_text, 800);
+        TextView n = PUi.literal(a, k.name, upright ? 24 : dual ? 18 : 21, R.color.bn_text, 800);
         n.setMaxLines(upright ? 2 : 1);   // a wide screen's stage keeps its height whatever the name
         n.setEllipsize(TextUtils.TruncateAt.END);
         n.setGravity(along);
@@ -3124,7 +3123,7 @@ public final class Library {
         Sheet.Body wrap = new Sheet.Body(a);
         android.widget.RadioGroup g = new android.widget.RadioGroup(a);
         for (int i = 0; i < HomeViews.COUNT; i++) {
-            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            android.widget.RadioButton rb = new UiText.Radio(a);
             rb.setId(View.generateViewId());
             rb.setText(HomeViews.NAMES[i]);
             rb.setMinHeight(PUi.dp(a, 48));
@@ -3677,7 +3676,7 @@ public final class Library {
                             : btNup && GameSheet.dlcFound(bt) ? " DLC for this game was found. Tap Import again with DLC to add it." : " Add the DLC on the game page's DLC card.")
                     : BuildListener.FILE_DAMAGED.equals(b.code) || BuildListener.NO_KIT.equals(b.code) || BuildListener.VERSION_UNPLAYABLE.equals(b.code) ? ""   // its message says what to do (Compressed.failure, Kits.fetch, PrepareText: the update to add)
                     : BuildListener.FILE_MISSING.equals(b.code) ? " Open the game page to pick the file again."
-                    : BuildListener.WRONG_VERSION.equals(b.code) ? (first.contains("Build anyway") ? "" : " To try it anyway, open the game page and tap Build anyway. Or choose the version it recommends on its Update card.")
+                    : BuildListener.WRONG_VERSION.equals(b.code) ? " " + UiText.label(a, "Choose a tested version or tap Build anyway on the game page.")
                     : BuildListener.INVALID_DUMP.equals(b.code) ? (bt != null && bt.base != null && dev.peanuts.build.VersionFolder.is(bt.base.file) ? ""   // its message says where the files go (GitHub issue #370)
                             : " Details says why. Open the game page to check the files, or dump the game again.")
                     : BuildListener.OUT_OF_SPACE.equals(b.code) ? (first.contains("Free up") || first.contains("Free some") ? "" : " Free up some space, then tap Retry.")   // the packer's own sentence says "Free some space" (PrepareText)

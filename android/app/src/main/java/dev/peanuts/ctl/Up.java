@@ -1,5 +1,7 @@
 package dev.peanuts.ctl;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -139,7 +141,7 @@ final class Up {
     /** The card's first button as it reads now: Pause, Resume, Retry or Start; "" while it is hidden */
     static String panelButton(Object panel) throws ReflectiveOperationException {
         android.widget.Button go = (android.widget.Button) get(panel, "go");
-        return go.getVisibility() == android.view.View.VISIBLE ? str(go.getText()) : "";
+        return go.getVisibility() == android.view.View.VISIBLE ? str(UiText.source(go)) : "";
     }
 
     static boolean panelOffersAnyway(Object panel) throws ReflectiveOperationException {

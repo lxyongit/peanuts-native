@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.content.Context;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
@@ -120,17 +122,17 @@ final class GameUpscaler {
     /** The in-game panel's rows: the upscaler, and FSR's sharpness while FSR 1 is the choice; each applied at once (the same per-game choice as Game settings › Upscaler). A game on the DLSS stand-in gets dlssRows instead */
     static void rows(Context c, String titleId, LinearLayout box) {
         if (Prefs.dlssGame(titleId)) { dlssRows(c, titleId, box); return; }
-        TextView head = new TextView(c);
+        TextView head = new UiText.Label(c);
         head.setText("Upscaler");
         head.setPadding(0, 24, 0, 0);
         box.addView(head);
         RadioGroup g = new RadioGroup(c);
-        for (int i = 0; i < MODES.length; i++) { RadioButton b = new RadioButton(c); b.setText(MODES[i]); b.setId(3100 + i); g.addView(b); if (i == mode(c, titleId)) b.setChecked(true); }
+        for (int i = 0; i < MODES.length; i++) { RadioButton b = new UiText.Radio(c); b.setText(MODES[i]); b.setId(3100 + i); g.addView(b); if (i == mode(c, titleId)) b.setChecked(true); }
         box.addView(g);
-        TextView l = new TextView(c); l.setText("FSR sharpness"); box.addView(l);
+        TextView l = new UiText.Label(c); l.setText("FSR sharpness"); box.addView(l);
         RadioGroup s = new RadioGroup(c);
         s.setOrientation(LinearLayout.HORIZONTAL);
-        for (int i = 0; i < SHARPS.length; i++) { RadioButton b = new RadioButton(c); b.setText(SHARP_NAMES[i]); b.setId(3200 + i); s.addView(b); if (SHARPS[i] == sharp(c, titleId)) b.setChecked(true); }
+        for (int i = 0; i < SHARPS.length; i++) { RadioButton b = new UiText.Radio(c); b.setText(SHARP_NAMES[i]); b.setId(3200 + i); s.addView(b); if (SHARPS[i] == sharp(c, titleId)) b.setChecked(true); }
         s.setOnCheckedChangeListener((gr, id) -> sharp(c, titleId, SHARPS[id - 3200]));
         box.addView(s);
         Runnable shown = () -> { int v = mode(c, titleId) == MODE_FSR ? android.view.View.VISIBLE : android.view.View.GONE; l.setVisibility(v); s.setVisibility(v); };
@@ -140,18 +142,18 @@ final class GameUpscaler {
 
     /** A game on the DLSS stand-in: "Upscaler" (the stand-in's mode) with Motion clarity and Temporal sharpness under GSR 2, the sharpness alone ("FSR sharpness") under FSR 1. Each applied at once */
     private static void dlssRows(Context c, String titleId, LinearLayout box) {
-        TextView head = new TextView(c);
+        TextView head = new UiText.Label(c);
         head.setText("Upscaler");
         head.setPadding(0, 24, 0, 0);
         box.addView(head);
         RadioGroup g = new RadioGroup(c);
-        for (int i = 0; i < DlssTune.MODE_NAMES.length; i++) { RadioButton b = new RadioButton(c); b.setText(DlssTune.MODE_NAMES[i]); b.setId(3300 + i); g.addView(b); if (i == dlssMode(c, titleId)) b.setChecked(true); }
+        for (int i = 0; i < DlssTune.MODE_NAMES.length; i++) { RadioButton b = new UiText.Radio(c); b.setText(DlssTune.MODE_NAMES[i]); b.setId(3300 + i); g.addView(b); if (i == dlssMode(c, titleId)) b.setChecked(true); }
         box.addView(g);
-        TextView clHead = new TextView(c); box.addView(clHead);
+        TextView clHead = new UiText.Label(c); box.addView(clHead);
         android.view.View cl = StepSlider.view(c, "Motion clarity", DlssTune.clarityNames(), clarity(c, titleId), GameSettings.CLARITY_LEFT, GameSettings.CLARITY_RIGHT,
                                                clHead::setText, i -> clarity(c, titleId, i));
         box.addView(cl);
-        TextView shHead = new TextView(c); box.addView(shHead);
+        TextView shHead = new UiText.Label(c); box.addView(shHead);
         android.view.View sh = StepSlider.view(c, DlssTune.sharpTitle(dlssMode(c, titleId)), DlssTune.sharpNames(), dlssSharp(c, titleId), "Softer", "Sharper",
                                                t -> shHead.setText(DlssTune.sharpTitle(dlssMode(c, titleId)) + t.substring(t.indexOf(':'))), i -> dlssSharp(c, titleId, i));
         box.addView(sh);

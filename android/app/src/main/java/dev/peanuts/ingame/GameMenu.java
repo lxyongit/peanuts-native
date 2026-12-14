@@ -1,5 +1,7 @@
 package dev.peanuts.ingame;
 
+import dev.peanuts.ui.UiText;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Outline;
@@ -68,7 +70,8 @@ public final class GameMenu extends FrameLayout {
     private final LinearLayout sheet, list;
     private final ScrollView scroll;
     private final ImageView cover;
-    private final TextView name, version, time, note;
+    private final UiText.Label name;
+    private final TextView version, time, note;
     private final FrameLayout bottom;
     private final List<Item> items = new ArrayList<>();
     private int widthPx;
@@ -93,7 +96,7 @@ public final class GameMenu extends FrameLayout {
         scrim = new View(c);
         scrim.setBackgroundColor(Look.SCRIM);
         scrim.setOnClickListener(v -> close(null));
-        scrim.setContentDescription("Back to the game");
+        scrim.setContentDescription(UiText.label(c, "Back to the game"));
         addView(scrim, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         sheet = new LinearLayout(c);
@@ -175,8 +178,8 @@ public final class GameMenu extends FrameLayout {
         setVisibility(GONE);
     }
 
-    TextView label(Context c, float sp, int color, int style) {
-        TextView t = new TextView(c);
+    UiText.Label label(Context c, float sp, int color, int style) {
+        UiText.Label t = new UiText.Label(c);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * text);
         t.setTextColor(color);
         t.setTypeface(style == Typeface.BOLD ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
@@ -186,7 +189,7 @@ public final class GameMenu extends FrameLayout {
 
     /** The game: its name, its version (null until read) and when this session started (SystemClock.elapsedRealtime, 0 unknown; asked at each opening) */
     public void game(String gameName, String ver, java.util.function.LongSupplier started) {
-        name.setText(gameName == null ? "" : gameName);
+        name.literal(gameName == null ? "" : gameName);
         version(ver);
         startedAt = started == null ? () -> 0 : started;
     }
@@ -249,7 +252,7 @@ public final class GameMenu extends FrameLayout {
             r.addView(ch, cl);
         }
         r.setClickable(true);
-        r.setContentDescription(it.title);
+        r.setContentDescription(t.getText());
         r.setOnClickListener(v -> { pad = false; sel = indexOf(it); paint(); press(it); });
         return r;
     }
@@ -453,7 +456,7 @@ public final class GameMenu extends FrameLayout {
         if (t <= 0) return "";
         long min = (android.os.SystemClock.elapsedRealtime() - t) / 60000;
         if (min < 1) return "Just started";
-        if (min < 60) return "Playing for " + min + " min";
-        return "Playing for " + (min / 60) + " h" + (min % 60 > 0 ? " " + (min % 60) + " min" : "");
+        if (min < 60) return UiText.label(getContext(), "Playing for") + " " + min + " min";
+        return UiText.label(getContext(), "Playing for") + " " + (min / 60) + " h" + (min % 60 > 0 ? " " + (min % 60) + " min" : "");
     }
 }

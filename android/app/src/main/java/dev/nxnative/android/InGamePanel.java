@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
@@ -595,7 +597,7 @@ public final class InGamePanel {
     private static void shareLog(Activity a, String id, String name) {
         dev.peanuts.ui.BuildLogUi.shareLog(a, id, name, null, () -> {
             File log = newestRun(a, id);
-            if (log == null) { android.widget.Toast.makeText(a, "No log of this game yet.", android.widget.Toast.LENGTH_LONG).show(); return; }
+            if (log == null) { dev.peanuts.ui.Toasts.makeText(a, "No log of this game yet.", android.widget.Toast.LENGTH_LONG).show(); return; }
             Uri uri = LogProvider.uri(log);
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_SUBJECT, "nxnative log " + log.getName());
             send.setClipData(ClipData.newRawUri(log.getName(), uri));
@@ -707,7 +709,7 @@ public final class InGamePanel {
             for (int i = box.getChildCount() - 1; i >= 0; i--) {
                 View v = box.getChildAt(i);
                 if (!(v instanceof TextView)) continue;
-                String s = String.valueOf(((TextView) v).getText());
+                String s = String.valueOf(UiText.source(((TextView) v)));
                 if (s.equals("Pause the game") || s.equals("Stop the game") || s.equals("Back to the game") || s.startsWith("The game runs on behind this panel")) box.removeViewAt(i);
                 else if (s.equalsIgnoreCase("Panel")) ((TextView) v).setText("Menu");
                 else if (s.startsWith("Pause when the game comes back") && i > 0) box.addView(head(p, "This game"), i);
@@ -720,7 +722,7 @@ public final class InGamePanel {
                 int i = box.indexOfChild(map);
                 box.removeViewAt(i);
                 View before = i > 0 ? box.getChildAt(i - 1) : null;   // "Next start" with nothing under it
-                if (before instanceof TextView && "Next start".contentEquals(((TextView) before).getText()) && i - 1 == box.getChildCount() - 1) box.removeViewAt(i - 1);
+                if (before instanceof TextView && "Next start".contentEquals(UiText.source(((TextView) before))) && i - 1 == box.getChildCount() - 1) box.removeViewAt(i - 1);
             }
         }
         dev.peanuts.ui.PanelPolish.apply(box);
@@ -739,9 +741,9 @@ public final class InGamePanel {
         int at = box.getChildCount();
         for (int i = 0; i < box.getChildCount(); i++) {
             View v = box.getChildAt(i);
-            if (v instanceof TextView && !(v instanceof android.widget.CompoundButton) && "This game".contentEquals(((TextView) v).getText())) { at = i; break; }
+            if (v instanceof TextView && !(v instanceof android.widget.CompoundButton) && "This game".contentEquals(UiText.source(((TextView) v)))) { at = i; break; }
         }
-        android.widget.CheckBox vib = new android.widget.CheckBox(c), snd = new android.widget.CheckBox(c);
+        android.widget.CheckBox vib = new UiText.Check(c), snd = new UiText.Check(c);
         vib.setText("Vibrate on each step");
         vib.setChecked(dev.peanuts.ui.MenuFeel.haptics(c));
         vib.setOnCheckedChangeListener((b, on) -> { dev.peanuts.ui.MenuFeel.haptics(c, on); if (on) dev.peanuts.ui.MenuFeel.select(b); });
@@ -755,7 +757,7 @@ public final class InGamePanel {
     }
 
     private static TextView head(SidePanel p, String s) {
-        TextView h = new TextView(p.getContext());
+        TextView h = new UiText.Label(p.getContext());
         h.setText(s);
         h.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         h.setTextSize(15);
@@ -980,7 +982,7 @@ public final class InGamePanel {
         int[] ids = new int[names.length];
         for (int i = 0; i < names.length; i++) {
             if (i == dev.peanuts.PeanutsPrefs.LAYOUT_BOTTOM && !second) continue;
-            android.widget.RadioButton b = new android.widget.RadioButton(a);
+            android.widget.RadioButton b = new UiText.Radio(a);
             ids[i] = View.generateViewId();
             b.setId(ids[i]);
             b.setText(names[i]);
@@ -990,7 +992,7 @@ public final class InGamePanel {
         if (now == dev.peanuts.PeanutsPrefs.LAYOUT_BOTTOM && !second) now = dev.peanuts.PeanutsPrefs.LAYOUT_RIGHT;
         g.check(ids[now]);
         box.addView(g);
-        TextView n = new TextView(a);
+        TextView n = new UiText.Label(a);
         n.setText(notes[now]);
         n.setTextSize(12);
         n.setTextColor(android.graphics.Color.LTGRAY);

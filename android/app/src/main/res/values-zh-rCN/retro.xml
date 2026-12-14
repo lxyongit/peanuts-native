@@ -1,0 +1,18 @@
+<resources>
+    <string name="retro_invalid">RetroApp 请求参数无效。</string>
+    <string name="retro_permission">请允许管理所有文件后再继续。</string>
+    <string name="retro_game">传入的文件中没有可运行的游戏。</string>
+    <string name="retro_busy">请先在构建页面查看当前任务，再重试。</string>
+    <string name="retro_preparing">正在准备游戏…</string>
+    <string name="retro_driver">正在配置 GPU 驱动…</string>
+    <string name="retro_install">安装并使用此 GPU 驱动？请仅安装可信来源的驱动。\n\n%1$s</string>
+    <string name="retro_gpu_failed">驱动配置失败，将继续使用当前驱动。</string>
+    <string name="retro_cheats">无法为这个游戏版本导入金手指。</string>
+    <string name="retro_failure">RetroApp 请求失败。</string>
+    <string name="firmware_checking">正在检查本地固件…</string>
+    <string name="firmware_downloading">正在下载固件…</string>
+    <string name="firmware_extracting">正在解压固件…</string>
+    <string name="firmware_installing">正在安装固件…</string>
+    <string name="firmware_failed">固件准备失败。请检查网络和剩余空间后重试，也可在“设置 › 主机”中导入固件。</string>
+    <string name="firmware_retry">重试</string>
+</resources>

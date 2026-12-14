@@ -5,7 +5,7 @@ import android.content.Context;
 import java.io.File;
 
 /**
- * The app's own data root: getExternalFilesDir(null) (/storage/emulated/0/Android/data/&lt;package&gt;/files; the app's private folder when shared storage is not
+ * The app's own data root: the RetroSDK system directory when configured, otherwise getExternalFilesDir(null) (/storage/emulated/0/Android/data/&lt;package&gt;/files; the app's private folder when shared storage is not
  * there), as Eden keeps its user folder. Each app (test, play, release) has its own. It holds:
  * <ul>
  * <li>{@code saves/<title ID>} (and its device save {@code saves/<title ID>_device}): a game's save when no save folder was picked in Folders (Folders.save,
@@ -13,7 +13,7 @@ import java.io.File;
  * <li>{@code packs/<title ID>/}: the pack Prepare makes (pack.tsv, the modules, shaders/v-&lt;V&gt;/), and the one Import pack… puts in (PackZip); Folders.packFor
  *     looks here after a picked pack folder and before the older places beside the game (Pack.find), which keep working</li>
  * </ul>
- * The host gets these as plain paths (DM_SAVE, the pack folder), as before. Android removes the folder with the app; the manifest's hasFragileUserData lets the user
+ * The host gets these as plain paths (DM_SAVE, the pack folder), as before. Android removes the app-specific external folder with the app; the manifest's hasFragileUserData lets the user
  * keep it on uninstall. Save backups stay on shared storage (&lt;Switch2&gt;/save-backups/&lt;id&gt;: Prefs.backupsDir), so they outlive an uninstall either way.
  */
 // PEANUTS: class and pack() made public (was package-private) so dev.peanuts.build.ModdedBuild/Prepare can ask for a modded variant's own pack
@@ -23,12 +23,21 @@ public final class AppStorage {
     private AppStorage() {}
 
     static File root(Context c) {
+        String data = Prefs.of(c).getString("retro_data", null);
+        if (data != null) return new File(data);
         File f = c.getExternalFilesDir(null);
         return f != null ? f : c.getFilesDir();
     }
 
     /** A game's save in app storage, whatever Settings › Library › Saves folder says */
-    static File appSave(Context c, String titleId) { return new File(root(c), "saves/" + titleId); }
+    static File appSave(Context c, String titleId) {
+        String path = "saves/" + titleId;
+        File root = root(c), current = new File(root, path);
+        File previous = c.getExternalFilesDir(null);
+        if (previous == null || previous.equals(root)) return current;
+        // An upgrade must not hide an existing save or a pending restore.
+        return SavesFolder.pick(new File(previous, path), current, false);
+    }
 
     /**
      * A game's default save (no folder picked for it in Folders): {@code <saves folder>/<TITLE ID>} when Settings › Library › Saves folder is set (PEANUTS,

@@ -514,7 +514,7 @@ public final class BuildsPage {
             LinearLayout col = new LinearLayout(a);
             col.setOrientation(LinearLayout.VERTICAL);
             col.setPadding(PUi.dp(a, 12), 0, PUi.dp(a, 8), 0);
-            TextView name = PUi.text(a, i.name(), 15, R.color.bn_text, 600);
+            TextView name = PUi.literal(a, i.name(), 15, R.color.bn_text, 600);
             name.setSingleLine(true);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             col.addView(name);
@@ -789,7 +789,7 @@ public final class BuildsPage {
         List<View> q = new ArrayList<>();
         q.add(PUi.button(a, "Share build log", PUi.Kind.QUIET, Haptics.on(Haptics.Word.TICK, v -> BuildLogUi.shareLog(a, r.titleId, r.name(), null, null))));
         boolean pageThere = false;   // a main button opens the game page already
-        for (View m : main) if (m instanceof TextView && "Open the game page".contentEquals(((TextView) m).getText())) pageThere = true;
+        for (View m : main) if (m instanceof TextView && "Open the game page".contentEquals(UiText.source(((TextView) m)))) pageThere = true;
         if (!inArea && t != null && !pageThere) q.add(PUi.button(a, "Game page", PUi.Kind.QUIET, Haptics.on(Haptics.Word.CLICK, v -> GameSheet.open(a, r.titleId))));
         if (!inArea) q.add(PUi.button(a, "Dismiss", PUi.Kind.QUIET, Haptics.on(Haptics.Word.TICK, v -> { expanded = null; BuildPipeline.dismiss(a, r); })));
         for (int k = 0; k < q.size(); k++) {

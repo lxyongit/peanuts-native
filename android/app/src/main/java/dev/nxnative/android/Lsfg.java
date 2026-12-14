@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -112,7 +114,7 @@ final class Lsfg {
         RadioGroup g = new RadioGroup(c);
         g.setOrientation(LinearLayout.HORIZONTAL);
         for (int i = 0; i < values.length; i++) {
-            RadioButton b = new RadioButton(c);
+            RadioButton b = new UiText.Radio(c);
             b.setText(labels[i]);
             b.setId(1000 + i);
             g.addView(b);
@@ -125,34 +127,34 @@ final class Lsfg {
     /** The settings rows (main screen dialog and the in-game panel); apply runs after each change (in game: Native.frameGenSet). titleId: the game whose own on / off the
      *  switch keeps (the in-game panel), null for Settings'. Returns the status line (null without LSFG in this build) */
     static TextView rows(Context c, LinearLayout box, String status, String titleId, Runnable apply) {
-        TextView head = new TextView(c);
+        TextView head = new UiText.Label(c);
         head.setText("Frame generation (Lossless Scaling, your own Lossless.dll)");
         head.setPadding(0, 24, 0, 0);
         box.addView(head);
-        if (!BuildConfig.NX_LSFG) { TextView t = new TextView(c); t.setText(dev.peanuts.smooth.DevView.panel(c, "Not in this build (built with -PnxLsfg=false)."));   /* PEANUTS: Developer view off: player words */ box.addView(t); return null; }
+        if (!BuildConfig.NX_LSFG) { TextView t = new UiText.Label(c); t.setText(dev.peanuts.smooth.DevView.panel(c, "Not in this build (built with -PnxLsfg=false)."));   /* PEANUTS: Developer view off: player words */ box.addView(t); return null; }
         // The options only where they apply: everything below the switch only with frame generation on; the frames per game frame only with a fixed rate (with a
         // target the multiplier follows the target)
         LinearLayout opts = new LinearLayout(c), fixed = new LinearLayout(c);
         opts.setOrientation(LinearLayout.VERTICAL); fixed.setOrientation(LinearLayout.VERTICAL);
         Runnable vis = () -> { opts.setVisibility(on(c, titleId) ? View.VISIBLE : View.GONE); fixed.setVisibility(target(c) == 0 ? View.VISIBLE : View.GONE); };
-        CheckBox on = new CheckBox(c);
+        CheckBox on = new UiText.Check(c);
         on.setText("Frame generation (LSFG)");
         on.setChecked(on(c, titleId));
         on.setOnCheckedChangeListener((b, v) -> { on(c, titleId, v); vis.run(); apply.run(); });
         box.addView(on);
-        if (titleId != null) { TextView own = new TextView(c); own.setText("On or off is kept for this game. The other choices count for every game."); own.setTextSize(12); box.addView(own); }
-        TextView st = new TextView(c);
+        if (titleId != null) { TextView own = new UiText.Label(c); own.setText("On or off is kept for this game. The other choices count for every game."); own.setTextSize(12); box.addView(own); }
+        TextView st = new UiText.Label(c);
         st.setText(status);
         st.setTextSize(12);
         box.addView(st);
-        TextView l2 = new TextView(c); l2.setText("Target frame rate"); opts.addView(l2);
+        TextView l2 = new UiText.Label(c); l2.setText("Target frame rate"); opts.addView(l2);
         opts.addView(choice(c, TARGETS, target(c), new String[]{"Fixed", "60", "90", "120"}, v -> { prefs(c).edit().putInt("lsfg_target", v).commit(); vis.run(); apply.run(); }));
-        TextView l1 = new TextView(c); l1.setText("Frames per game frame"); fixed.addView(l1);
+        TextView l1 = new UiText.Label(c); l1.setText("Frames per game frame"); fixed.addView(l1);
         fixed.addView(choice(c, MULTS, multiplier(c), new String[]{"2x", "3x", "4x"}, v -> { prefs(c).edit().putInt("lsfg_mult", v).commit(); apply.run(); }));
         opts.addView(fixed);
-        TextView l3 = new TextView(c); l3.setText("Motion estimation resolution (lower is faster)"); opts.addView(l3);
+        TextView l3 = new UiText.Label(c); l3.setText("Motion estimation resolution (lower is faster)"); opts.addView(l3);
         opts.addView(choice(c, FLOWS, flow(c), new String[]{"25%", "50%", "75%", "100%"}, v -> { prefs(c).edit().putInt("lsfg_flow", v).commit(); apply.run(); }));
-        TextView mode = new TextView(c);   // Eden ports only the performance shader set (lossless_dll.h PerformanceShader); the quality set would need its own chain
+        TextView mode = new UiText.Label(c);   // Eden ports only the performance shader set (lossless_dll.h PerformanceShader); the quality set would need its own chain
         mode.setText(dev.peanuts.smooth.DevView.panel(c, "Mode: performance (the only shader set Eden's LSFG uses)"));   // PEANUTS: Developer view off: player words
         mode.setTextSize(12);
         opts.addView(mode);

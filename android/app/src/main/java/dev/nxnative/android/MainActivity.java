@@ -50,7 +50,7 @@ public final class MainActivity extends Activity {
     private LinearLayout gameBox;   // the game cards (refresh)
     private BananaBackgroundView bananas;   // the drifting bananas behind the screen
     private TextView poppedText;   // Settings › About: "Bananas Popped: n" (null when Settings is not shown)
-    private Ui.Setting overlayRow, resRow, capRow, upsRow, sharpRow, drsRow, lsfgRow, gpuRow, updateRow, timeRow;
+    private Ui.Setting overlayRow, resRow, capRow, upsRow, sharpRow, drsRow, lsfgRow, gpuRow, timeRow;
     private boolean resumed, settingsPage;
     private boolean advancedOpen;   // the Advanced page (AdvancedPage) is open over Settings or a game's page
     private String advancedTitleId, advancedName;   // its game (null: Settings' page for every game)
@@ -61,6 +61,19 @@ public final class MainActivity extends Activity {
     private File pendingGame;   // a game folder (or .nup) waiting for its pack folder
     private String pendingId;
     private File pendingPackPick;   // the pack folder the user just picked (remembered in Prefs once it is accepted)
+
+    RetroLaunch retro;
+
+    boolean retroResumed() { return resumed; }
+
+    public void retroSetupFinished() {
+        if (retro != null) retro.setupFinished();
+    }
+
+    @Override protected void onDestroy() {
+        if (retro != null) retro.close();
+        super.onDestroy();
+    }
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -84,12 +97,13 @@ public final class MainActivity extends Activity {
         if (!onHome()) dev.peanuts.ui.PagePlace.restore(saved, pageScroll());   // PEANUTS: made again (a fold, dark mode, Android ended the process): the page where it was (dev.peanuts.ui.PagePlace)
         if (saved == null) { setIntent(gated(getIntent())); fromIntent(getIntent()); if (!dev.peanuts.GameReturn.back(this, getIntent())) dev.peanuts.users.WhoPlaysActivity.appOpened(this, getIntent()); /* PEANUTS: Home made anew by the app's icon while a game runs (GameReturn); else, opened by the icon, "Who's playing?" first with two users or more (dev.peanuts.users) */ }   // start() reads no_pause from getIntent() too
         GpuGl.probe(this, () -> { if (!isFinishing() && settingsGame != null) gameSettingsAgain(); });   // the GPU's name and, before any readiness check, the system driver's facts for the recommendations
-        Updater.onStart(this);   // the release app: a newer release on GitHub opens the update popup (once per process start: not on a resume or a rotation)
+        if (saved != null && saved.containsKey("retro")) fromIntent(saved.getParcelable("retro"));
         dev.peanuts.ctl.Ctl.attach(this);   // PEANUTS: control commands that waited for this screen run now (they come from dev.peanuts.ctl's own queue, never from this intent)
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if (retro != null) out.putParcelable("retro", retro.request);
         out.putBoolean("settings", settingsPage);
         if (settingsGame != null) { out.putString("game_settings", settingsGame.gameDir); out.putString("game_settings_id", settingsGame.titleId); }   // PEANUTS: the title too: a collection's games share one .nup
         if (!onHome()) dev.peanuts.ui.PagePlace.save(out, pageScroll(), advancedOpen);   // PEANUTS: the page's scroll position and focused row (dev.peanuts.ui.PagePlace)
@@ -127,7 +141,7 @@ public final class MainActivity extends Activity {
         if (resumed) onResumeViews();
     }
 
-    private void page(boolean settings) {
+    void page(boolean settings) {
         advancedOpen = false;
         if (settingsPage == settings && settingsGame == null) return;
         boolean backFromGame = !settings && settingsGame != null;
@@ -335,11 +349,8 @@ public final class MainActivity extends Activity {
         content.addView(Ui.header(this, Ui.back(this, v -> page(false)), "Settings", null));
 
         dev.peanuts.ui.LibrarySettings.add(this, content);   // PEANUTS: Settings › Library (folders, keys, fonts, rescan, the companions catalog)
-        // Updates first, so the version and the check are easy to find (Updater: the release app also checks at every fresh start)
-        Ui.add(content, Ui.section(this, "Updates"), 16);
+        Ui.add(content, Ui.section(this, "Help"), 16);
         LinearLayout upd = settingsCard(content);
-        updateRow = new Ui.Setting(this, "🔄", "Check for updates", v -> Updater.checkNow(this)).chevron(this);
-        upd.addView(updateRow.view);
         upd.addView(new Ui.Setting(this, "📖", "Questions and answers", v -> openLink(WIKI_URL)).chevron(this)   // PEANUTS: was "Player wiki" (WIKI_URL)
                 .value("Building, playing, updating and what to try when something fails (opens the browser)").view);   // PEANUTS
 
@@ -473,7 +484,6 @@ public final class MainActivity extends Activity {
     /** The settings rows' current values (after a dialog, on resume) */
     private void refreshSettings() {
         if (overlayRow == null) return;
-        updateRow.value("Peanuts Native " + Updater.version(this) + (Updater.available(this) ? "" : " · release app only"));   // PEANUTS: rebrand
         boolean ov = Prefs.overlay(this);
         if (overlayRow.toggle.isChecked() != ov) overlayRow.toggle.setChecked(ov);
         int n = 0;
@@ -499,6 +509,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        if (RetroLaunch.ACTION.equals(i.getAction())) setIntent(i);
         if (dev.peanuts.GameReturn.back(this, i)) return;   // PEANUTS: the app's icon while a game runs: back to the game, not Home (the launcher's start closed the game's screen above this singleTask root)
         fromIntent(i);
         dev.peanuts.ctl.Ctl.attach(this);   // PEANUTS: as in onCreate
@@ -507,6 +518,12 @@ public final class MainActivity extends Activity {
     /** adb: am start -n dev.nxnative.android/.MainActivity --es game <game folder> [--es pack <pack folder>] [--es save <save folder>] [--ez run true] adds the game without
      *  the pickers (peanuts-docs/development/android/TESTING.md); --es add_game <folder or .nup> takes Add game's own path instead (gamePicked: all of a folder's games added, Prepare asked); save is the save folder Folders would pick for it (test runs of a play or release app keep away from the user's saves/<id>) */
     private void fromIntent(Intent i) {
+        if (RetroLaunch.ACTION.equals(i.getAction())) {
+            if (retro != null) retro.close();
+            retro = new RetroLaunch(this, i);
+            retro.begin();
+            return;
+        }
         i = gated(i);
         ProgramSwitchActivity.Handoff switched = ProgramSwitchActivity.take(i);   // oe::ExecuteProgram: the next program, which ProgramSwitchActivity checked, starts as Play starts a game
         if (switched != null) { startWithDriver(switched.game, switched); return; }
@@ -514,7 +531,6 @@ public final class MainActivity extends Activity {
         Ondevice.fromIntent(this, i);   // --es ondevice_dump <dump folder> [--ez ondevice_start true] (Ondevice)
         dev.peanuts.ui.BuildsPage.fromIntent(this, i);   // PEANUTS: a build's notification opens the Builds page (dev.peanuts.ui.BuildsPage)
         GpuDriver.fromIntent(this, i);   // --es gpu_driver_zip <zip> / --es gpu_driver <name | system>
-        if (!BuildConfig.NX_RELEASE && i.getBooleanExtra("release_page_sample", false)) Updater.popup(this, ReleasePage.sample(this));   // test builds: --ez release_page_sample true shows the release page with a sample body
         PackUi.fromIntent(this, i);   // test app: --es pack_title <id> --es pack_export <folder> | --es pack_import <zip or folder>
         String fg = i.getStringExtra("frontend_game");   // FrontendLaunch: a game it could not start at once
         if (fg != null) { fromFrontend(new File(fg)); return; }
@@ -559,10 +575,10 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         resumed = true;
+        if (retro != null) retro.resume();
         if (gameBox != null && Game.load(this).size() != games.size()) refresh();   // a card FrontendLaunch added while Home was in the background
         onResumeViews();
         Ondevice.resume(this);
-        Updater.resume(this);   // back from "Install unknown apps" with an update download waiting
         dev.peanuts.ui.LibrarySettings.resume(this);   // PEANUTS: back from Android's All files access page: a firmware folder picked before the access is read now (GitHub issue #42)
         ExitWatch.resume(this);
         dev.peanuts.play.PlayMode.renew(this);   // the Nextendo game token renewed in the background, so the next Play reads a fresh one
@@ -678,7 +694,7 @@ public final class MainActivity extends Activity {
         c.setPadding(dp(10), dp(14), dp(10), dp(12));
         TextView tile = Ui.tile(this, g.name, 56);
         c.addView(tile);
-        TextView name = Ui.text(this, g.name, 15, R.color.bn_text, 700);
+        TextView name = Ui.literal(this, g.name, 15, R.color.bn_text, 700);
         // the full name, wrapped over as many lines as it needs (the grid row grows with its tallest tile)
         name.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams np = Ui.fill();
@@ -1421,13 +1437,17 @@ public final class MainActivity extends Activity {
         if (CopyPlan.isCopy(AppStorage.root(this), g.gameDir)) { confirmRemoveCopy(g, save); return; }
         Ui.confirmDanger(this, "Remove " + g.name + "?",
                 "Only the list entry goes. Your dump, its pack and your saves" + (save != null ? " (" + save.getPath() + ")" : "") + " stay on the phone; Add game brings it back.",
-                "Remove", () -> {
-                    List<Game> list = Game.load(this);
-                    list.removeIf(x -> x.gameDir.equals(g.gameDir) && !GameList.otherProgram(x.titleId, g.titleId, g.gameDir));
-                    Game.save(this, list);
-                    PickedNup.forget(this, new File(g.gameDir));   // a .nup used where it is: its read permission goes back (another entry of it keeps it)
-                    refresh();
-                });
+                "Remove", () -> removeEntry(g));
+    }
+
+    void removeEntry(Game g) {
+        synchronized (Game.class) {
+            List<Game> list = Game.load(this);
+            list.removeIf(x -> x.gameDir.equals(g.gameDir) && !GameList.otherProgram(x.titleId, g.titleId, g.gameDir));
+            Game.save(this, list);
+        }
+        PickedNup.forget(this, new File(g.gameDir));   // a .nup used where it is: its read permission goes back (another entry of it keeps it)
+        refresh();
     }
 
     /** A game copied into the app: Remove can take the copy too (it is the app's own, and only Remove can free its space short of uninstalling) */
@@ -1522,23 +1542,36 @@ public final class MainActivity extends Activity {
                 return;
             }
             if (!playAnyway.contains(g.gameDir)) {
-                Ui.explain(this, "Untested game version", b.message + "\n\n" + PrepareText.ANYWAY_WARNING, b.detail + "\nPack: " + g.packDir)
-                        .setPositiveButton("Play anyway", (d, w) -> { playAnyway.add(g.gameDir); launch(g); })
-                        .setNegativeButton("Cancel", null).show();
+                RetroLaunch pending = retro;
+                Runnable cancel = () -> { if (pending != null && pending == retro && pending.matches(g)) pending.finish(); };
+                VersionNotice.play(this, p, gd, b)
+                        .setPositiveButton("Play anyway", (d, w) -> {
+                            if (pending != retro) return;
+                            playAnyway.add(g.gameDir);
+                            launch(g);
+                        })
+                        .setNegativeButton("Cancel", (d, w) -> cancel.run())
+                        .setOnCancelListener(d -> cancel.run()).show();
                 return;
             }
             android.util.Log.w("nxnative", g.titleId + ": Play anyway: " + b.kind + ": " + b.detail);
         }
         // PEANUTS begin: an older app version's shaders that this version's tools upgrade in place (seconds, no game files: dev.peanuts.build.ShaderUpgradeUi)
         // are upgraded first, behind a short wait; then, or when there is nothing to upgrade or the upgrade cannot be made, the launch goes on as before
-        if (dev.peanuts.build.ShaderUpgradeUi.before(this, g.titleId, new File(g.packDir), shaderInputs(g.titleId), true, () -> launchModShaders(g, gd, dump, pickPack))) return;
+        RetroLaunch source = retro;
+        if (dev.peanuts.build.ShaderUpgradeUi.before(this, g.titleId, new File(g.packDir), shaderInputs(g.titleId), true, () -> {
+            if (source == retro) launchModShaders(g, gd, dump, pickPack);
+        })) return;
         launchModShaders(g, gd, dump, pickPack);
     }
 
     /** PEANUTS: the shaders the game's files mods bring, translated first where a mod has none for this app version yet (dev.peanuts.build.ModShadersUi); then launch's end */
     private void launchModShaders(Game g, File gd, boolean dump, Runnable pickPack) {
         if (isFinishing() || isDestroyed()) return;
-        if (dev.peanuts.build.ModShadersUi.before(this, g.titleId, new File(g.packDir), dev.peanuts.build.NspDirect.gameHome(gd), true, () -> launchShaders(g, gd, dump, pickPack))) return;   // PEANUTS: the mods' home (beside direct/ for a direct NSP/XCI game)
+        RetroLaunch source = retro;
+        if (dev.peanuts.build.ModShadersUi.before(this, g.titleId, new File(g.packDir), dev.peanuts.build.NspDirect.gameHome(gd), true, () -> {
+            if (source == retro) launchShaders(g, gd, dump, pickPack);
+        })) return;   // PEANUTS: the mods' home (beside direct/ for a direct NSP/XCI game)
         launchShaders(g, gd, dump, pickPack);
     }
 
@@ -1609,8 +1642,13 @@ public final class MainActivity extends Activity {
     }
 
     private void start(Game g) {
+        if (retro != null && retro.matches(g)) { retro.driver(g); return; }
+        startChecked(g);
+    }
+
+    void startChecked(Game g) {
         // PEANUTS begin: recommend Turnip before a system-driver launch, or warn before a known bad driver build's, each with a one-launch bypass.
-        if (GpuDriver.launchesSystem(this, g.titleId) && Readiness.customDriversFit(Prefs.facts(this, Recommend.SYSTEM))) {   // only where a custom driver can load: a Mali, Xclipse or PowerVR GPU has its system driver alone
+        if ((retro == null || !retro.matches(g)) && GpuDriver.launchesSystem(this, g.titleId) && Readiness.customDriversFit(Prefs.facts(this, Recommend.SYSTEM))) {   // only where a custom driver can load: a Mali, Xclipse or PowerVR GPU has its system driver alone
             new dev.peanuts.ui.Sheet(this).setTitle("Turnip recommended")
                     .setMessage("You're about to play with the system GPU driver. We recommend Turnip for better game compatibility and stability."
                             + (GpuDriver.selected(this, g.titleId) != null ? "\n\nAn extra driver setting is forcing the system driver. Change that setting to use your selected driver." : ""))
@@ -1647,6 +1685,11 @@ public final class MainActivity extends Activity {
     private void startWithDriver(Game g, ProgramSwitchActivity.Handoff switched) {
         Game.touch(this, g);   // the entry played last is the one kept if the list ever holds this game twice
         Intent intent = new Intent(this, GameActivity.class).putExtra("title_id", g.titleId).putExtra("name", g.name).putExtra("game", g.gameDir).putExtra("pack", g.packDir);
+        if (retro != null && retro.matches(g)) {
+            intent.putExtra("retro_run", RetroNetwork.parameters(retro.request));
+            intent.putExtra("frontend", true);
+            retro.close();
+        }
         if (getIntent().getBooleanExtra("no_pause", false) || switched != null && switched.noPause) intent.putExtra("no_pause", true);
         if (getIntent().getBooleanExtra("show_when_locked", false) || switched != null && switched.showWhenLocked) intent.putExtra("show_when_locked", true);   // PEANUTS: a test run over the lock screen (GameActivity, issue #198)
         if (switched != null) {
@@ -1758,8 +1801,8 @@ public final class MainActivity extends Activity {
 
     void error(String msg) { new dev.peanuts.ui.Sheet(this).setMessage(msg).setPositiveButton("OK", null).show(); }
 
-    private static String padPanelLabel(int v) {
-        return PadPanel.OPEN_NAMES[v] + ". By touch: swipe in from the left edge, or the right edge for the quick menu, or Back";   // PEANUTS: the in-game menus (InGamePanel)
+    private String padPanelLabel(int v) {
+        return dev.peanuts.ui.UiText.label(this, PadPanel.OPEN_NAMES[v]) + ". " + dev.peanuts.ui.UiText.label(this, "By touch: swipe in from the left edge, or the right edge for the quick menu, or Back");   // PEANUTS: the in-game menus (InGamePanel)
     }
     /** By Prefs.ROTATION_NAMES' order */
     private static String rotationLabel(int r) {

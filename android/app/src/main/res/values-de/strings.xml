@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">Noch nicht unterstützt</string>
+    <string name="cheats_title">Cheats</string>
+    <string name="cheats_caution">Beim Speichern des Spiels werden auch die durch Cheats geänderten Werte gespeichert.</string>
+    <string name="cheats_on">Die Cheat-Liste findest du im Spielmenü unter „Allgemein“. Geänderte Werte werden im Spielstand gespeichert.</string>
+    <string name="cheats_off">Keine Cheats</string>
+    <string name="cheats_files_title">Cheat-Dateien</string>
+    <string name="cheats_files_note">Die mitgelieferte Datei des Spiels und die für diese Version importierten Dateien im Atmosphère-Format</string>
+    <string name="cheats_shipped">%1$s (in der App enthalten)</string>
+    <string name="cheats_shipped_missing">Bereite das Spiel erneut vor, um die mitgelieferte Cheat-Datei zum Paket hinzuzufügen</string>
+    <string name="cheats_import_file">Cheat-Datei importieren…</string>
+    <string name="cheats_export">Cheats exportieren…</string>
+    <string name="cheats_import_zip">Cheats importieren…</string>
+    <string name="cheats_remove">Entfernen</string>
+    <string name="cheats_imported">%1$s wurde importiert. Die Cheats erscheinen beim nächsten Spielstart im Spielmenü.</string>
+    <string name="cheats_refused">%1$s konnte nicht importiert werden</string>
+    <string name="cheats_zip_done">Cheat-Dateien (%1$d) und ihre Aktivierungseinstellungen wurden importiert.</string>
+    <string name="cheats_exported">Cheats wurden exportiert.</string>
+</resources>

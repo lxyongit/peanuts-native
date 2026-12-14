@@ -28,7 +28,7 @@ import dev.nxnative.android.R;
 /**
  * Settings › About: a Segmented at its top right, Overview, Games, Credits and Licenses.
  * <ul>
- * <li>Overview: the app's badge, its name and version (the build tag below, to copy), what it is, Check for updates, the website, GitHub, the
+ * <li>Overview: the app's badge, its name and version (the build tag below, to copy), what it is, the website, GitHub, the
  *     project's own Forgejo and Questions and answers; beside it Peanuts
  * cracked, the app's own peanut cracked open (CrackedPeanut) over the count.</li>
  * <li>Games: the games this version includes (GameCatalog), a search over them (GameSearch: names, short names, title IDs, a file's name), All, the ones
@@ -47,34 +47,34 @@ final class AboutPage {
     static final String[] TABS = {"Overview", "Games", "Credits", "Licenses"};
     private static int tab, filter;
 
-    /** The About section's page below its top: the tabs and the one picked. update and faq press the App and Help rows' own actions */
-    static void fill(Activity a, LinearLayout col, boolean wide, CharSequence buildTag, Runnable update, Runnable faq) {
+    /** The About section's page below its top: the tabs and the one picked. faq opens the Help action */
+    static void fill(Activity a, LinearLayout col, boolean wide, CharSequence buildTag, Runnable faq) {
         LinearLayout body = new LinearLayout(a);
         body.setOrientation(LinearLayout.VERTICAL);
         PUi.Segmented seg = new PUi.Segmented(a, TABS, tab, i -> {
             tab = i;
             Haptics.play(col, Haptics.Word.CLICK);
-            render(a, body, wide, buildTag, update, faq);
+            render(a, body, wide, buildTag, faq);
             Motion.enterPage(body, 0);
         });
         LinearLayout.LayoutParams sp = wide ? new LinearLayout.LayoutParams(PUi.dp(a, 380), ViewGroup.LayoutParams.WRAP_CONTENT) : PUi.fill();
         if (wide) sp.gravity = Gravity.END;
         PUi.add(col, seg, wide ? 4 : 12, sp);
         PUi.add(col, body, 14);
-        render(a, body, wide, buildTag, update, faq);
+        render(a, body, wide, buildTag, faq);
     }
 
-    private static void render(Activity a, LinearLayout body, boolean wide, CharSequence buildTag, Runnable update, Runnable faq) {
+    private static void render(Activity a, LinearLayout body, boolean wide, CharSequence buildTag, Runnable faq) {
         body.removeAllViews();
         field = null;
         switch (tab) {
             case 1: games(a, body, wide); break;
             case 2: credits(a, body, wide); break;
             case 3: licenses(a, body, wide); break;
-            default: overview(a, body, wide, buildTag, update, faq);
+            default: overview(a, body, wide, buildTag, faq);
         }
         View first = tab == 1 && body.getChildCount() > 1 ? SettingsPage.firstClickable(body.getChildAt(1)) : null;   // Games: the first chip, not the search field (Y goes there)
-        if (first == null) first = SettingsPage.firstClickable(body);   // a controller: right from the sidebar, or down from the tabs, lands here (Overview: Check for updates)
+        if (first == null) first = SettingsPage.firstClickable(body);   // a controller: right from the sidebar, or down from the tabs, lands here (Overview: Website)
         if (first == null) return;
         first.setFocusedByDefault(true);
         if (first.getId() == View.NO_ID) first.setId(View.generateViewId());
@@ -88,7 +88,7 @@ final class AboutPage {
 
     // ---- Overview ----
 
-    private static void overview(Activity a, LinearLayout body, boolean wide, CharSequence buildTag, Runnable update, Runnable faq) {
+    private static void overview(Activity a, LinearLayout body, boolean wide, CharSequence buildTag, Runnable faq) {
         LinearLayout info = new LinearLayout(a);
         info.setOrientation(LinearLayout.VERTICAL);
         LinearLayout top = PUi.row(a);
@@ -110,7 +110,6 @@ final class AboutPage {
         what.setLineSpacing(0, 1.3f);
         PUi.add(info, what, 12);
         Flow buttons = new Flow(a, PUi.dp(a, 8));
-        buttons.addView(PUi.button(a, "Check for updates", PUi.Kind.PRIMARY, v -> update.run()));
         buttons.addView(PUi.button(a, "Website", PUi.Kind.TONAL, v -> open(a, AboutData.SITE)));
         buttons.addView(PUi.button(a, "GitHub", PUi.Kind.TONAL, v -> open(a, AboutData.REPO)));
         buttons.addView(PUi.button(a, "Forgejo", PUi.Kind.TONAL, v -> open(a, AboutData.MIRROR)));
@@ -214,7 +213,7 @@ final class AboutPage {
         glass.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         f.addView(glass, new LinearLayout.LayoutParams(PUi.dp(a, 22), PUi.dp(a, 22)));
         EditText e = new EditText(a);
-        e.setHint("Name, short name or title ID");
+        e.setHint(UiText.label(e.getContext(), "Name, short name or title ID"));
         e.setText(query);
         e.setSelection(query.length());
         e.setSingleLine(true);

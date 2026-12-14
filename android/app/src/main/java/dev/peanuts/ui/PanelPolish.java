@@ -291,7 +291,7 @@ public final class PanelPolish {
         LinearLayout row = new LinearLayout(g.getContext());
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(0, Math.round(6 * dp), 0, 0);
-        TextView name = new TextView(g.getContext()), value = new TextView(g.getContext());
+        TextView name = new UiText.Label(g.getContext()), value = new UiText.Label(g.getContext());
         for (TextView t : new TextView[] {name, value}) { t.setTextSize(TypedValue.COMPLEX_UNIT_PX, label.getTextSize()); t.setTextColor(0xFFE8EAED); t.setSingleLine(true); }
         value.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));

@@ -1,5 +1,7 @@
 package dev.peanuts.users;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -155,7 +157,7 @@ public final class UsersPage {
         c.setClickable(true);
         c.setContentDescription(u.name);
         c.addView(UserFace.box(a, u.name, UserPictures.of(a.getFilesDir(), u.uid, index), 84, 14, true));
-        TextView name = PUi.text(a, u.name, 15, R.color.bn_text, 600);
+        TextView name = PUi.literal(a, u.name, 15, R.color.bn_text, 600);
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         name.setPadding(PUi.dp(a, 4), PUi.dp(a, 6), PUi.dp(a, 4), 0);
@@ -247,7 +249,7 @@ public final class UsersPage {
         LinearLayout text = new LinearLayout(a);
         text.setOrientation(LinearLayout.VERTICAL);
         text.setPadding(PUi.dp(a, 14), 0, PUi.dp(a, 8), 0);
-        TextView name = PUi.text(a, u.name, open ? 18 : 16, R.color.bn_text, 600);
+        TextView name = PUi.literal(a, u.name, open ? 18 : 16, R.color.bn_text, 600);
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         text.addView(name);
@@ -325,7 +327,7 @@ public final class UsersPage {
         who.setOrientation(LinearLayout.VERTICAL);
         who.setGravity(Gravity.CENTER_HORIZONTAL);
         who.addView(UserFace.box(c, u.name, UserPictures.of(a.getFilesDir(), u.uid, users.indexOf(u)), 160, 22, false));
-        TextView name = PUi.text(c, u.name, 26, R.color.bn_text, 800);
+        TextView name = PUi.literal(c, u.name, 26, R.color.bn_text, 800);
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         name.setGravity(Gravity.CENTER);
@@ -446,7 +448,7 @@ public final class UsersPage {
         f.setImeOptions(EditorInfo.IME_ACTION_DONE);
         f.setText(initial);
         f.setSelection(f.getText().length());
-        f.setHint("Name");
+        f.setHint(UiText.label(f.getContext(), "Name"));
         f.setContentDescription("Name");
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
         TextView label = PUi.section(a, "Name");

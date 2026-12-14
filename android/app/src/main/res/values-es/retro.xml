@@ -1,0 +1,18 @@
+<resources>
+    <string name="retro_invalid">Solicitud de RetroApp no válida.</string>
+    <string name="retro_permission">Permite el acceso a todos los archivos para continuar.</string>
+    <string name="retro_game">No se ha encontrado ningún juego compatible en los archivos recibidos.</string>
+    <string name="retro_busy">Revisa la tarea actual en Builds antes de volver a intentarlo.</string>
+    <string name="retro_preparing">Preparando el juego…</string>
+    <string name="retro_driver">Configurando el controlador de GPU…</string>
+    <string name="retro_install">¿Instalar y usar este controlador de GPU? Instala solo controladores de confianza.\n\n%1$s</string>
+    <string name="retro_gpu_failed">Error al configurar el controlador. Se usará el actual.</string>
+    <string name="retro_cheats">No se pudieron importar trucos para esta versión.</string>
+    <string name="retro_failure">Error en la solicitud de RetroApp.</string>
+    <string name="firmware_checking">Comprobando el firmware local…</string>
+    <string name="firmware_downloading">Descargando firmware…</string>
+    <string name="firmware_extracting">Extrayendo firmware…</string>
+    <string name="firmware_installing">Instalando firmware…</string>
+    <string name="firmware_failed">No se pudo preparar el firmware. Comprueba la conexión y el espacio libre. También puedes importarlo en Ajustes › Consola.</string>
+    <string name="firmware_retry">Reintentar</string>
+</resources>

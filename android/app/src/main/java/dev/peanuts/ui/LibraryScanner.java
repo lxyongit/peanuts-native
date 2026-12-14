@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory;
 import android.util.Log;
 
 import dev.peanuts.PeanutsPrefs;
+import dev.peanuts.build.BuildRequest;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -50,7 +51,7 @@ import java.util.regex.Pattern;
  * actually ran, and even fixed would have decompressed assets/pack/tools.zip once per title on the phone for a check that only needs to run once); the
  * check now lives in {@code peanuts/scripts/check-profiles.sh}, a build-time script, zero runtime cost.
  */
-final class LibraryScanner {
+public final class LibraryScanner {
     static final int BASE = 0, UPDATE = 1, DLC = 2;
     enum Status { READY, BUILD, NO_PROFILE }
     /** The sub-states a BUILD title can be in (corrected in review): NOT_IN_APP mirrors NO_PROFILE (kept distinct so a
@@ -125,6 +126,41 @@ final class LibraryScanner {
     private boolean cacheDirty;
 
     LibraryScanner(Context c) { ctx = c.getApplicationContext(); }
+
+    /** A frontend supplies the entire input set. Never walk the parent or guess the game from a filename. */
+    public static BuildRequest fromFiles(Context c, List<String> paths, File destination) throws IOException {
+        LibraryScanner scanner = new LibraryScanner(c);
+        List<Source> sources = new ArrayList<>();
+        for (String path : paths) {
+            File f = new File(path);
+            String name = f.getName().toLowerCase(Locale.ROOT);
+            int dot = name.lastIndexOf('.');
+            if (dot < 0 || !EXT.contains(name.substring(dot))) continue;
+            if (!f.isFile() || !f.canRead()) throw new IOException(f.getName());
+            List<Source> found = scanner.probe(f, false);
+            if (found.isEmpty()) throw new IOException(f.getName());
+            sources.addAll(found);
+        }
+        for (Title t : scanner.group(sources).values()) {
+            if (!PeanutsPrefs.validTitleId(t.titleId)) continue;
+            BuildRequest r = new BuildRequest();
+            r.titleId = t.titleId;
+            r.name = t.base.name.isEmpty() ? Upstream.profiles().getOrDefault(t.titleId, t.titleId) : t.base.name;
+            r.base = t.base.file;
+            r.buildDestination = destination.getPath();
+            if (t.base.needsImport()) {
+                Source newest = null;
+                for (Source u : t.updates)
+                    if (u.needsImport() && (newest == null || u.version > newest.version)) newest = u;
+                if (newest != null && !newest.file.equals(r.base)) r.update = newest.file;
+                for (Source d : t.dlcs)
+                    if (d.needsImport() && !d.file.equals(r.base) && !d.file.equals(r.update) && !r.dlcs.contains(d.file))
+                        r.dlcs.add(d.file);
+            }
+            return r;
+        }
+        return null;
+    }
 
     /** The whole library, titles sorted by name (reads files and the network for names: off the main thread) */
     List<Title> scan() {
@@ -389,7 +425,9 @@ final class LibraryScanner {
     }
 
     /** The titles in a file: a .nup's packages, or an NSP/XCI's probe (cached), or its name's title ID */
-    List<Source> probe(File f) {
+    List<Source> probe(File f) { return probe(f, true); }
+
+    private List<Source> probe(File f, boolean guess) {
         String l = f.getName().toLowerCase(Locale.ROOT);
         if (l.endsWith(".nup")) {
             List<Source> out = new ArrayList<>();
@@ -444,7 +482,7 @@ final class LibraryScanner {
                 out.add(s);
             }
         }
-        if (out.isEmpty()) {   // no importer (or a file it could not read): the name's [title ID], its kind by the low bits
+        if (guess && out.isEmpty()) {   // no importer (or a file it could not read): the name's [title ID], its kind by the low bits
             Matcher m = HEX16.matcher(f.getName());
             if (m.find()) {
                 String id = m.group(1).toUpperCase(Locale.ROOT);

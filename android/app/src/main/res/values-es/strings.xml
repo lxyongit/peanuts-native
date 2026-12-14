@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">Aún no es compatible</string>
+    <string name="cheats_title">Trucos</string>
+    <string name="cheats_caution">Los valores modificados por los trucos se guardan con la partida.</string>
+    <string name="cheats_on">Consulta los trucos en General, en el panel del juego. Los valores modificados se guardan con la partida.</string>
+    <string name="cheats_off">Sin trucos</string>
+    <string name="cheats_files_title">Archivos de trucos</string>
+    <string name="cheats_files_note">El archivo propio del juego y los archivos en formato Atmosphère que importes para esta versión</string>
+    <string name="cheats_shipped">%1$s (incluido en la aplicación)</string>
+    <string name="cheats_shipped_missing">Vuelve a preparar el juego para añadir su archivo de trucos al paquete</string>
+    <string name="cheats_import_file">Importar archivo de trucos…</string>
+    <string name="cheats_export">Exportar trucos…</string>
+    <string name="cheats_import_zip">Importar trucos…</string>
+    <string name="cheats_remove">Quitar</string>
+    <string name="cheats_imported">Se ha importado %1$s. Los trucos aparecerán en el panel la próxima vez que inicies el juego.</string>
+    <string name="cheats_refused">No se ha podido importar %1$s</string>
+    <string name="cheats_zip_done">Se han importado los archivos de trucos (%1$d) y sus ajustes de activación.</string>
+    <string name="cheats_exported">Trucos exportados.</string>
+</resources>

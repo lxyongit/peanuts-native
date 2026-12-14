@@ -1,0 +1,962 @@
+%1$d switch on	%1$d項目オン
+%1$d switches on	%1$d項目オン
+%1$s (from Settings)	%1$s（全体設定）
+%1$s is ready to play	%1$s の準備ができました
+%1$s peanut cracked	割ったピーナッツ %1$s個
+%1$s peanuts cracked	割ったピーナッツ %1$s個
+1 level	1段階
+2 levels	2段階
+3 levels	3段階
+3 seconds	3秒
+3D scene	3Dシーン
+A .zip file	ZIPファイル
+A .zip or a pack folder	ZIPまたはパックフォルダー
+A .zip or a save folder	ZIPまたはセーブフォルダー
+A build with mods is running. The next build starts when it has finished.	MOD付きビルドの完了後に次のビルドを開始します。
+A builder on a computer connected over adb can show on Home what it does for this device and the games it can bring. On, the app leaves what the computer writes unread until you turn it off again. Commands over adb still work.	PCからのビルド情報を無視します。ADBコマンドは使用できます。
+A button of your own that opens the quick menu in a game at once. Home (on the AYN Thor: Back) still opens the game menu, and held the quick menu.	クイックメニュー専用ボタンを設定します。ホーム（AYN Thorは戻る）の操作も使えます。
+A driver zip with its meta.json, from anywhere on the phone.	端末内のmeta.jsonを含むドライバーZIPを選択します。
+A folder	フォルダー
+A folder for frontends such as Cocoon. Each game ready to play gets a small file here, named after the game, that starts it. The app keeps the files current and changes only its own. Open it to turn it off.	プレイ可能なゲームの起動ファイルを作成し、自分で作成したファイルだけを更新します。
+A folder the app looks in for your games: NSP, NSZ, XCI and XCZ files, .nup files and dump folders. Everything inside shows on Home. Open it to remove it from the list; its files stay where they are.	このフォルダーのゲームをホームに表示します。一覧から外してもファイルは残ります。
+A folder with game updates and DLC as NSP or NSZ files, matched to their games by title ID. Open it to remove it from the list; its files stay where they are.	タイトルIDで更新データとDLCを照合します。一覧から外してもファイルは残ります。
+A game file is no longer where it was found.	元の場所にゲームファイルがありません。
+A game is running. The next build starts when you close it.	ゲームを終了すると次のビルドを開始します。
+A game starts and plays without technical details: a peanut and the game's cover instead of log lines, and no notices about graphics work over the game. The parts show under it while it is on. The logs keep every detail.	起動時に表紙を表示し、描画通知を隠します。ログはすべて残ります。
+A game's build kit holds its shader list and fixes. The app downloads it from its releases on GitHub to build the game, and keeps it. Ready ahead, a build starts at once and works without internet. Allow unsigned build kits, off unless you turn it on, also takes kit files no release names, each only after you say yes to it; the project has not checked them.	GitHubのシェーダー一覧と修正を保存してオフラインで使います。未署名キットは未確認で既定では無効です。個別の承認が必要です。
+A game's name	ゲーム名
+A mod kit converts a whole mod, such as CTGP Deluxe, for your version of the game. The app brings mod kits. With downloads on, it looks for newer ones in its releases on GitHub, and an installed mod changes only when you update it in the game's Mods & Cheats.	MODをゲームのバージョンに合わせます。ダウンロード許可時はGitHubでキットを探します。導入済みMODは手動更新です。
+A new build starts only while the phone charges	充電中のみ新しいビルドを開始
+A new build starts only while the phone charges. A build that runs goes on when the phone is unplugged; the next one waits for the charger.	充電中のみ新しいビルドを開始します。外しても実行中の処理は続きます。
+A row's name, a word of what it does or its value. Advanced's switches are found too.	名前、機能、設定値で検索できます。詳細オプションも対象です。
+A short pop-in, not a stutter	一瞬の表示遅れでカクつきを軽減
+ADB control (debug)	ADB制御（デバッグ）
+About	このアプリについて
+Add	追加
+Add a driver	ドライバーを追加
+Add a folder	フォルダーを追加
+Add a game folder first in Settings › Library	設定 › ライブラリでゲームフォルダーを追加してください
+Add another	さらに追加
+Add another update and DLC folder	更新データとDLCのフォルダーを追加
+Add folder	フォルダーを追加
+Add keys	キーを追加
+Add to home screen	ホーム画面に追加
+Add to queue	キューに追加
+Add your firmware	ファームウェアを追加
+Add your keys	キーを追加
+Added	追加済み
+Adds a folder with games, with updates and DLC, for builds, for your saves, with your frontend's pictures, or for a frontend: it asks what is in it, then opens the folder picker. Add several in a row, on the phone and on an SD card.	用途を選び、本体やSDカードから複数のフォルダーを追加できます。
+Adds frames between the game's own	元のフレーム間に追加
+Advanced	詳細設定
+Advanced (for testers)	詳細設定（テスト用）
+Advanced and testing	詳細設定とテスト
+Advanced switches	詳細オプション
+Advanced, tester settings, adb and Developer view	詳細設定、テスト設定、ADB、開発者向け表示
+Advanced: window and 3D scene apart	詳細設定でウィンドウと3Dシーンを個別に調整
+All	すべて
+All %1$d in Advanced	詳細設定の%1$d件をすべて表示
+All games	すべてのゲーム
+All grass and foliage	すべての草木を表示
+All set	設定完了
+Allow access	アクセスを許可
+Allow file access	ファイルへのアクセスを許可
+Allow file access first	先にファイルアクセスを許可してください
+Allow file access: the firmware is read then	ファームウェアを読み込むにはファイルアクセスを許可してください
+Allowed	許可済み
+Already built	ビルド済み
+Also offer a new version on its first day, before it is a full release	正式リリース前の新バージョンを公開初日から案内
+Android opens its page for this app: turn the switch on, then come back here.	Androidの設定画面でスイッチをオンにしてから戻ってください。
+Android places the threads	Androidがスレッドを割り当てる
+Answers to common questions, and what to try when something fails. Opens the browser.	よくある質問と対処法をブラウザーで開きます。
+Anything here can be changed later in Settings.	後で設定から変更できます。
+App	アプリ
+App default	アプリの初期値
+App update	アプリの更新
+Appearance and feedback	外観とフィードバック
+Appearance, feedback, pop-ups and the in-game panel	外観、操作感、通知、ゲーム内パネル
+Applies at the next start.	次回起動時に適用されます。
+Areas	カテゴリー
+Arrange screens	画面を配置
+As in Settings	全体設定に従う
+As it comes	展開不要
+Aspect ratio	アスペクト比
+Audio	オーディオ
+Auto	自動
+Automatic	自動
+Automatic: the game follows the phone's rotation, portrait too	端末に合わせて縦横に自動回転
+Back	戻る
+Back from the background: paused until a tap	復帰時に一時停止し、タップで再開
+Back from the background: runs at once	復帰時にすぐ再開
+Back to the game	ゲームに戻る
+Back up each time the game saves	セーブのたびにバックアップ
+Back up saves	セーブデータをバックアップ
+Back up the save	セーブをバックアップ
+Back up, restore and import	バックアップ、復元、インポート
+Backed up first; the game starts from the beginning	先にバックアップし、ゲームは最初からになります
+Background pipelines	バックグラウンドパイプライン
+Backing up	バックアップ中
+Balanced	バランス
+Base	本編
+Base game	ゲーム本編
+Battery	省電力
+Battery temperature and level	バッテリー温度と残量
+Beta updates	ベータ版の更新
+Both screens, the companion, a TV, rotation, keeping the screen on	2画面、画面連携、テレビ、回転、スリープ防止
+Bottom	下
+Bottom screen	下画面
+Build	ビルド
+Build all	すべてビルド
+Build all that need it	必要なゲームをすべてビルド
+Build anyway	このままビルド
+Build cancelled.	ビルドをキャンセルしました。
+Build finished	ビルド完了
+Build folder	ビルドフォルダー
+Build kits	ビルドキット
+Build log and title ID	ビルドログとタイトルID
+Build needed	ビルドが必要
+Build stopped	ビルド停止
+Build tag	ビルドタグ
+Build with mods finished	MOD付きビルド完了
+Building	ビルド中
+Building %1$s stopped	%1$s のビルドが停止しました
+Building a game	ゲームをビルド中
+Building games	ゲームのビルド
+Builds	ビルド一覧
+Builds and plays uncompressed NSP and XCI files directly without creating a .nup copy. Saves gigabytes of storage, but the original files must stay where they are and your keys must stay in the app at every start. NSZ and XCZ files still import to .nup.	非圧縮のNSPとXCIを直接読み、容量を節約します。元ファイルを移動せず、起動時に必要なキーを残してください。NSZとXCZは.nupに変換します。
+Builds start from 23:00 to 7:00	23時から翌朝7時までにビルドを開始
+Built	ビルド済み
+Busy threads off the small cores	高負荷スレッドを小コアに割り当てない
+Button mapping	ボタン割り当て
+Buttons, touch and controller	ボタン、タッチ、コントローラー
+Buttons, touch controls and the controller	ボタン、タッチ操作、コントローラー
+By touch: swipe in from the left edge, or the right edge for the quick menu, or Back	左端からスワイプまたは戻るボタン。右端からはクイックメニュー
+CPU clock caps	CPUクロック上限
+CRT filter	CRTフィルター
+CRT filter on the bottom screen	下画面のCRTフィルター
+Can this phone run your games?	この端末でゲームが動作するか確認
+Cancel	キャンセル
+Cancel all	すべてキャンセル
+Carousel	カルーセル
+Centre	中央
+Change	変更
+Changed	変更済み
+Changelog	更新履歴
+Charging	充電中
+Cheat files	チートファイル
+Cheats	チート
+Cheats and mods in the quick menu	クイックメニューにチートとMODを表示
+Cheats and mods you added from this device. A cheat works at once in the game, a mod from its next start.	端末から追加したチートはすぐに、MODは次回起動時に反映されます。
+Check for updates	更新を確認
+Checking	確認中
+Checking the game files	ゲームファイルを確認中
+Checking the saved shaders	保存済みシェーダーを確認中
+Checking your games.	ゲームを確認中です。
+Checks	チェック
+Checks for this device, the log, and answers to common questions.	端末チェック、ログ、よくある質問。
+Checks whether this device can run your games: Android, memory, file access, the GPU and its driver, and each game's needs.	Android、メモリ、権限、GPUとドライバーがゲームの要件を満たすか確認します。
+Checks, log and answers	チェック、ログ、よくある質問
+Chinese (Simplified)	中国語（簡体字）
+Chinese (Traditional)	中国語（繁体字）
+Choose	選択
+Choose a tested version or tap Build anyway on the game page.	動作確認済みのバージョンを選ぶか、ゲームページで「このままビルド」をタップしてください。
+Choose another	別のものを選択
+Choose another file	別のファイルを選択
+Choose firmware	ファームウェアを選択
+Choose keys	キーを選択
+Choose prod.keys	prod.keys を選択
+Classic	クラシック
+Classic render passes	従来のレンダーパス
+Clear	クリア
+Clock	時計
+Close	閉じる
+Compact	コンパクト
+Companion	画面連携
+Companion beside the game	ゲームの横に連携画面を表示
+Companion on a TV	テレビに連携画面を表示
+Companion, TV and rotation	画面連携、テレビ、回転
+Configure in %1$s	「%1$s」で設定
+Configured options: %1$s	設定済み %1$s 項目
+Configured options: %1$s (testing)	設定済み %1$s 項目（テスト用）
+Console	本体
+Console mode	本体モード
+Continue	続ける
+Controller: hold − and +	コントローラーの−と＋を長押し
+Controller: in-game panel	パネルを開くボタン
+Controller: press Home	コントローラーのHomeを押す
+Controller: press Home, or hold − and +	コントローラーのHomeを押すか、−と＋を長押し
+Controllers	コントローラー
+Controls	操作
+Converting the game's code	ゲームコードを変換中
+Copy	コピー
+Copy details	詳細をコピー
+Copy to another user	別のユーザーにコピー
+Copying	コピー中
+Cover	パッケージ
+Covers	パッケージ一覧
+Covers and banners from ES-DE, Cocoon and the like	ES-DEやCocoonなどの表紙とバナー
+Credits	クレジット
+Current version: %1$s	現在のバージョン：%1$s
+Custom	カスタム
+Custom setup	カスタム設定
+Custom setup (window and 3D scene set apart)	カスタム（ウィンドウと3Dシーンを個別設定）
+Default	デフォルト
+Default (System)	デフォルト（システム）
+Delete	削除
+Delete %1$s (%2$s)? %3$s will still use its built copy and saves. Future game updates require this file.	%1$s（%2$s）を削除しますか？%3$sはコピーとセーブを引き続き利用できます。更新にはこのファイルが必要です。
+Delete original dumps of games already built	ビルド済みゲームの元のダンプを削除
+Delete save data	セーブデータを削除
+Delete the original dump?	元ファイルを削除しますか？
+Deletes the original dump of a game that is built already. The game keeps playing from its build. Keep the original while a later update may come: an update needs it.	プレイ用コピーを残して元ファイルを削除します。更新する予定があれば元ファイルを残してください。
+Details	詳細
+Details copied	詳細をコピーしました
+Developer	開発者
+Developer view	開発者向け表示
+Diagnostics	診断
+Direct NSP/XCI	NSP/XCI直接読み込み
+Display	表示
+Docked	TVモード
+Docked draws as on a TV, up to 1080p. Handheld draws as on the Switch's own screen, up to 720p, which is lighter. Unset, each game uses its own mode.	TVモードは最大1080p、軽い携帯モードは最大720p。未設定ならゲームの既定値を使います。
+Docked: the TV picture, up to 1080p	TVモード（最大1080p）
+Don't show this again	今後表示しない
+Done	完了
+Draws a test picture for a few seconds, with no game, and says whether the GPU and its driver passed.	ゲームを起動せず数秒の描画でGPUとドライバーを確認します。
+Draws every layer	すべてのレイヤーを描画
+Draws frames between the game's own, for smoother motion with a little more input delay. Needs Lossless.dll.	中間フレームを補い滑らかにしますが、入力遅延が少し増えます。Lossless.dllが必要です。
+Draws repeated meshes as one: less work for the GPU. For testing.	同じメッシュを一括描画してGPU負荷を軽減します。テスト用です。
+Draws the game's picture at a multiple of the size the game asks for. Above 1x is sharper and needs more of the GPU, below 1x is lighter. From the next start.	1倍を超えると鮮明になりGPU負荷が増え、下げると軽くなります。次回起動時に反映します。
+Draws the picture as a CRT shows it: scanlines, and for the CRT looks an aperture-grille mask and a vignette, curved as well. A game can have its own, and the quick menu changes it live.	走査線やグリル、周辺減光、曲面を再現します。ゲーム別設定やクイックメニューで調整できます。
+Draws the same CRT filter look on a game's companion screen on the bottom screen too, live. Android 13 and later; not on the companion beside the game.	Android 13以降で下画面にもCRTを適用します。横並び表示は対象外です。
+Driver	ドライバー
+Driver %2$s skipped %1$d%% of draws. Try another GPU driver in Settings or Game settings.	ドライバー%2$sが描画の%1$d%%を省略しました。設定またはゲーム設定で別のGPUドライバーをお試しください。
+Driver, picture and speed	ドライバー、映像、速度
+Drops to 30 when 60 does not hold	60 fpsを維持できない場合は30 fpsに低下
+Dual-screen companion	2画面連携
+Dual-screen companions	2画面連携
+Dual-screen companions are pages made for one game that show while you play, like its map, items or stats: on a second screen, beside the game or from the in-game menu. Install, update or remove them here, also from a .dsmod.zip file without the internet.	地図やアイテム、統計を別画面、横並び、メニューで表示します。.dsmod.zipでオフライン導入も可能です。
+Dump folder	ダンプフォルダー
+Dutch	オランダ語
+Dynamic rendering	動的レンダリング
+Dynamic resolution	動的解像度
+Each game ready to play gets a small file here that frontends such as Cocoon list and start.	Cocoonなどで使用する起動用ファイル
+Each game's own	ゲームごとの設定
+Each game's own (most: Docked)	ゲームごとの設定（通常はTVモード）
+Each player and the controller on it: its button mapping, the set-up, sticks and rumble. Kept for each controller.	プレイヤーに割り当て、ボタン、スティック、振動をコントローラー別に保存します。
+Empty or Auto writes nothing.	空欄または自動では値を保存しません。
+English (UK)	英語（英国）
+English (US)	英語（米国）
+Enter the value after %1$s=	%1$s= の後の値を入力
+Error	エラー
+Every folder with NSP, NSZ, XCI, XCZ, .nup files or dump folders. Add each place you keep games.	NSP、NSZ、XCI、XCZ、.nupファイルやダンプを含むフォルダーをすべて追加してください。
+Every row you set under Advanced goes back to Auto, for every game.	すべてのゲームの詳細設定を自動に戻します。
+Every switch starts at Auto: nothing is written and the app decides. A change applies at the next start; a line in env.txt or Extra environment wins.	初期値はすべて自動です。値を保存せずアプリに任せます。変更は次回起動時に反映され、env.txt と追加の環境変数が優先されます。
+Every switch the app's host has for this game, by area, with a search. Each starts at Auto.	このゲームの設定を分類別に表示、検索できます。初期値はすべて自動です。
+Every switch the app's host offers, by area, with a search. Each starts at Auto, which writes nothing.	すべての設定を分類別に表示、検索できます。初期値は自動で、値は保存されません。
+Everything about playing this game over the internet: online play with Nextendo, who plays, and why it may be off.	Nextendoのオンラインプレイ、参加者、利用できない理由。
+Experimental	実験的機能
+Export	エクスポート
+Export pack	パックをエクスポート
+Extra environment	追加の環境変数
+Extracting game code	ゲームコードを抽出中
+Extras	その他の機能
+FSR sharpness	FSRの鮮明度
+Failed	失敗
+Faster	速く
+Feel	操作感
+File access	ファイルアクセス
+File access allowed	ファイルアクセス許可済み
+File gone	ファイルなし
+Files	ファイル
+Fill	画面いっぱい
+Find	検索
+Find a game	ゲームを検索
+Finding the shaders	シェーダーを検索中
+Finds leftovers and old files the app no longer needs, and removes the ones you tick. Saves are never listed.	不要なファイルを選んで削除します。セーブは対象外です。
+Finishing graphics setup	グラフィック設定を完了中
+Finishing up	最終処理中
+Firmware	ファームウェア
+Firmware added	ファームウェア追加済み
+Firmware added from %1$s	%1$s からファームウェアを追加しました
+Firmware and keys	ファームウェアとキー
+Firmware later: needed before your first build	初回ビルドまでにファームウェアが必要です
+Firmware needed	ファームウェアが必要です
+Firmware not added	ファームウェア未追加
+Fit	画面に合わせる
+Folder	フォルダー
+Folders	フォルダー
+Folders, builds and space	フォルダー、ビルド、空き容量
+For %1$s only. Enter one KEY=VALUE per line. # starts a comment. These lines override env.txt.	%1$s 専用です。1行に1つずつ KEY=VALUE を入力します。# 以降はコメントです。ここでの指定は env.txt より優先されます。
+For every game. A game's own settings come first.	すべてのゲームに適用されます。個別の設定が優先されます。
+For example Racing	例：レース
+For testing and for adb. Leave these as they are unless you were asked to change one.	テストとADB用です。指示がない限り変更しないでください。
+For testing and troubleshooting.	テストとトラブルシューティング用です。
+For testing and troubleshooting. Each switch starts at Auto.	テストと問題の診断用です。初期値はすべて自動です。
+For testing. Every switch at Auto	テスト用。すべて自動
+Frame generation	フレーム生成
+Frame generation floor	フレーム生成の最低FPS
+Frame rate	フレームレート
+Frame rate and frame time	フレームレートとフレーム時間
+Frame rate cap	フレームレート上限
+Frame time graph and 1% low	フレーム時間グラフと下位1%
+Free up space	空き容量を増やす
+French	フランス語
+French (Canada)	フランス語（カナダ）
+From a backup; the current save is backed up first	現在のセーブをバックアップしてから復元
+From a file	ファイルから
+Frontend	フロントエンド
+Frontend folder	フロントエンドのフォルダー
+Frontend pictures	フロントエンドの画像
+Full	すべて
+Full game speed	等速でプレイ
+Full game speed at low frame rates	低フレームレートでも等速で実行
+Full vegetation	すべての草木を表示
+GPU driver	GPUドライバー
+GPU driver, picture and speed	GPUドライバー、映像、速度
+GPU load, clock and time a frame	GPU負荷、クロック、フレーム時間
+GPU timing	GPUタイミング
+Game	ゲーム
+Game code extracted (direct)	コードを抽出しました（直接読み込み）
+Game default	ゲームの既定値
+Game files	ゲームファイル
+Game files imported	ゲームファイルをインポートしました
+Game files imported earlier	ゲームファイルはインポート済みです
+Game files ready	ゲームファイルの準備完了
+Game files ready (direct)	ゲームファイルの準備完了（直接読み込み）
+Game folder	ゲームフォルダー
+Game folders	ゲームフォルダー
+Game language	ゲームの言語
+Game options	ゲームオプション
+Game owned	ゲームに従う
+Game page	ゲーム詳細
+Game resolution	ゲーム解像度
+Game settings	ゲーム設定
+Game, pack and save folders	ゲーム、パック、セーブのフォルダー
+Game, update and DLC folders, builds, space and play time	ゲーム・更新・DLCのフォルダー、ビルド、容量、プレイ時間
+Games	ゲーム一覧
+Games found	見つかったゲーム
+Games found: %1$d	ゲームが%1$d件見つかりました
+Games take their fonts from it, Miis their parts. The same version as your keys.	ゲームのフォントとMiiのパーツに使用します。キーと同じバージョンを選んでください。
+Games without a companion	連携機能のないゲーム
+General	一般
+German	ドイツ語
+Getting the build kit	ビルドキットを取得中
+Go on anyway	そのまま続ける
+Go to keys	キーの設定へ
+Graphics	グラフィック
+Graphics driver notice	グラフィックドライバーの通知
+Graphics self-test	グラフィックの自己診断
+Grid	グリッド
+Handheld	携帯モード
+Handheld: up to 720p, lighter on the GPU	携帯モード（最大720p、GPU負荷軽減）
+Haptics	触覚フィードバック
+Help	ヘルプ
+Hidden layers off	非表示レイヤーを無効化
+Hidden: a game with Resolution choices shows just those	テスト項目を隠し、ゲームで選べる解像度のみ表示
+Hide	隠す
+Hide Advanced	詳細設定を隠す
+Hide details	詳細を隠す
+Hide notes	メモを隠す
+Hold 60 fps	60 fpsを維持
+Hold 60 fps: never drop to 30, no frame holds	60 fpsを維持し、30 fpsへの低下やフレーム保持を防ぐ
+Hold − and + only (half a second)	−と＋を0.5秒長押しのみ
+Home	ホーム
+Home button only	Homeのみ
+Home view	ホームの表示
+Home view, theme, controls, notifications and audio	ホーム、テーマ、操作、通知、音声
+Home view, theme, haptics, motion, sounds, pop-ups, the in-game panel, updates, Smooth Experience and other apps' sound	ホーム、テーマ、触覚、動き、音、通知、ゲーム内パネル、更新、スムーズな操作、他のアプリの音声
+Home, or hold − and + (half a second)	Homeまたは−と＋を0.5秒長押し
+How Home shows your games: Grid, Row, Compact, Carousel or Covers. The View button on Home switches it too; hold it to choose.	ホームの表示形式を選びます。タップで切り替え、長押しで選択します。
+How a controller opens the in-game menus: pressed, the game menu; held, the quick menu. By touch, swipe in from the left edge for the game menu or from the right edge for the quick menu.	短押しでゲームメニュー、長押しでクイックメニュー。画面の左端または右端からのスワイプでも開けます。
+How far the phone's gyro turns the aim; from the next start	ジャイロによる照準の移動量。次回起動から適用
+How long a pop-up stays before it goes. A warning stays half as long again. With TalkBack on, as long as Android's accessibility timeout asks.	警告は1.5倍の時間表示します。TalkBack使用時はシステム設定に従います。
+How many pop-ups show at the same time. The others wait their turn.	同時表示数を制限し、残りは順番に表示します。
+How strongly FSR sharpens the picture. Higher is crisper and can show hard edges.	FSRの強度を上げると鮮明になりますが、輪郭が強く出る場合があります。
+How the app looks and feels, its pop-ups, its in-game panel, and its updates.	外観、操作感、通知、ゲーム内パネル、更新を設定します。
+How the app looks: its background and its colours, on both screens. Games never change.	両画面の背景と配色を変更します。ゲームには影響しません。
+How the game is drawn and how fast it runs. What is not set here follows Settings.	ゲームの描画と速度を設定します。未設定の項目は全体設定に従います。
+How the game's picture is scaled up to the screen. FSR and SGSR also sharpen it, the plain filters only scale.	FSRとSGSRは拡大と鮮鋭化を行います。通常のフィルターは拡大のみです。
+Ignore PCs	PCを無視
+Import	インポート
+Import pack	パックをインポート
+Import pack is working on the next game. Its build starts when the import has finished.	次のゲームのパックをインポート中です。完了後にビルドを開始します。
+Import pack, home screen shortcut	パックのインポート、ホーム画面への追加
+Import save	セーブデータをインポート
+Importing the game	ゲームをインポート中
+Importing the game files	ゲームファイルをインポート中
+Imports the game files again first	先にゲームを再インポートします
+In game	ゲーム中
+In the app's driver folder.	アプリのドライバーフォルダー内。
+In the game's .nup	ゲームの .nup ファイル内
+In-game panel	ゲーム内パネル
+Included with the game	ゲームに同梱
+Input	入力
+Install	インストール
+Install from file	ファイルからインストール
+Installed	インストール済み
+Installing	インストール中
+Installing the companion	画面連携をインストール中
+Instanced draws	インスタンス描画
+Italian	イタリア語
+Items	表示項目
+Its NCA files, unpacked	展開済みのNCAファイル
+Japanese	日本語
+Join	参加
+Join with code or address	コードかアドレスで参加
+Just now	たった今
+Just started	開始直後
+Keep Ready, Build needed and Not supported yet apart	準備完了、ビルドが必要、未対応のゲームを分けて表示
+Keep playing	ゲームを続ける
+Keep queue position and use the selected files	順番を維持して選択したファイルを使用
+Keep running	実行を続ける
+Keep the screen on while preparing	準備中に画面を消さない
+Keeps texture data in a file instead of compressed memory. Needs gigabytes free.	圧縮メモリの代わりにファイルにテクスチャを保存します。数GBの空きが必要です。
+Keeps the busiest threads off the small cores	高負荷の処理を小コアに割り当てない
+Keeps the game's busiest threads off the small cores of the processor. Faster, and a little warmer.	負荷の高い処理に高速コアを使います。速度と発熱が上がります。
+Keeps the game's busiest threads off the small cores. Faster, and a little warmer.	高負荷スレッドを小コアに割り当てません。高速になりますが発熱が少し増えます。
+Keeps the screen on while Home shows a game being prepared. Some phones stop a job once the screen goes off.	準備中に処理が止まらないよう画面を点灯したままにします。
+Keys	キー
+Keys and firmware	キーとファームウェア
+Keys later: needed before your first build	初回ビルドまでにキーが必要です
+Keys, firmware and folders stay on this device.	キー、ファームウェア、フォルダーは端末内に保持されます。
+Keys, firmware and the clock	キー、ファームウェア、時計
+Korean	韓国語
+Landscape	横向き
+Landscape (fixed)	横向き固定
+Landscape (fixed): the game window keeps one landscape side and never flips	横向きに固定して画面の反転を防ぎます
+Landscape: the game window stays horizontal on a phone	横向き。ゲーム画面を常に横長にします
+Last played	最近遊んだ順
+Later	後で
+Layout	レイアウト
+Layout, when it shows, size, opacity and vibration	配置、表示条件、サイズ、不透明度、振動
+Learn shaders while playing	プレイ中にシェーダーを記録
+Left	左
+Less CPU a pass on Qualcomm's driver	QualcommドライバーでパスごとのCPU負荷を軽減
+Less grass and foliage, less GPU work	草木を減らしてGPU負荷を軽減
+Less than a minute	1分未満
+Lets a game draw smaller while a scene is heavy, so its frame rate holds.	負荷の高い場面で解像度を下げ、フレームレートを安定させます。
+Lets adb commands add games, start Prepare and install GPU drivers. Off: only you, in the app	ADBでゲームの追加と準備、GPUドライバーのインストールを許可します。オフではアプリ内のみ
+Lets adb commands add games, start Prepare and install GPU drivers. Turn it on only while you use adb.	ADBでゲーム追加、準備開始、GPUドライバーのインストールを許可します。ADB使用時のみオンにしてください。
+Lets games find your amiibo on Peanuts' own stand, no figure or keys needed. Off, a game finds no amiibo, as before. A game's own amiibo switch in its Game options comes first. From the next start.	フィギュアやキーなしで仮想amiiboを使います。次回起動からゲーム別設定が優先されます。
+Library	ライブラリ
+Licenses	ライセンス
+Lines for the game's environment, for testers.	テスト用のゲーム環境変数です。
+Lines: %1$d	%1$d 行
+Link Play	通信プレイ
+Load NSP / XCI directly	NSP / XCI を直接読み込む
+Loading	読み込み中
+Loading keys	キーを読み込み中
+Look	外観
+Look, feel and updates	外観、操作感、更新
+Looking for your games	ゲームを検索中
+Looking up the dual-screen companion	2画面連携を検索中
+Made when first drawn: may stutter	初回描画時に作成するためカクつく場合があります
+Make Miis of your own. Games that ask for a Mii list them as the console's.	対応ゲームで使うMiiを作成します。
+Make a Games folder	Gamesフォルダーを作成
+Make default	既定にする
+Make your own Miis for games	ゲーム用に自分のMiiを作成
+Makes the game from your files: the base, its update and DLC, where it goes and how long it takes.	本編、更新データ、DLCからゲームをビルドし、保存先と所要時間を確認します。
+Makes the game's pipelines in the background: a short pop-in instead of a stutter.	バックグラウンドでパイプラインを作成してカクつきを抑えます。一部の表示が遅れる場合があります。
+Making shaders for this phone	この端末用のシェーダーを作成中
+Match main screen brightness	主画面と明るさを合わせる
+Matched to their games by title ID	タイトルIDで自動照合
+Max	最大
+Measured from free memory	空きメモリから計算
+Memory	メモリ
+Memory pressure guard	メモリ負荷対策
+Memory: the game's and the phone's	ゲームと端末のメモリ
+Menu	メニュー
+Menu settings	メニュー設定
+Menu sounds	メニュー効果音
+Menu: swipe in from the right edge, or press Back	右端からスワイプするか、戻るボタンでメニューを開きます
+Menus and text follow the window. Sizes marked about are estimates. The 3D pictures are made from your game files when the game is prepared.	メニューと文字はウィンドウに合わせて変わります。「約」のサイズは目安です。3D映像はゲーム準備時にファイルから生成されます。
+Mesh prepass workaround	メッシュのプリパス対策
+Miis	Mii
+Minimal	最小
+Missing	見つかりません
+Mod kits	MODキット
+Mods	MOD
+Mods & Cheats	MODとチート
+Mods tab	MODタブ
+More	その他
+Most hours first	プレイ時間が長い順
+Most recent first	最近遊んだものから
+Motion	アニメーション
+Motion clarity	動きの鮮明さ
+Motion sensitivity	モーション感度
+NSP, NSZ, XCI, XCZ, .nup files and dump folders	NSP、NSZ、XCI、XCZ、.nup とダンプフォルダー
+Name	名前
+Name A–Z	名前 A–Z
+Name, short name or title ID	名前、略称、タイトルID
+Needed for	必要な用途
+Needed once, before the first build	初回ビルド前に一度だけ必要です
+Needs Bottom screen on.	下画面をオンにしてください。
+Needs no game	ゲーム不要
+Never drops to 30; less even under 60	30 fpsに固定せず、60 fps未満では滑らかさが低下
+New builds start only from 23:00 to 7:00. A build that runs at 7:00 goes on; the next one waits for the night. On Android 14 and newer it asks once for Alarms & reminders, so the builds start on time.	23時から翌7時の間だけ開始します。実行中は継続します。Android 14以降はアラームとリマインダーの許可が必要です。
+Newest in the library first	新しく追加したものから
+Next	次へ
+Next start	次回起動時
+No	いいえ
+No base game found	ゲーム本編が見つかりません
+No complete version was found. Check the game files and the update.	完全なバージョンが見つかりません。ゲーム本編と更新データを確認してください。
+No dual-screen companion chosen	2画面連携の選択なし
+No log of this game yet.	このゲームのログはまだありません。
+No rumble	振動なし
+No save yet	セーブなし
+No space left	空き容量がありません
+No update	更新データなし
+None	なし
+None found	見つかりません
+Normal	標準
+Normal speed when the frame rate drops	フレームレート低下時も等速
+Not a prod.keys. Nothing was changed.	無効なprod.keysです。変更はありません。
+Not a value this row takes	この設定には使えない値です
+Not added yet	未追加
+Not allowed yet	未許可
+Not backed up	未バックアップ
+Not built yet	未ビルド
+Not enough space. What it made so far is kept.	容量不足です。これまでの処理結果は保持されます。
+Not in a local room	ローカルルーム未参加
+Not installed	未インストール
+Not now	今はしない
+Not played	未プレイ
+Not read. Pick your own console's firmware, the same version as your keys	読み込めません。キーと同じバージョンの本体ファームウェアを選んでください
+Not set	未設定
+Not supported yet	現在は未対応
+Notes	メモ
+Nothing matches.	該当する項目がありません。
+Nothing matches. Try another word, or a word of what the setting does.	該当する設定がありません。別の言葉や機能名で検索してください。
+Nothing matches. Turn on Developer to search every switch.	結果がありません。「開発者」をオンにするとすべての項目を検索できます。
+Nothing to free: no built game still has its original game files in your folders (or the library is still scanning).	削除できる元ファイルがないか、ライブラリを検索中です。
+Nothing to set here.	設定できる項目はありません。
+Nothing to set here. Experimental shows the rest.	設定できる項目がありません。「実験的機能」をオンにするとさらに表示されます。
+Now	現在
+OK	OK
+Off	オフ
+Off, starting a game pauses music or a video, as most games do. On, they keep playing beside the game, a video in picture-in-picture too, and a phone call still pauses the game's sound. From the next game start.	次回起動から音楽や動画を同時再生できます。通話中はゲーム音が止まります。
+Off. Tap for soft sounds on each step, choice and Play, here and in the in-game menus.	オフ。タップでアプリとゲーム内メニューの移動、選択、起動時に効果音を鳴らします。
+Off. Tap to follow the system's touch feedback setting again.	オフ。タップするとシステムの触覚設定に戻ります。
+Off: a second screen shows Android's own launcher while you are here. Tap to turn it on.	別画面にAndroidのホームを表示。タップで有効にします。
+Off: games start on this screen, the companion is on the other one. Tap to swap, for a clip-on top screen. Takes effect at the next game start.	ここにゲーム、別画面に連携画面を表示。外付け上画面を使う場合はタップで次回起動時に入れ替えます。
+Off: imports into a .nup copy	オフ。.nupコピーにインポートします
+Off: no messages for testers, and the in-game menu in plain words. The log keeps them. Tap to show them.	テスト用表示を隠し、メニューを簡潔にします。詳細はログに残ります。タップで表示します。
+Off: starting a game pauses music or a video.	オフ。ゲーム起動時に音楽や動画を一時停止します。
+Off: the companion stays on this device.	連携画面をこの端末に表示します。
+Off: the game keeps the whole screen; Companion in the in-game menu opens the companion over it.	ゲームを全画面表示します。メニューの「画面連携」で重ねて表示できます。
+On	オン
+On a device with a second screen: the game you are on, with Play and its page, while you are in the app. Off leaves that screen to Android.	下画面にゲームと起動ボタンを表示します。オフではAndroidに任せます。
+On a device with one screen, while a controller is connected, the game and its companion share the screen: the game at the left or on top, the companion beside it. Arrange screens in the in-game menu moves and resizes them. Without a controller the touch controls need the whole screen, so the game keeps it.	コントローラー接続時は画面を分割し、メニューで配置できます。タッチ操作時は全画面です。
+On this device	この端末上
+On this phone	この端末
+On with Qualcomm's driver when its mesh shaders are on, else off	Qualcommドライバーでメッシュシェーダーが有効な場合のみオン
+On-screen controller	画面上のコントローラー
+On-screen controls	画面上の操作
+On: a second screen shows the game you are on, with Play and its page. Tap to leave that screen to Android.	別画面にゲーム詳細とプレイボタンを表示。タップでAndroidに戻します。
+On: games start on the other screen, the companion is on this one. Tap to swap back. Takes effect at the next game start.	別画面にゲーム、ここに連携画面を表示。タップで次回起動時に元に戻します。
+On: messages for testers and the in-game menu's tool words show. Tap to turn them off.	テスト用メッセージと専門用語を表示。タップで非表示にします。
+On: music or a video keeps playing beside the game.	オン。ゲーム中も音楽や動画を再生します。
+On: no .nup copy for NSP and XCI	オン。NSPとXCIの.nupコピーを作成しません
+On: soft sounds for each step, choice and Play. Silent when Android's touch sounds are off or the phone is on silent.	移動、選択、起動時に小さな効果音を鳴らします。端末が消音中またはタッチ音オフの場合は鳴りません。
+On: the texture cache shrinks when Android stalls on memory	オン。メモリ負荷でAndroidが停滞するとキャッシュを縮小
+On: while you play on this device, a connected TV or monitor shows the companion.	この端末でプレイ中、テレビやモニターに連携画面を表示します。
+On: with a controller connected, the game shares this screen with its companion. Arrange screens in the in-game menu moves them.	コントローラー接続時にゲームと連携画面を並べます。ゲーム内の「画面を配置」で移動できます。
+One .zip, into a folder you pick	選んだフォルダーに1つのZIPを保存
+One draw per mesh	メッシュごとに描画
+One folder for every game's save, each in a folder named after its title ID, so a sync app such as Syncthing or a save editor can reach them, and they stay when the app is uninstalled. Setting it copies your saves there, and a game with a different save in each place asks which one to keep; nothing is deleted. A game with its own save folder keeps that one. Open it to pick another or turn it off.	ゲームIDごとにセーブをコピーし、アンインストール後も保持します。競合時は使うデータを選べます。個別設定は優先されます。
+One game's folders: where its game files, its pack and its saves are. With more than one game, it asks which game first.	選択したゲームのファイル、パック、セーブの場所を確認します。
+One menu at the right	右側に1つのメニュー
+Only while charging	充電中のみ
+Only while charging is on	充電中のみ有効
+Only while charging is on. The next build starts when the phone charges.	「充電中のみ」が有効です。充電を開始すると次のビルドが始まります。
+Open	開く
+Open Builds	ビルド一覧を開く
+Open settings	設定を開く
+Open the game page	ゲーム詳細を開く
+Open the in-game panel with a controller	コントローラーでゲーム内パネルを開く
+Optional	任意
+Optional update	任意の更新
+Overlay	オーバーレイ
+Overnight	夜間のみ
+Overnight is on. The next build starts at 23:00.	夜間のみの設定です。次のビルドは23:00に始まります。
+Overrides global settings for %1$s only. Auto writes nothing. Changes apply at the next start.	%1$s 専用で全体設定より優先されます。自動では値を保存しません。変更は次回起動時に有効になります。
+Overview	概要
+Pack	パック
+Pack, folders and shortcut	パック、フォルダー、ショートカット
+Packing	パッケージ化
+Panel	パネル
+Part of Smooth Experience: no notice when the graphics driver left out parts of the picture.	ドライバーによる描画漏れの通知を隠します。
+Part of Smooth Experience: no notice while a game makes graphics in the background. On a first run parts of the picture may be missing for a moment.	描画準備の通知を隠します。初回は一部が一時的に表示されない場合があります。
+Part of Smooth Experience: the game's cover and a peanut instead of log lines, until the game shows.	起動中は表紙とピーナッツを表示します。
+Pause	一時停止
+Pause on return	復帰時に一時停止
+Pause the game	ゲームを一時停止
+Pause when the game comes back from the background	バックグラウンドから戻ったら一時停止
+Paused	一時停止中
+Per segment	区間ごと
+Per segment: the game's timestamps see the real GPU time, so its dynamic resolution can adapt. Per submission: one time for the whole submission (the older behaviour). A DM_NVN_GPU_TS line in env.txt wins.	区間ごとでは実際のGPU処理時間に応じて解像度を調整できます。送信ごとでは従来どおり送信全体で1つの時刻を使います。env.txt の DM_NVN_GPU_TS が優先されます。
+Per submission	送信ごと
+Performance	性能
+Phone's language	端末の言語
+Pick a build folder	ビルドフォルダーを選択
+Pick a file…	ファイルを選択…
+Pick a folder with updates or DLC	更新データまたはDLCのフォルダーを選択
+Pick a folder with your games	ゲームフォルダーを選択
+Pick a folder your frontend lists games from	フロントエンドが検索するフォルダーを選択
+Pick a zip file	ZIPファイルを選択
+Pick another	別のフォルダーを選択
+Pick the file again first	ファイルを選び直してください
+Pick the folder for your saves	セーブフォルダーを選択
+Pick your firmware folder	ファームウェアフォルダーを選択
+Pick your firmware zip	ファームウェアのZIPを選択
+Pick your frontend's downloaded_media folder	フロントエンドのdownloaded_mediaを選択
+Pick your prod.keys	prod.keys ファイルを選択
+Picture	映像
+Pill	カプセル
+Place in games	ゲーム中の位置
+Play	プレイ
+Play anyway	このままプレイ
+Play on the TV is on: the game goes to the TV, its companion stays on this device.	ゲームはテレビ、連携画面はこの端末に表示します。
+Play on the TV: a game starts full screen on a TV or monitor. Tap to follow the system.	テレビまたはモニターで全画面起動します。タップでシステム設定に戻ります。
+Play time	プレイ時間
+Play with other apps' sound	他のアプリの音声を許可
+Played	プレイ済み時間
+Played today	今日プレイ
+Played yesterday	昨日プレイ
+Player 1	プレイヤー1
+Players	プレイヤー
+Playing	プレイ中
+Playing for	プレイ時間
+Plays your own Switch games natively on this device.	この端末でお持ちのSwitchゲームをネイティブ実行します。
+Polish	ポーランド語
+Pop-up size	ポップアップのサイズ
+Pop-up sound	通知音
+Pop-up time	表示時間
+Pop-ups	ポップアップ
+Pop-ups at once	同時表示数
+Portrait	縦向き
+Portuguese	ポルトガル語
+Portuguese (Brazil)	ポルトガル語（ブラジル）
+Position	位置
+Power draw (W)	消費電力（W）
+Prepare	準備
+Prepare again	再準備
+Preparing	準備中
+Preparing graphics notice	グラフィック準備の通知
+Preparing graphics. Pipelines left: %1$d. Parts of the picture may be missing on first run.	グラフィックを準備中（残り%1$dパイプライン）。初回起動時は一部の映像が一時的に欠けることがあります。
+Preset	プリセット
+Put the missing NSP/XCI file back first	NSP/XCIを元の場所に戻してください
+Questions and answers	よくある質問
+Questions and logs	よくある質問とログ
+Queued	待機中
+Quick menu	クイックメニュー
+Quick menu button	クイックメニューボタン
+RAM saver	メモリ節約
+Range: %1$s–%2$s	範囲 %1$s～%2$s
+Readiness check	動作環境チェック
+Readiness check, self-test, log and answers	動作環境、自己診断、ログ、よくある質問
+Reading	読み込み中
+Reading the firmware	ファームウェア読み込み中
+Reading the game files	ゲームファイルを読み込み中
+Reading the update you picked	選択した更新を読み込み中
+Reads the folders again	フォルダーを再読み込み
+Reads the folders again, for games you added or removed while the app was open.	フォルダーを再検索してゲームの追加や削除を反映します。
+Reads your NSP/XCI files directly, no .nup copy	.nupを作らずNSP/XCIを直接読み込みます
+Ready	準備完了
+Rebuild	再ビルド
+Rebuild, import again	再ビルド、再インポート
+Recently added	追加日順
+Recommended	推奨
+Recommended for this phone	この端末の推奨設定
+Reduced: fades and progress only. Tap to follow the system's animation setting again.	フェードと進捗のみ。タップでシステムのアニメーション設定に戻ります。
+Refresh	再読み込み
+Remove	削除
+Remove driver	ドライバーを削除
+Remove from queue	キューから削除
+Remove leftovers and old files; never saves	セーブを残して古いファイルや不要なデータを削除
+Render passes as before dynamic rendering: less work on the CPU with Qualcomm's driver. For testing.	従来のレンダーパスを使用し、QualcommドライバーのCPU負荷を軽減します。テスト用です。
+Repeated meshes drawn as one	同じメッシュをまとめて描画
+Rescan	再スキャン
+Reset	リセット
+Reset all	すべてリセット
+Reset all advanced options for %1$s to Auto?	%1$s の詳細設定をすべて自動に戻しますか？
+Reset to defaults	初期設定に戻す
+Resolution	解像度
+Resolution scale	解像度倍率
+Restore saves	セーブデータを復元
+Resume	再開
+Retry	再試行
+Reverse	逆向き
+Reverse landscape (fixed)	逆横向き固定
+Reverse landscape (fixed): the game window keeps the other landscape side and never flips	逆の横向きに固定して画面の反転を防ぎます
+Right	右
+Room code or address	ルームコードまたはアドレス
+Row	横一列
+Rumble	振動
+Rumble (the game's vibration)	コントローラーの振動
+Rumble off	振動オフ
+Rumble on	振動オン
+Rumble, buttons and motion for this game. What is not set here follows Settings.	振動、ボタン、モーションを設定します。未設定の項目は全体設定に従います。
+Russian	ロシア語
+Save	保存
+Save guard	セーブ保護
+Saves	セーブデータ
+Saves folder	セーブフォルダー
+Saving the shaders	シェーダーを保存中
+Screen rotation	画面の回転
+Screens	画面
+Search	検索
+Search a name, a symptom or DM_...	名前、症状、DM_ で検索
+Search all amiibo	すべてのamiiboを検索
+Search every setting	すべての設定を検索
+Search every switch; each starts at Auto	すべての設定を検索。初期値は自動
+Search finds more switches.	検索でほかの設定も見つかります。
+Search settings	設定を検索
+Second screen	セカンド画面
+Sends the newest log of a game run or of a build, for a bug report.	不具合報告用に最新の実行またはビルドログを共有します。
+Session report	セッションレポート
+Set the window and 3D scene separately	ウィンドウと3Dシーンの解像度を個別に設定
+Set up	セットアップ
+Setting up Peanuts Native	Peanuts Native を設定中
+Settings	設定
+Shader update	シェーダーの更新
+Shader update available	シェーダーを更新できます
+Share	共有
+Share build log	ビルドログを共有
+Share log	ログを共有
+Share log sends what happened, so it can be looked into.	「ログを共有」で問題の調査に必要な記録を送れます。
+Share log, title ID and folders	ログの共有、タイトルID、フォルダー
+Sharpness	鮮明度
+Short messages over the game and in the app, like when the second screen hides or comes back. Off shows none.	アプリとゲーム内で短い通知を表示します。
+Show	表示
+Show %1$d	%1$d件表示
+Show Advanced	詳細設定を表示
+Show details	詳細を表示
+Show older releases	以前のバージョンを表示
+Show the overlay over the game	ゲーム上に情報を表示
+Showing the rows made for testing: Advanced resolution, Upscaler and Dynamic resolution	詳細解像度、アップスケーラー、動的解像度のテスト設定を表示
+Shows the frame rate and other values over the game. Tap the row to pick what it shows.	タップしてゲームに重ねるFPSなどの項目を選びます。
+Shows the messages only testers need, such as an unknown switch or an ignored adb command, and the in-game menu's tool words. Off, those messages go to the log only and the in-game menu says it in plain words. On for an app installed before this version, off for a new one.	不明な設定や無視したADBコマンドなどのテスト情報と専門用語を表示します。オフではログだけに記録し、メニューは平易な表現になります。旧版からの更新ではオン、新規インストールではオフです。
+Shows the rows made for testing in a game's settings: advanced resolution, Upscaler and Dynamic resolution.	ゲーム設定にテスト用の詳細解像度、アップスケーラー、動的解像度を表示します。
+Size	サイズ
+Skip	スキップ
+Skips layers drawn over later	後から隠れるレイヤーを省略
+Slower	遅く
+Slows down with the frame rate	フレームレートに合わせて減速
+Smooth Experience	スムーズな操作
+SoC temperature (hottest CPU / GPU zone)	SoC温度（CPU・GPUの最高温度）
+Soft sounds for each step, choice and Play, in the app and in the in-game menus. Silent when Android's touch sounds are off or the phone is on silent.	メニュー操作音を鳴らします。マナーモードやタッチ音オフでは鳴りません。
+Soft texture levels	省略するテクスチャレベル数
+Soft textures	テクスチャの精度を下げる
+Sort	並べ替え
+Sounds	効果音
+Space	空き容量
+Spanish (Latin America)	スペイン語（中南米）
+Spanish (Spain)	スペイン語（スペイン）
+Speed	速度
+Start	開始
+Start anyway	このまま起動
+Start screen	起動画面
+Starting	起動中
+Starts games on the other screen and the companion on this one, for a clip-on top screen. From the next game start.	次回起動からゲームと連携画面を入れ替えます。
+Stats	統計
+Step %1$d of %2$d	ステップ %1$d / %2$d
+Stop	停止
+Stop the game	ゲームを終了
+Stop the game?	ゲームを終了しますか？
+Stopped	停止
+Stopped by you	手動で停止
+Stopped: untested game version	ビルド停止：未検証のゲームバージョン
+Storage	ストレージ
+Stretch	引き伸ばす
+Style	スタイル
+Supported	対応済み
+Supported, slower first build	対応済み、初回ビルドには時間がかかります
+Swap screens	画面を入れ替える
+Switch 2 Edition	Switch 2 版
+System	システム
+System driver	システムドライバー
+System: a TV or monitor shows what Android sends it. Tap to start games on the TV instead.	外部画面はAndroidに従います。タップでテレビにゲームを表示します。
+System: follows Android's animation setting. Tap for reduced motion (fades and progress only).	Androidの設定に従います。タップでフェードと進捗のみに減らします。
+System: follows Android's touch feedback setting. Tap to turn the app's own haptics off.	Androidの触覚設定に従います。タップでアプリの振動をオフにします。
+TV and monitors	テレビとモニター
+Table	表
+Tap to continue  (A or Start on a gamepad)	タップまたはコントローラーのAかStartで再開
+Temporal sharpness	時間方向の鮮明度
+Tested builds	動作確認済みのビルド
+Tested versions: %1$s	動作確認済みのバージョン：%1$s
+Tester settings	テスター向け設定
+Testing	テスト
+Text size	文字サイズ
+Texture cache limit	テクスチャキャッシュ上限
+Texture data in a file: needs GBs free	テクスチャをファイルに保存。数GBの空きが必要
+Texture data in compressed RAM	テクスチャを圧縮メモリに保持
+Textures look slightly softer. Not measured on every game.	テクスチャが少しぼやけます。すべてのゲームで測定したわけではありません。
+Textures look softer with more levels.	レベル数が増えるほどテクスチャがぼやけます。
+Thai	タイ語
+The Legend of Zelda: Tears of the Kingdom	ゼルダの伝説 ティアーズ オブ ザ キングダム
+The Vulkan driver games run on: the phone's own, or one you installed. A game can have its own.	システムまたは追加したVulkanドライバーをゲームごとに選べます。
+The app needs All files access to read the games in these folders	ゲームの読み込みにはすべてのファイルへのアクセスが必要です。
+The app reads your games and your firmware where you keep them, on this device or an SD card. Android asks for this once.	端末またはSDカードからゲームとファームウェアを読み込みます。Androidの許可は一度だけ必要です。
+The app's animations and the moving backgrounds. System follows Android's setting, Reduced keeps fades and progress only.	システムに従うか、フェードと進捗表示だけを残します。
+The app's touch feedback. System follows Android's setting, Off turns the app's own feedback off.	触覚フィードバックをAndroidに合わせるか無効にします。
+The app, credits and licenses	アプリ情報、クレジット、ライセンス
+The app, its games, credits, licenses and Peanuts cracked	アプリ、ゲーム、クレジット、ライセンス、割ったピーナッツ
+The app, the games in it and the people who made it.	アプリ、対応ゲーム、開発チームについて。
+The battery is low. The next build starts when the phone charges.	バッテリー残量が少ないため、充電時に次のビルドを開始します。
+The build queue has finished	ビルドキューが完了しました
+The build queue is paused	ビルドキューは一時停止中です
+The build queue was stopped	ビルドキューが停止しました
+The build stopped.	ビルドが停止しました。
+The clock a game sees from its next start.	次回起動時のゲーム内時刻です。
+The companion beside the game, a TV, rotation, keeping the screen on	ゲーム横の連携画面、テレビ、回転、スリープ防止
+The companion's screen follows the main screen's brightness	連携画面の明るさを主画面に合わせます
+The console's users, each with saves of their own, and the one games start with.	起動時のユーザーを選びます。セーブはユーザー別です。
+The controller, or the phone without one	コントローラー未接続時は端末が振動
+The folder where your frontend, such as ES-DE or Cocoon, keeps the covers and pictures it scraped. Each game takes its cover and banner from there, and Game options › Pictures can still choose others. The app only reads the folder.	フロントエンドの画像から表紙とバナーを読み取ります。元画像を変えずにゲーム別に選べます。
+The game is not ready.	ゲームの準備ができていません。
+The game is ready to play.	ゲームの準備ができました。
+The game may not start, may crash or display incorrectly. The first build scans every shader and may take longer. Your game files and saves will not change.	ゲームが起動しなかったり、途中で終了したり、表示が乱れたりすることがあります。初回のビルドではすべてのシェーダーを調べるため、時間がかかる場合があります。ゲームファイルとセーブデータは変更されません。
+The game stopped	ゲームが停止しました
+The game stopped while starting	ゲームが起動中に停止しました
+The game will follow global settings. Extra environment lines are kept.	全体設定に戻します。追加の環境変数は保持されます。
+The game's build is up to date, nothing to do	ゲームのビルドは最新です
+The game's files, its pack, its folders and its shortcut.	ゲームのファイル、パック、フォルダー、ショートカット。
+The game's own	ゲームの既定値
+The game's own frames only	ゲーム本来のフレームのみ
+The game's own switches and its language. Most apply from the next start.	ゲーム固有の設定と言語です。多くは次回起動時に適用されます。
+The game's profile decides	ゲームのプロファイルに従う
+The game's saves: back one up, bring one back, or give it to another user.	セーブデータをバックアップ、復元、別のユーザーにコピーできます。
+The highest frame rate games run at. A lower cap saves battery and keeps the device cooler.	上限を下げると消費電力と発熱を抑えます。
+The menus' soft open sound when a pop-up comes. Only while Sounds is on.	サウンドがオンのとき通知音を鳴らします。
+The newest log	最新のログ
+The phone is hot. The next build starts when it has cooled down.	端末の温度が下がると次のビルドを開始します。
+The phone's clock	端末の時刻
+The phone's own driver.	端末の標準ドライバーです。
+The prod.keys of your own console. The app opens NSP and XCI files with them; they never leave this device.	本体のprod.keysを端末内で使ってNSPとXCIを開きます。
+The quick menu's Cheats and Mods tabs: the game's cheats and mods while it runs, each tab when the game has some. A game's own Mods & Cheats page can hide them for that game.	利用できるチートやMODのタブを表示します。ゲームごとに非表示にできます。
+The same look on a game's companion screen	連携画面にも同じ効果を適用
+The second screen's page made for this game, and what that screen shows while it runs.	このゲーム用のセカンド画面とプレイ中の表示内容です。
+The size games with a choice of their own draw at.	対応ゲームの描画解像度を設定します。
+The size of a pop-up's text, and with it the pop-up.	通知と文字の大きさを調整します。
+The size of the game's 3D scene inside its window. Menus and text stay sharp. From the next start.	ウィンドウ内の3Dシーンの解像度です。メニューや文字は鮮明なままで、次回起動時に反映されます。
+The size of the game's window, set apart from its 3D scene. For testers.	3Dシーンとは別にウィンドウのサイズを設定します。テスト用です。
+The time you played every game in this app, counted only while a game runs. Each game's own time is on its page and on the second screen's card.	ゲームの実行中だけプレイ時間を記録します。
+The touch controls over the game: their layout, when they show, their size and opacity, and vibration.	タッチ操作の配置、表示条件、サイズ、不透明度、振動を調整します。
+Theme	テーマ
+Then the firmware, then Build	次にファームウェアを追加してビルド
+These games are built, so they play and rebuild without their original dump. Keep the original if you will add a later game update: an update can only be applied to the original.	コピーでプレイと再ビルドが可能です。今後のゲーム更新には元ファイルが必要です。
+This GPU has no mesh shading. %1$d%% of draws were skipped. Some models are missing. Changing drivers may not help.	GPUがメッシュシェーダー非対応のため描画の%1$d%%を省略し、一部モデルが欠けています。ドライバー変更でも改善しない場合があります。
+This app version does not include this game. Install an app version that includes it.	このゲームに対応したバージョンのアプリをインストールしてください。
+This folder is not there now (an SD card that is out, say). Its games come back when it is.	フォルダーにアクセスできません。再接続するとゲームが再表示されます。
+This game	このゲーム
+This game has no save yet.	まだセーブデータがありません。
+This game stops at startup with Android's fonts. Add your firmware first (Settings › Console › Firmware), then play.	Androidのフォントでは起動時に停止します。「設定 › 本体 › ファームウェア」でファームウェアを追加してください。
+This game version is untested.	このゲームバージョンは未テストです。
+This game's newest run or build	このゲームの最新の実行またはビルド
+This goes on without the check that stopped it. The game may not start, may crash, or may draw parts wrongly or not at all. It has not been tested this way. Your game files and saves are not changed.	続行すると、失敗したチェックをスキップします。この方法での動作は未確認です。ゲームが起動しなかったり、途中で終了したり、画面が乱れたり一部が表示されなかったりすることがあります。ゲームファイルとセーブデータは変更されません。
+This step finishes automatically.	この処理は自動で完了します。
+Throttle dot (green / yellow / red)	性能制限の表示（緑・黄・赤）
+Time of day	時刻
+Title ID	タイトルID
+Too high a limit lets Android kill the game.	上限が高すぎるとAndroidがゲームを終了する場合があります。
+Top	上
+Top center	上部中央
+Touch	タッチ
+Try again	もう一度試す
+Try anyway	このまま試す
+Try this if generated frames look bad when the game runs slowly (raise it); 0 always generates.	低FPS時に生成した映像が乱れる場合は値を上げてください。0なら常に生成します。
+Try this if textures reload and stutter although the phone has free memory (Off gives the older behaviour).	空きメモリがあるのにテクスチャの再読み込みでカクつく場合は、オフにすると以前の動作に戻ります。
+Try this if the game is killed for memory (lower it) or textures keep reloading (raise it).	メモリ不足でゲームが終了する場合は下げ、テクスチャが何度も読み込まれる場合は上げてください。
+Try this if the game runs out of memory; large textures lose their finest level and look a little softer.	メモリ不足時にお試しください。大きなテクスチャの最高精細レベルを省くため、少しぼやけます。
+Try this if the game still runs out of memory with Soft textures on (more levels save more, textures get softer).	精度を下げてもメモリが足りない場合はレベル数を増やしてください。節約量が増えますが、テクスチャはぼやけます。
+Try this if the picture shows spikes or flicker on models (it is a workaround for Qualcomm's driver).	モデルがとがったりちらついたりする場合にお試しください。Qualcommドライバー向けの回避策です。
+Trying anyway	そのまま試行中
+Turn ADB control on?	ADB制御をオンにしますか？
+Turn off	オフにする
+Turn on	オンにする
+Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it, while amiibo is on, and keeps it on this device. Off, the app downloads nothing for amiibo and shows its own card.	表示時にGitHubのAmiiboAPIから画像を取得して保存します。オフでは端末のカードのみ表示します。
+Two menus	2つのメニュー
+Unknown	不明
+Unpacking	展開中
+Unsaved progress is lost. The log stays for Share log.	保存していない進行状況は失われます。ログは後から共有できます。
+Untested	未検証
+Untested game version	未テストのゲームバージョン
+Untested game version, building it anyway	未検証のゲームバージョンをビルドしています
+Untested: it may not start or may crash. Play asks first.	未検証のため、起動しなかったり途中で終了したりする場合があります。起動前に確認画面が表示されます。
+Up to four	最大4件
+Update	更新
+Update %1$s	更新データ %1$s
+Update and DLC folder	更新データとDLCのフォルダー
+Update and DLC folders	更新データとDLCのフォルダー
+Update shaders	シェーダーを更新
+Updates	アップデート
+Updates and DLC	更新データとDLC
+Updates and DLC in a folder of their own? Add it too	更新データとDLCが別のフォルダーにある場合は追加してください
+Upscaler	アップスケーラー
+Use Download	ダウンロードを使用
+Use fast cores	高性能コアを使う
+Use recommended	推奨設定を使う
+Use the Games folder	Gamesフォルダーを使用
+Used by games and companions. Missing characters in Android's fonts can prevent a game from starting.	ゲームと連携画面で使用します。Androidのフォントに必要な文字がないと起動できない場合があります。
+Users	ユーザー
+Users, Miis and amiibo	ユーザー、Mii、amiibo
+Version	バージョン
+Vibrate on each step	移動ごとに振動
+View	表示形式
+Waiting for another game's build to finish	別のゲームのビルド完了を待っています
+Waiting for file access	ファイルアクセス許可待ち
+Waiting to build	ビルド待ち
+Website	公式サイト
+Welcome	ようこそ
+What a connected TV or monitor shows. System leaves it to Android and the device, as for any app. Play on the TV starts a game full screen there, and the screen it left goes black.	Androidに任せるか、本体を暗くしてテレビで全画面表示します。
+What each screen shows, where the companion goes, and when the screen stays on.	各画面の表示内容、連携画面の位置、画面を消さない条件を設定します。
+What games find on a console of their own: its keys, its firmware and its clock.	仮想本体のキー、ファームウェア、時計を設定します。
+What is in the folder?	フォルダーの内容は何ですか？
+What is new in %1$s	%1$s の新機能
+What the game's GPU timestamps measure. Per segment lets its dynamic resolution see the real GPU time.	GPUの計測方法です。区間ごとに計測すると実際の処理時間に応じて解像度を調整できます。
+What the game's GPU timestamps measure: per segment lets its dynamic resolution see the real GPU time	区間ごとに計測すると実際のGPU処理時間に応じて解像度を調整できます
+What the second screen shows while you play a game that has no companion: Android's own screen, the game's live stats, or its cover. The stats page's gear picks what it shows and its OLED guards.	連携画面がない場合はAndroid、統計、表紙から選択。歯車で統計とOLED保護を設定できます。
+What's new	新機能
+When you come back to the game from another app, it waits paused until a tap.	別のアプリから戻ったとき、タップするまで一時停止します。
+Where are your games?	ゲームの保存場所は？
+Where every game's save goes, for a sync app such as Syncthing	Syncthingなどで同期するセーブの保存先
+Where new builds are written, on the phone or on an SD card. The first folder is the default, and a game page can pick another.	本体またはSDカードに保存します。最初のフォルダーが既定で、ゲームごとに変更できます。
+Where new builds go, one folder for each game	ゲーム別のビルド保存先
+Where pop-ups show in a game. At the top they come down from the top edge, at the bottom left and right they slide in from that side. Short ones stack away from the edge, the newest nearest it; a longer one shows alone. In the app they always show at the top center, joined into one.	ゲーム中の通知位置です。アプリでは上部中央に固定されます。
+Where the app finds your games, the space they take and the time you played.	ゲームの場所、使用容量、プレイ時間。
+Whether a game keeps the screen in landscape (either side, or one fixed side), or turns with the phone.	横向きに固定するか端末に合わせて回転します。
+While Home shows a game being prepared	ホームにゲームの準備状況を表示中
+While a companion shows, its screen follows the brightness of the main screen. Off leaves each screen's brightness to Android, so the second screen keeps its own. From the next game start.	次回起動から明るさを同期します。オフではAndroidが個別に調整します。
+While it is on, adb, and any other app on this phone, can add games, start Prepare and install or pick a GPU driver through Peanuts Native's launcher, without asking you. A GPU driver is code that runs inside the game. Turn it on only while you use adb, then off again.	有効にするとADBや他のアプリが確認なしでPeanuts Nativeにゲームを追加し、準備を開始し、GPUドライバーをインストールまたは選択できます。ドライバーのコードはゲーム内で動作します。ADB使用時のみ有効にし、終了後はオフにしてください。
+While you play on this device, a TV or monitor connected by cable or wireless shows the game's companion. With Play on the TV the game goes to the TV, and its companion stays on this device.	テレビに連携画面を表示します。テレビで遊ぶときは本体に表示します。
+Who plays, and the Miis and amiibo games can use.	プレイヤーとゲームで使えるMiiやamiiboを管理します。
+Window	ウィンドウ
+Window and 3D picture together; lower is faster and softer. In a running game the window changes at once, the 3D picture the next time the game starts.	ウィンドウと3D映像をまとめて調整します。低くすると速くなりますが、少しぼやけます。ウィンドウはすぐに、3D映像は次回起動時に変わります。
+With bottom stats	下画面に統計を表示中
+Working	処理中
+Wrong version	バージョン不一致
+Yes	はい
+Your amiibo and every one this game uses: what each does here, the game's data on it, and Import.	持っているamiiboや対応amiiboの機能、ゲームデータ、インポートを確認できます。
+Your console's firmware, from a folder or a .zip. The app takes its fonts and Mii parts from it. Use the same version as your keys.	フォルダーまたはZIPからフォントとMiiパーツを読み込みます。キーと同じバージョンのファームウェアを使用します。
+Your console's prod.keys. The app needs them to read inside NSP and XCI files and to build a game. They stay inside the app.	NSP・XCIの読み込みとビルドに必要なprod.keysをアプリ内に保存します。
+Your games	マイゲーム
+Your games are ready to play	ゲームの準備ができました
+Your games are set up	ゲームの設定が完了しました
+Your own Switch games, built for this device. Four short steps: file access, your keys, your firmware, your games.	この端末でSwitchのゲームを遊ぶため、ファイルアクセス、キー、ファームウェア、ゲームを順に設定します。
+Your play time, the newest log for a bug report, and the game's details.	プレイ時間、不具合報告用の最新ログ、ゲームの詳細。
+Zip file	ZIPファイル
+[PEANUTS] `=<r>` or `=<l>,<r>` (Android, default 0) radial anti-deadzone applied past `DM_PAD_DEADZONE`, mapping `(m - dz) / (1 - dz)` into `[anti_dz, 1]` (`input_map.c`)	DM_PAD_DEADZONE の外側で出力を指定の下限から1に再配分します。共通値または左右をカンマ区切りで指定。既定は0です。
+`0` makes `vk_android_build.py` delete its result folder once the library is written	0にすると vk_android_build.py がライブラリ書き込み後に結果フォルダーを削除します。
+`30` or `60` pins the frame rate the display link and frame pacing aim for; otherwise it follows the game's present interval (60, or 30 when the game asks for 30)	30または60で表示とフレーム間隔の目標FPSを固定します。それ以外はゲームの表示間隔に従い、通常60、指定時は30です。
+`=0..3` scales the rumble strength (default 1, `0` is silent); launcher setting	振動の倍率は0～3です。既定は1、0で振動を無効にします。
+`=<n>` shaders per translator call in `vk_android_build.py` (default 64)	vk_android_build.py で変換器を1回呼び出すごとに処理するシェーダー数。既定は64です。
+`=<r>` (Android, default 0.1) the gamepad sticks' radial dead zone, as a fraction of full deflection	スティックの最大移動量に対する半径方向のデッドゾーンです。Androidの既定は0.1です。
+`=<s>` dumps all threads after that many seconds (SIGALRM) and turns on the stall watchdog; off unless set	指定秒数後に全スレッドをダンプし（SIGALRM）、停止監視を有効にします。既定はオフです。
+`=<s>`: when the frame loop makes no progress for that long (default 15 with `DM_WATCH`), logs a red line, dumps the threads and exits	フレーム処理が指定秒数進まないと赤字のログを残し、スレッドをダンプして終了します。DM_WATCH 使用時の既定は15秒です。
+amiibo pictures	amiiboの画像
+buttons as in Settings	共通のボタン設定
+in progress	進行中
+not a console language, so English (US)	非対応のため英語（米国）を使用
+own buttons	個別のボタン設定
+prod.keys added	prod.keys 追加済み
+prod.keys is in the app (%1$d bytes)	prod.keys 取り込み済み（%1$d バイト）
+zstd level of the Vulkan shader library's modules (vk_android_build.py; default 19, 4.4:1; the phone's packer sets 6: 3.7:1 and 23x faster) [PEANUTS]	VulkanシェーダーライブラリのZstd圧縮レベル。既定は19（4.4:1）、端末では6（3.7:1、約23倍高速）です。

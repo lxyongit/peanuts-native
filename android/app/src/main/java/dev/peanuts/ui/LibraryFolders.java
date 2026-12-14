@@ -21,7 +21,6 @@ import dev.peanuts.folders.FolderList;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Every folder the app uses, in one place (issue #546): Settings › Library lists each folder as a row of its own, its kind's name over its path, and an Add
@@ -75,16 +74,11 @@ final class LibraryFolders {
         return out;
     }
 
-    /** Add folder's line: what can be added, and that there can be many */
+    /** Available folder types. */
     private static CharSequence addLine(Activity a) {
         List<String> kinds = new ArrayList<>();
-        boolean any = false;
-        for (FolderKind k : FolderKinds.ALL) {
-            if (!k.list(a).isEmpty()) any = true;
-            if (!k.full(a)) kinds.add(kinds.isEmpty() ? k.label : Character.toLowerCase(k.label.charAt(0)) + k.label.substring(1));
-        }
-        String what = or(kinds);
-        return any ? what + ". As many as you like." : "Add the folders with your " + Character.toLowerCase(what.charAt(0)) + what.substring(1);
+        for (FolderKind k : FolderKinds.ALL) if (!k.full(a)) kinds.add(UiText.label(a, k.label));
+        return String.join(" · ", kinds);
     }
 
     /** "A, b or c" (with the comma before "or" when there are three or more, as the app's other lists) */
@@ -125,7 +119,7 @@ final class LibraryFolders {
     }
 
     private static String titleOf(View row) {
-        return String.valueOf(((TextView) ((LinearLayout) ((LinearLayout) row).getChildAt(1)).getChildAt(0)).getText());
+        return String.valueOf(UiText.source(((TextView) ((LinearLayout) ((LinearLayout) row).getChildAt(1)).getChildAt(0))));
     }
 
     // ---- Add folder ----
@@ -263,8 +257,10 @@ final class LibraryFolders {
         card.addView(p);
         CharSequence line = k.hooks.sheetLine(a, path);
         if (line == null) {
-            String held = holds(k, path);
-            line = held == null ? k.about : held + ". " + k.about;
+            String held = holds(a, k, path);
+            SettingsHelp.Help help = SettingsHelp.of(k.title);
+            String about = UiText.label(a, help == null ? k.about : help.text);
+            line = held == null ? about : held + "\n" + about;
         }
         PUi.add(card, PUi.small(a, line), 4);
         if (!new File(path).isDirectory() && Environment.isExternalStorageManager())
@@ -286,7 +282,7 @@ final class LibraryFolders {
     }
 
     /** What the library found in a folder, in a few words ("9 games", "4 updates and 2 DLC", "Builds of 3 games"); null before the first scan or for none */
-    private static String holds(FolderKind k, String path) {
+    private static String holds(Activity a, FolderKind k, String path) {
         List<LibraryScanner.Title> titles = Library.titlesNow();
         if (titles == null || titles.isEmpty() || !Library.scannedOnce()) return null;
         List<String> one = java.util.Collections.singletonList(path);
@@ -298,13 +294,8 @@ final class LibraryFolders {
             for (LibraryScanner.Source s : t.updates) if (FolderList.holding(one, s.file.getPath()) != null) updates++;
             for (LibraryScanner.Source s : t.dlcs) if (FolderList.holding(one, s.file.getPath()) != null) dlc++;
         }
-        if (k == FolderKinds.BUILDS) return games == 0 ? null : "Builds of " + count(games, "game");
-        if (k == FolderKinds.ADDONS) {
-            if (updates == 0 && dlc == 0) return games == 0 ? null : count(games, "game");
-            return updates == 0 ? dlc + " DLC" : dlc == 0 ? count(updates, "update") : count(updates, "update") + " and " + dlc + " DLC";
-        }
-        return games == 0 ? null : count(games, "game");
+        if (k == FolderKinds.ADDONS && (updates > 0 || dlc > 0))
+            return UiText.label(a, "Updates") + ": " + updates + " · DLC: " + dlc;
+        return games == 0 ? null : UiText.label(a, k == FolderKinds.BUILDS ? "Builds" : "Games") + ": " + games;
     }
-
-    private static String count(int n, String what) { return String.format(Locale.ROOT, "%d %s%s", n, what, n == 1 ? "" : "s"); }
 }

@@ -1,5 +1,7 @@
 package dev.peanuts.settings;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.net.Uri;
@@ -380,7 +382,7 @@ public final class ModsSection {
             r.addView(chip, Math.max(0, r.getChildCount() - 1), cp);
         }
         if (row instanceof LinearLayout) {
-            TextView bin = new TextView(a);
+            TextView bin = new UiText.Label(a);
             bin.setText("🗑");
             bin.setTextSize(17);
             bin.setGravity(Gravity.CENTER);

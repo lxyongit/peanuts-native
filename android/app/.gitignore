@@ -3,6 +3,7 @@ build/
 .cxx/
 out/
 local.properties
+/src/peanuts/assets/keys/
 *.iml
 .idea/
 # PEANUTS: dev/peanuts/build is a source package, not a build dir

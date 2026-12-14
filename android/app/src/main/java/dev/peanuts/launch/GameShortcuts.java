@@ -39,9 +39,14 @@ public final class GameShortcuts {
         return new Intent(Intent.ACTION_MAIN).setClassName(c.getPackageName(), "dev.nxnative.android.FrontendLaunch").putExtra("title_id", titleId.toUpperCase(Locale.ROOT));
     }
 
+    static boolean entryEnabled(Context c) {
+        Intent entry = new Intent(Intent.ACTION_MAIN).setClassName(c, "dev.nxnative.android.FrontendLaunch");
+        return c.getPackageManager().resolveActivity(entry, 0) != null;
+    }
+
     public static boolean supported(Context c) {
         ShortcutManager sm = c.getSystemService(ShortcutManager.class);
-        return sm != null && sm.isRequestPinShortcutSupported();
+        return entryEnabled(c) && sm != null && sm.isRequestPinShortcutSupported();
     }
 
     /**

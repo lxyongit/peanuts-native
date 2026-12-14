@@ -1,0 +1,18 @@
+<resources>
+    <string name="retro_invalid">RetroApp 請求參數無效。</string>
+    <string name="retro_permission">請允許管理所有檔案後再繼續。</string>
+    <string name="retro_game">傳入的檔案中沒有可執行的遊戲。</string>
+    <string name="retro_busy">請先在建置頁面查看目前的工作，再重試。</string>
+    <string name="retro_preparing">正在準備遊戲…</string>
+    <string name="retro_driver">正在設定 GPU 驅動程式…</string>
+    <string name="retro_install">安裝並使用此 GPU 驅動程式？請只安裝可信來源的驅動程式。\n\n%1$s</string>
+    <string name="retro_gpu_failed">驅動程式設定失敗，將繼續使用目前的驅動程式。</string>
+    <string name="retro_cheats">無法匯入此遊戲版本的金手指。</string>
+    <string name="retro_failure">RetroApp 請求失敗。</string>
+    <string name="firmware_checking">正在檢查本機韌體…</string>
+    <string name="firmware_downloading">正在下載韌體…</string>
+    <string name="firmware_extracting">正在解壓縮韌體…</string>
+    <string name="firmware_installing">正在安裝韌體…</string>
+    <string name="firmware_failed">韌體準備失敗。請檢查網路和剩餘空間後再試，也可在「設定 › 主機」匯入韌體。</string>
+    <string name="firmware_retry">重試</string>
+</resources>

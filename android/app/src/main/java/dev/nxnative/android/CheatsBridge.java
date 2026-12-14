@@ -180,7 +180,7 @@ public final class CheatsBridge {
         Profile p = Profile.of(g.titleId);
         boolean own = p != null && p.cheats;   // a profile with its own cheat file
         String value = own ? (n == 0 ? "The game's own" : "The game's own and " + n + " imported") : n == 0 ? "None imported yet" : n + " imported";
-        Ui.Setting row = new Ui.Setting(a, "", a.getString(R.string.cheats_files_title), v -> sheet(a, g, again)).value(value)
+        Ui.Setting row = new Ui.Setting(a, "", "Cheat files", v -> sheet(a, g, again)).value(value)
                 .note("Atmosphère, Eden or Ryujinx cheats for this game's build: a .txt, a .zip or a folder").chevron(a).sub();
         dev.peanuts.ui.Icons.tile(row.tile, "folder");   // after sub(): the icon fits the smaller tile
         return row;

@@ -78,7 +78,16 @@ public final class PUi {
     // ---- Text ----
 
     public static TextView text(Context c, CharSequence s, float sp, int colorRes, int weight) {
-        TextView t = new TextView(c);
+        return styled(new UiText.Label(c), s, sp, colorRes, weight);
+    }
+
+    /** Keep game and user names verbatim even when a name matches a UI label. */
+    public static TextView literal(Context c, CharSequence s, float sp, int colorRes, int weight) {
+        return styled(new TextView(c), s, sp, colorRes, weight);
+    }
+
+    private static TextView styled(TextView t, CharSequence s, float sp, int colorRes, int weight) {
+        Context c = t.getContext();
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(col(c, colorRes));
@@ -119,6 +128,31 @@ public final class PUi {
             s.append(parts[i]);
         }
         return s;
+    }
+
+    /** Preserve separators and any styling supplied by the caller. */
+    static CharSequence localizeJoined(Context c, android.text.Spanned text) {
+        Bar[] bars = text.getSpans(0, text.length(), Bar.class);
+        if (bars.length == 0) {
+            if (text.getSpans(0, text.length(), Object.class).length > 0) return text;
+            return UiText.label(c, text.toString());
+        }
+        java.util.Arrays.sort(bars, java.util.Comparator.comparingInt(text::getSpanStart));
+        android.text.SpannableStringBuilder out = null;
+        int end = text.length();
+        for (int i = bars.length - 1; i >= -1; i--) {
+            int start = i < 0 ? 0 : text.getSpanEnd(bars[i]);
+            if (start < end) {
+                String original = text.subSequence(start, end).toString();
+                String translated = UiText.label(c, original);
+                if (!original.equals(translated)) {
+                    if (out == null) out = new android.text.SpannableStringBuilder(text);
+                    out.replace(start, end, translated);
+                }
+            }
+            if (i >= 0) end = text.getSpanStart(bars[i]);
+        }
+        return out == null ? text : out;
     }
 
     /** Cap height, 35 % of the text colour, scales with the text */
@@ -162,7 +196,7 @@ public final class PUi {
 
     public static void status(TextView t, CharSequence s, int colorRes) {
         t.setText(TextUtils.concat("●  ", s));   // keeps spans (PUi.joined)
-        t.setContentDescription(s);   // the dot is decoration: a screen reader says the state only
+        t.setContentDescription(UiText.display(t.getContext(), s));   // the dot is decoration: a screen reader says the state only
         t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // the state changes while the screen shows (Checking… → Ready): said when it does
         t.setTextColor(col(t.getContext(), colorRes));
     }
@@ -189,7 +223,7 @@ public final class PUi {
             copy = button(c, "Copy details", Kind.QUIET, v -> {
                 android.content.ClipboardManager cm = c.getSystemService(android.content.ClipboardManager.class);
                 if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Peanuts Native details", text.getText()));   // PEANUTS: rebrand
-                android.widget.Toast.makeText(c, "Details copied", android.widget.Toast.LENGTH_SHORT).show();
+                dev.peanuts.ui.Toasts.makeText(c, "Details copied", android.widget.Toast.LENGTH_SHORT).show();
             });
             copy.setPadding(dp(c, 4), 0, dp(c, 4), 0);
             copy.setVisibility(GONE);
@@ -203,7 +237,7 @@ public final class PUi {
             text.setVisibility(on ? VISIBLE : GONE);
             copy.setVisibility(on ? VISIBLE : GONE);
             toggle.setText(on ? "Hide details" : "Details");
-            toggle.setContentDescription(on ? "Hide details" : "Show details");
+            toggle.setContentDescription(UiText.label(toggle.getContext(), on ? "Hide details" : "Show details"));
         }
 
         /** The details to show (the view hides when there are none); an open view stays open */
@@ -428,7 +462,7 @@ public final class PUi {
      * PRIMARY banana yellow, TONAL the soft tint, SOFT an outline, DANGER red-orange on its tint, QUIET text only in the accent. Disabled ones fade
      */
     public static Button button(Context c, CharSequence s, Kind k, View.OnClickListener l) {
-        Button b = new Button(c) {
+        Button b = new UiText.Action(c) {
             @Override public void setEnabled(boolean on) { super.setEnabled(on); setAlpha(on ? 1f : 0.42f); }
         };
         b.setText(s);
@@ -479,11 +513,11 @@ public final class PUi {
             lp.leftMargin = dp(c, 10);
             addView(label, lp);
             setIcon(drawable);
-            setContentDescription(s);
+            setContentDescription(UiText.display(c, s));
             setOnClickListener(l);
         }
 
-        public void setText(CharSequence s) { label.setText(s); setContentDescription(s); }
+        public void setText(CharSequence s) { label.setText(s); setContentDescription(label.getText()); }
 
         public void setIcon(int drawable) {
             icon.setImageDrawable(drawable == 0 ? null : PUi.icon(getContext(), drawable, textColor(kind)));
@@ -502,7 +536,7 @@ public final class PUi {
         v.setImageDrawable(icon(c, drawable, R.color.bn_text));
         v.setScaleType(ImageView.ScaleType.CENTER);
         style(c, v, k, 14);
-        v.setContentDescription(description);
+        v.setContentDescription(UiText.display(c, description));
         v.setClickable(true);
         v.setFocusable(true);
         v.setOnClickListener(l);

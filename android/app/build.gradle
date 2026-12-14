@@ -26,6 +26,7 @@ if (nxApp && !(nxApp ==~ /[a-z][a-z0-9]*/)) throw new GradleException("nxApp mus
 def nxRelease = providers.gradleProperty('nxRelease').getOrElse('false') == 'true'
 if (nxRelease && nxApp != 'peanuts') throw new GradleException('nxRelease builds the Peanuts Native release: give -PnxApp=peanuts')
 def nxVersion = providers.gradleProperty('nxVersion').getOrElse('0.1-bringup')
+def nxPython = providers.gradleProperty('nxPython').getOrElse('python3')
 // PEANUTS: without -PnxVersionCode a version X.Y.Z or X.Y.Z.W (a "-<suffix>" after it ignored) gives X*10^7 + Y*10^5 + Z*10^2 + W, which rises with every release and
 // hotfix (peanuts-docs/project/RELEASING.md); any other version (the default 0.1-bringup) keeps 1, so a test app built without a version never goes down
 def nxVersionCode = providers.gradleProperty('nxVersionCode').orNull?.toInteger()
@@ -39,6 +40,22 @@ if (nxVersionCode == null) {
     }
 }
 def signStore = System.getenv('NX_SIGN_STORE'), signAlias = System.getenv('NX_SIGN_ALIAS'), signPass = System.getenv('NX_SIGN_PASS')
+def signKeyPass = signPass
+def signingProperties = providers.gradleProperty('nxSigningProperties').orNull
+if (nxRelease && signingProperties) {
+    def config = file(signingProperties)
+    def props = new Properties()
+    config.withInputStream { props.load(it) }
+    def path = props.getProperty('storeFile')
+    if (!path) throw new GradleException('Missing storeFile in the release signing configuration')
+    // RetroApp resolves relative storeFile entries from its Android app module.
+    signStore = new File(path).isAbsolute() ? path : new File(config.parentFile, "app/$path").absolutePath
+    signAlias = props.getProperty('keyAlias')
+    signPass = props.getProperty('storePassword')
+    signKeyPass = props.getProperty('keyPassword')
+    if (!(signAlias && signPass && signKeyPass && new File(signStore).isFile()))
+        throw new GradleException('Incomplete release signing configuration or missing keystore')
+}
 if (nxRelease && !(signStore && signAlias && signPass && new File(signStore).isFile()))
     throw new GradleException('nxRelease needs the release key: NX_SIGN_STORE (an existing keystore), NX_SIGN_ALIAS and NX_SIGN_PASS')
 // PEANUTS begin: Android 12 support (upstream v0.3.41's -PnxMinSdk switch, groundwork there): the APK's minSdk is 31 (Android 12/12L) by default here, where
@@ -142,7 +159,7 @@ def shaderInputsOf = { String game ->
             throw new GradleException("$game: guest_vulkan requires one main build ID")
         return 'vulkan:' + vk[0][1]
     }
-    try { def r = providers.exec { commandLine('python3', new File(repo, 'dm/gfx/tools/dmsh_chain.py').path, '--inputs'); environment('DM_GAME', game); ignoreExitValue = true }.standardOutput.asText.get().trim(); r ==~ /[0-9a-f]{12}/ ? r : 'unknown' } catch (Exception e) { 'unknown' }
+    try { def r = providers.exec { commandLine(nxPython, new File(repo, 'dm/gfx/tools/dmsh_chain.py').path, '--inputs'); environment('DM_GAME', game); ignoreExitValue = true }.standardOutput.asText.get().trim(); r ==~ /[0-9a-f]{12}/ ? r : 'unknown' } catch (Exception e) { 'unknown' }
 }
 // The games' profiles as the launcher reads them (Profile.java): one line per game, tab-separated: title ID, name, the shader count Prepare translates (shaderTotalOf:
 // vk_android_build.py's total), the shader inputs digest (dmsh_chain.py --inputs: a pack's library is current only when its stamp
@@ -465,7 +482,7 @@ android {
     ndkVersion '28.2.13676358'
 
     defaultConfig {
-        applicationId nxApp ? "dev.nxnative.android.$nxAppId" : 'dev.nxnative.android'   // PEANUTS: nxAppId
+        applicationId nxAppId == 'peanuts' ? 'com.gzhuaiyun.peanuts_native' : (nxApp ? "dev.nxnative.android.$nxAppId" : 'dev.nxnative.android')   // PEANUTS: nxAppId
         resValue 'string', 'app_name', nxApp ? nxLabel : 'Peanuts Native test'
         minSdk nxMinSdk   // PEANUTS: 31 (see nxMinSdk above)
         targetSdk 35
@@ -505,6 +522,7 @@ android {
         buildConfigField 'boolean', 'NX_MOD_KITS', "$nxModKits"   // PEANUTS: whether a newer mod kit may come from the releases (dev.peanuts.build.ModKits)
         externalNativeBuild {
             cmake {
+                if (new File(nxPython).isAbsolute()) arguments "-DPython3_EXECUTABLE:FILEPATH=$nxPython"
                 // PEANUTS: -PnxGenericHost=true builds one libnxhost.so/libnxlaunch.so that loads any of nxGames' profiles at
                 // run time, instead of a compiled-in pair per title - gated here, not on by default, so the per-title path (today's APK) stays available.
                 if (nxGenericHost) {
@@ -523,6 +541,7 @@ android {
     sourceSets {
         main {
             res.srcDirs += 'src/variant-test/res'
+            if (nxApp == 'peanuts' && nxAppId == 'peanuts') assets.srcDir 'src/peanuts/assets'
             java.srcDirs += 'src/ondevice/java'
             java.srcDirs += '../../dm/third_party/mistel/java'   // PEANUTS: Mistel's MIT library for .mncf cheat files, shipped unchanged (dm/third_party/mistel/README.md)
         }
@@ -532,7 +551,7 @@ android {
         debug { manifest.srcFile 'src/ondevice/AndroidManifest.xml' }
     }
     signingConfigs {
-        if (nxRelease) live { storeFile file(signStore); storePassword signPass; keyAlias signAlias; keyPassword signPass }
+        if (nxRelease) live { storeFile file(signStore); storePassword signPass; keyAlias signAlias; keyPassword signKeyPass }
     }
     buildTypes {
         debug { jniDebuggable true }
@@ -540,6 +559,11 @@ android {
             minifyEnabled false
             debuggable !nxRelease       // bring-up builds: run-as and the app's files stay reachable over adb; the release is not debuggable
             signingConfig nxRelease ? signingConfigs.live : signingConfigs.debug
+            // The per-game hosts produce over 2 GiB of symbol tables. Keep the unstripped
+            // CMake outputs for local symbolication and omit the separate AGP symbols archive.
+            if (nxRelease && !nxGenericHost) {
+                ndk { debugSymbolLevel = 'NONE' }
+            }
         }
     }
     externalNativeBuild {
@@ -597,7 +621,7 @@ def nxFont = tasks.register('nxExtFont') {
     doLast {
         def out = nxFontOut.get().file('nintendo_ext.ttf').asFile
         out.parentFile.mkdirs()
-        def cmd = ['python3', tool.path, out.path, letters]
+        def cmd = [nxPython, tool.path, out.path, letters]
         def p
         try { p = new ProcessBuilder(cmd).redirectErrorStream(true).start() } catch (IOException e) { p = null; logger.warn("[RED] nintendo_ext.ttf not made (python3: $e.message): button icons in game text will be drawn as '?'") }
         if (p != null) {
@@ -658,7 +682,7 @@ if (nxPackEngine == 'native') {
         def lib = new File(stage, 'lib/libdmsh_xlate.so'), tool = new File(repo, 'dm/gfx/tools/xlate_tree.py')
         doLast {
             def p
-            try { p = new ProcessBuilder('python3', tool.path, '--check-lib', lib.path).redirectErrorStream(true).start() }
+            try { p = new ProcessBuilder(nxPython, tool.path, '--check-lib', lib.path).redirectErrorStream(true).start() }
             catch (IOException e) { throw new GradleException("python3 is needed to check $lib against this tree (dm/gfx/tools/xlate_tree.py --check-lib): $e.message") }
             def out = p.inputStream.text.trim()
             if (p.waitFor() != 0) throw new GradleException("The stage's translator was not built from this tree; the APK would fail every Prepare at the shaders step:\n$out")
@@ -782,7 +806,7 @@ def modKitsAssets = layout.buildDirectory.dir('generated/nxmodkits/assets')
 def modKits = tasks.register('nxModKitsAssets') {
     def script = new File(repo, 'peanuts/scripts/kits.py')
     def out = modKitsAssets.get().dir('kits/mods').asFile
-    def cmd = ['python3', script.path, 'mods', 'build', out.path] + (nxKits == 'remote' ? ['--list-only'] : []) + nxGames.collectMany { ['--only', it] }
+    def cmd = [nxPython, script.path, 'mods', 'build', out.path] + (nxKits == 'remote' ? ['--list-only'] : []) + nxGames.collectMany { ['--only', it] }
     inputs.files(script, new File(repo, 'peanuts/kits/mods'), new File(repo, 'peanuts/catalog'), new File(repo, 'android/app/src/main/java/dev/peanuts/mods/ModPort.java'))   // PEANUTS: the catalogue's entries are rows of the list
     inputs.files(nxGames.collect { new File(repo, "dm/games/$it/mod_ports") })
     inputs.property('games', nxGames)
@@ -835,7 +859,7 @@ if (nxGenericHost) {
         outputs.dir(genDir)
         doLast {
             def run = { List<String> args ->
-                def p = new ProcessBuilder(['python3', script.path] + args).directory(repo).redirectErrorStream(true).start()
+                def p = new ProcessBuilder([nxPython, script.path] + args).directory(repo).redirectErrorStream(true).start()
                 def text = p.inputStream.text
                 if (p.waitFor() != 0) throw new GradleException("gen_runtime_profile.py ${args.join(' ')} failed:\n$text")
                 text
@@ -949,7 +973,7 @@ if (nxGenericHost) {
             // from 0.2.0 on each kit's minimum app version (kits.py min-app: the highest of the line's X.Y.0 and the first app versions, peanuts/kits/first-versions.tsv,
             // of what it holds), so an older app of the line keeps the kit it has rather than take one it cannot read (Kits.parse)
             if (kitBaselines) {
-                def ask = new ProcessBuilder(['python3', new File(repo, 'peanuts/scripts/kits.py').path, 'min-app', nxVersion, out.path]).redirectErrorStream(true).start()
+                def ask = new ProcessBuilder([nxPython, new File(repo, 'peanuts/scripts/kits.py').path, 'min-app', nxVersion, out.path]).redirectErrorStream(true).start()
                 def said = ask.inputStream.text
                 if (ask.waitFor() != 0) throw new GradleException("build kits' minimum app versions: $said")
                 def mins = said.readLines().findAll { it ==~ /[0-9A-F]{16}\t\d+\.\d+\.\d+(\.\d+)?/ }.collectEntries { it.split('\t') as List }
@@ -964,7 +988,7 @@ if (nxGenericHost) {
             new File(baked, 'index.tsv').setText(kitIndex, 'UTF-8')
             // the SHA-256 of each game's patches.tsv (its patch tables), which a remote tools.zip lacks: a kit file no manifest names must have the app's own (Kits.uncheckedProblem)
             new File(baked, 'patches-sha256.tsv').text = (['# patch tables\tformat 1'] + nxGames.findAll { new File(repo, "dm/games/$it/patches.tsv").isFile() }.collect { g -> "$g\t${sha(new File(repo, "dm/games/$g/patches.tsv").bytes)}" }).join('\n') + '\n'
-            def history = new ProcessBuilder(['python3', new File(repo, 'peanuts/scripts/kits.py').path, 'history', new File(baked, 'history.tsv').path]).redirectErrorStream(true).start()
+            def history = new ProcessBuilder([nxPython, new File(repo, 'peanuts/scripts/kits.py').path, 'history', new File(baked, 'history.tsv').path]).redirectErrorStream(true).start()
             def said = history.inputStream.text
             if (history.waitFor() != 0) throw new GradleException("build kit history: $said")
             logger.lifecycle("build kits: ${rows.size()} in $out, ${String.format('%.1f', out.listFiles().findAll { it.name.endsWith('.zip') }.sum(0L) { it.length() } / 1048576d)} MB")

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">Ainda sem suporte</string>
+    <string name="cheats_title">Trapaças</string>
+    <string name="cheats_caution">Os valores alterados pelas trapaças ficam salvos com a partida.</string>
+    <string name="cheats_on">Veja as trapaças na aba Geral do painel do jogo. Os valores alterados ficam salvos com a partida.</string>
+    <string name="cheats_off">Sem trapaças</string>
+    <string name="cheats_files_title">Arquivos de trapaças</string>
+    <string name="cheats_files_note">O arquivo próprio do jogo e os arquivos no formato Atmosphère que você importar para esta versão</string>
+    <string name="cheats_shipped">%1$s (incluído no aplicativo)</string>
+    <string name="cheats_shipped_missing">Prepare o jogo novamente para incluir o arquivo de trapaças no pacote</string>
+    <string name="cheats_import_file">Importar arquivo de trapaças…</string>
+    <string name="cheats_export">Exportar trapaças…</string>
+    <string name="cheats_import_zip">Importar trapaças…</string>
+    <string name="cheats_remove">Remover</string>
+    <string name="cheats_imported">%1$s importado. As trapaças aparecerão no painel na próxima vez que você iniciar o jogo.</string>
+    <string name="cheats_refused">Não foi possível importar %1$s</string>
+    <string name="cheats_zip_done">Arquivos de trapaças importados (%1$d) com suas configurações de ativação.</string>
+    <string name="cheats_exported">Trapaças exportadas.</string>
+</resources>

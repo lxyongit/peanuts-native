@@ -1,5 +1,7 @@
 package dev.peanuts;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Bundle;
@@ -175,7 +177,7 @@ public final class CatalogActivity extends Activity {
             Button b = PUi.button(this, installed == null ? "Install" : installed.equals(item.version) ? "Remove" : "Update", installed != null && installed.equals(item.version) ? PUi.Kind.DANGER : PUi.Kind.TONAL, null);
             File froot = root;
             b.setOnClickListener(v -> {
-                if ("Remove".contentEquals(b.getText())) {
+                if ("Remove".contentEquals(UiText.source(b))) {
                     PUi.confirmDanger(this, "Remove the companion?", name + "'s dual-screen companion is deleted from this device. The game and its saves stay.", "Remove", () -> {
                         new Thread(() -> {   // off the UI thread: the delete walks shared storage and waits for the package's lock
                             String err = null;

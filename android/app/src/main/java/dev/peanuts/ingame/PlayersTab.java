@@ -1,5 +1,7 @@
 package dev.peanuts.ingame;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -208,7 +210,7 @@ public final class PlayersTab extends LinearLayout {
                 t.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
                 add(t);
             }
-            TextView n = new TextView(c);   // a note as SidePanel.note makes it (PanelPolish gives it the panel's note look)
+            TextView n = new UiText.Label(c);   // a note as SidePanel.note makes it (PanelPolish gives it the panel's note look)
             n.setText(PlayersList.note(r));
             n.setTextSize(12);
             n.setTextColor(android.graphics.Color.LTGRAY);
@@ -309,7 +311,7 @@ public final class PlayersTab extends LinearLayout {
      */
     private void askCode(Context c) {
         EditText in = new EditText(c);
-        in.setHint(LocalText.CODE_FIELD);
+        in.setHint(UiText.label(c, LocalText.CODE_FIELD));
         in.setSingleLine(true);
         in.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);   // a room code: no names or passwords offered over it
         in.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -318,10 +320,10 @@ public final class PlayersTab extends LinearLayout {
         pad.setPadding(Look.dp(c, 20), Look.dp(c, 4), Look.dp(c, 20), 0);
         pad.addView(in);
         AlertDialog d = new AlertDialog.Builder(c)
-                .setTitle(LocalText.CODE_BUTTON)
+                .setTitle(UiText.label(c, LocalText.CODE_BUTTON))
                 .setView(pad)
-                .setPositiveButton(LocalText.JOIN_BUTTON, (x, w) -> typed(in.getText().toString()))
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(UiText.label(c, LocalText.JOIN_BUTTON), (x, w) -> typed(in.getText().toString()))
+                .setNegativeButton(android.R.string.cancel, null)
                 .create();
         in.setOnEditorActionListener((v, action, e) -> {
             if (action != EditorInfo.IME_ACTION_GO) return false;
@@ -405,7 +407,7 @@ public final class PlayersTab extends LinearLayout {
     // ---- Views in the panel's look (Look; ModsTab's rows) ----
 
     private TextView text(Context c, String s, float sp, int color, boolean medium) {
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);

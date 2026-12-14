@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">現在は未対応</string>
+    <string name="cheats_title">チート</string>
+    <string name="cheats_caution">ゲームをセーブすると、チートで変更した値も保存されます。</string>
+    <string name="cheats_on">ゲーム内パネルの「一般」でチート一覧を確認できます。セーブ時には変更した値も保存されます。</string>
+    <string name="cheats_off">チートなし</string>
+    <string name="cheats_files_title">チートファイル</string>
+    <string name="cheats_files_note">ゲーム付属のファイルと、このバージョン用にインポートした Atmosphère 形式のファイル</string>
+    <string name="cheats_shipped">%1$s（アプリに同梱）</string>
+    <string name="cheats_shipped_missing">付属のチートファイルをパックに追加するには、もう一度ゲームを準備してください</string>
+    <string name="cheats_import_file">チートファイルをインポート…</string>
+    <string name="cheats_export">チートをエクスポート…</string>
+    <string name="cheats_import_zip">チートをインポート…</string>
+    <string name="cheats_remove">削除</string>
+    <string name="cheats_imported">%1$s をインポートしました。次回のゲーム起動時からゲーム内パネルにチートが表示されます。</string>
+    <string name="cheats_refused">%1$s をインポートできませんでした</string>
+    <string name="cheats_zip_done">チートファイル %1$d 件と有効・無効の設定をインポートしました。</string>
+    <string name="cheats_exported">チートをエクスポートしました。</string>
+</resources>

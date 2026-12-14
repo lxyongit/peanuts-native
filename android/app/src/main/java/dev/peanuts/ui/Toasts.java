@@ -39,7 +39,7 @@ public final class Toasts {
         public void show() { Toasts.show(context, text, duration); }
     }
 
-    public static Note makeText(Context c, CharSequence text, int duration) { return new Note(c, text, duration); }
+    public static Note makeText(Context c, CharSequence text, int duration) { return new Note(c, UiText.display(c, text), duration); }
 
     public static Note makeText(Context c, int text, int duration) { return new Note(c, c.getText(text), duration); }
 

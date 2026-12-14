@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.widget.CheckBox;
@@ -36,7 +38,7 @@ final class StepSlider {
         if (left != null || right != null) {
             LinearLayout ends = new LinearLayout(c);
             ends.setOrientation(LinearLayout.HORIZONTAL);
-            TextView l = new TextView(c), r = new TextView(c);
+            TextView l = new UiText.Label(c), r = new UiText.Label(c);
             l.setText(left == null ? "" : left);
             r.setText(right == null ? "" : right);
             l.setTextSize(12);
@@ -60,7 +62,7 @@ final class StepSlider {
         });
         CheckBox def = null;
         if (dflt != null) {
-            def = new CheckBox(c);
+            def = new UiText.Check(c);
             def.setText("Default (" + dflt + ")");
             def.setChecked(!own);
             slider.setAlpha(own ? 1f : 0.4f);

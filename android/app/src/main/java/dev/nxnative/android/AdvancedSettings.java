@@ -2,6 +2,9 @@ package dev.nxnative.android;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.LocaleList;
+
+import dev.peanuts.ui.UiText;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,15 +25,35 @@ final class AdvancedSettings {
 
     private static final String PREFIX = "adv:";
     private static List<AdvancedTable.Row> cache;
+    private static LocaleList searchLocales;
 
     /** The table from the APK's assets (empty when the asset is missing: an APK built without it shows an empty page) */
-    static synchronized List<AdvancedTable.Row> table(Context c) {
+    private static synchronized List<AdvancedTable.Row> rawTable(Context c) {
         if (cache == null) {
             try (InputStream in = c.getAssets().open(AdvancedTable.ASSET)) {
                 cache = AdvancedTable.parse(new String(Streams.readAll(in), StandardCharsets.UTF_8));   // PEANUTS: Android 12 (Streams: the same call from API 33)
             } catch (IOException | IllegalArgumentException e) { cache = new ArrayList<>(); }
         }
         return cache;
+    }
+
+    /** Localized search text belongs to the settings UI only, not the game process or its overrides. */
+    static synchronized List<AdvancedTable.Row> table(Context c) {
+        List<AdvancedTable.Row> rows = rawTable(c);
+        LocaleList locales = c.getResources().getConfiguration().getLocales();
+        if (!locales.equals(searchLocales)) {
+            for (AdvancedTable.Row r : rows) {
+                if (!r.shown()) continue;
+                r.localizedSearch = UiText.label(c, r.area) + " " + UiText.label(c, r.title())
+                        + " " + advice(c, r) + " " + UiText.label(c, r.warn) + " " + UiText.label(c, r.deflt);
+            }
+            searchLocales = locales;
+        }
+        return rows;
+    }
+
+    static String advice(Context c, AdvancedTable.Row r) {
+        return r.tryIf.isEmpty() ? "" : UiText.label(c, "Try this if " + r.tryIf + ".");
     }
 
     private static Map<String, String> meanings;
@@ -78,7 +101,7 @@ final class AdvancedSettings {
     /** name -> {value, "game" | "global"} for every row set that the table still lists, can set and accepts; the others are ignored (a row an update removed, a value it no longer takes) */
     static Map<String, String[]> active(Context c, String titleId, Set<String> protectedKeys) {
         Map<String, String[]> out = new LinkedHashMap<>();
-        for (AdvancedTable.Row r : table(c)) {
+        for (AdvancedTable.Row r : rawTable(c)) {
             if (!r.editable() || !r.forGame(titleId) || protectedKeys != null && protectedKeys.contains(r.name)) continue;
             String g = titleId == null ? null : own(c, r.name, titleId), v = g != null ? g : own(c, r.name, null);
             if (v != null && r.accepts(v)) out.put(r.name, new String[] {v, g != null ? "game" : "global"});

@@ -144,7 +144,7 @@ public final class GameSheet {
         Library lib = Library.now();
         if (lib != null && lib.building(titleId)) {
             BuildSteps.Now n = BuildSteps.now(a);
-            return n != null && !n.mods ? "Building, " + n.percent + " %" : "Building";
+            return n != null && !n.mods ? UiText.label(a, "Building") + " " + n.percent + " %" : "Building";
         }
         BuildQueue.Item q = Library.queued(titleId);
         if (q != null) return queuedWords(q);
@@ -160,12 +160,11 @@ public final class GameSheet {
     /** "Not built yet. Update 1.0.3 and 1 DLC found." */
     private String foundLine() {
         List<String> items = new ArrayList<>();
-        if (chosenUpdate != null) items.add("update " + versionWords(chosenUpdate.version));
+        if (chosenUpdate != null) items.add(UiText.format(a, "Update %1$s", versionWords(chosenUpdate.version)));
         int n = dlcIn();
         if (n > 0) items.add(n == 1 ? "1 DLC" : n + " DLC");
         if (items.isEmpty()) return "Not built yet";
-        String s = String.join(" and ", items);
-        return "Not built yet. " + Character.toUpperCase(s.charAt(0)) + s.substring(1) + " found.";
+        return UiText.label(a, "Not built yet") + " · " + String.join(" · ", items);
     }
 
     /** The DLC that go in: the ones found and not left out, and the ones added here */
@@ -207,7 +206,7 @@ public final class GameSheet {
         if (why != null) { p.enabled = false; p.line = why; return p; }
         if (q != null) {
             String place = BuildPipeline.queueNow() == null ? "" : BuildPipeline.queueNow().placeText(q);
-            p.line = "Keeps its place" + (place.isEmpty() ? "" : ", " + place) + ", with the files chosen here";
+            p.line = UiText.label(a, "Keep queue position and use the selected files") + (place.isEmpty() ? "" : " · " + place.replace(" of ", "/"));
         } else {
             String forAll = nupForPrograms();
             p.line = toQueue ? queueLine() : differs(a, title) ? "Imports the game files again first" : isDirectBuild() ? "Reads your NSP/XCI files directly, no .nup copy"
@@ -840,10 +839,10 @@ public final class GameSheet {
         return updateDiffers(a, t);
     }
 
-    /** ", recommended", ", supported" or ", untested" for a version, when the profile names its builds */
+    /** Version status when the profile names its builds. */
     private String stateWord(long version) {
         java.util.Set<Long> known = title.supportedBuilds.isEmpty() ? title.profileBuilds.keySet() : title.supportedBuilds.keySet();   // a built game has the second only
-        return known.isEmpty() ? "" : !known.contains(version) ? ", untested" : version == title.recommendedVersion ? ", recommended" : ", supported";
+        return known.isEmpty() ? "" : " · " + UiText.label(a, !known.contains(version) ? "Untested" : version == title.recommendedVersion ? "Recommended" : "Supported");
     }
 
     private void pickUpdateFile() { LibrarySettings.pickFile(a, REQ_UPDATE, "Pick the update (.nsp, .nsz, .xci or .xcz)"); }
@@ -857,11 +856,13 @@ public final class GameSheet {
         int at = ups.size();
         for (int i = 0; i < ups.size(); i++) {
             LibraryScanner.Source u = ups.get(i);
-            labels[i] = "Update " + versionWords(u.version) + stateWord(u.version) + "\n" + (u.needsImport() ? u.file.getName() + (title.base != null && u.file.equals(title.base.file) ? ", with the game" : "") : "In the game's .nup");
+            labels[i] = UiText.format(a, "Update %1$s", versionWords(u.version)) + stateWord(u.version) + "\n"
+                    + (u.needsImport() ? u.file.getName() + (title.base != null && u.file.equals(title.base.file) ? " · " + UiText.label(a, "Included with the game") : "")
+                    : UiText.label(a, "In the game's .nup"));
             if (chosenUpdate != null && chosenUpdate.version == u.version) at = i;
         }
         long base = LibraryScanner.baseVersion(title);
-        labels[ups.size()] = "No update" + "\nThe base game, " + versionWords(base) + stateWord(base);
+        labels[ups.size()] = UiText.label(a, "No update") + "\n" + UiText.label(a, "Base game") + " " + versionWords(base) + stateWord(base);
         new Sheet(a).setTitle("Update").setSingleChoiceItems(labels, at, (d, w) -> {
             d.dismiss();
             Haptics.play(a.getWindow().getDecorView(), Haptics.Word.TICK);
@@ -1356,7 +1357,7 @@ public final class GameSheet {
         List<String> parts = new ArrayList<>();
         for (Map.Entry<Long, String> e : title.supportedBuilds.entrySet()) {
             String d = e.getValue() != null ? e.getValue() : versionText(e.getKey());
-            parts.add(d + (e.getKey() == title.recommendedVersion ? " (recommended)" : ""));
+            parts.add(d + (e.getKey() == title.recommendedVersion ? " (" + UiText.label(a, "Recommended") + ")" : ""));
         }
         return parts.isEmpty() ? "nothing known" : String.join(", ", parts);
     }
@@ -1435,9 +1436,8 @@ public final class GameSheet {
     private void startBuild() {
         if (title == null || probing != null) return;   // probing: the picked update is still being read, and its version decides the request
         if (chosenVersionState() == LibraryScanner.VersionState.UNSUPPORTED) {
-            PUi.confirmDanger(a, "Build anyway?", "Version " + versionText(chosenUpdate != null ? chosenUpdate.version : LibraryScanner.baseVersion(title))
-                            + " is untested. This app version supports " + supportedShortText() + ". The build goes on without that check, so the game may not start, "
-                            + "may crash or may draw parts wrongly, and its first build is slower because it looks at every shader. Your game files and saves do not change.",
+            PUi.confirmDanger(a, "Untested game version", dev.nxnative.android.VersionNotice.buildWarning(a,
+                            versionWords(chosenUpdate != null ? chosenUpdate.version : LibraryScanner.baseVersion(title)), supportedShortText()),
                     "Build anyway", () -> doStartBuild(true));
         } else doStartBuild(false);
     }

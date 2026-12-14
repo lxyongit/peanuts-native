@@ -70,14 +70,14 @@ final class Overlay {
 
     /** The master switch and, below it, one switch per item (main screen dialog, in-game settings) */
     static void rows(Context c, LinearLayout box, String masterNote) {
-        CheckBox master = new CheckBox(c);
+        CheckBox master = new dev.peanuts.ui.UiText.Check(c);
         master.setText("Show the overlay over the game" + (masterNote != null ? masterNote : ""));
         master.setChecked(Prefs.overlay(c));
         box.addView(master);
         List<CheckBox> items = new ArrayList<>();
         int indent = Math.round(24 * c.getResources().getDisplayMetrics().density);
         for (String[] it : ITEMS) {
-            CheckBox b = new CheckBox(c);
+            CheckBox b = new dev.peanuts.ui.UiText.Check(c);
             b.setText(it[1]);
             b.setChecked(Prefs.overlayItem(c, it[0]));
             b.setEnabled(master.isChecked());

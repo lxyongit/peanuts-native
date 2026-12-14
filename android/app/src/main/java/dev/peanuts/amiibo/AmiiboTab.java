@@ -1,5 +1,7 @@
 package dev.peanuts.amiibo;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.graphics.Outline;
 import android.graphics.Typeface;
@@ -78,7 +80,7 @@ public final class AmiiboTab {
 
         EditText search = new EditText(a);
         search.setSingleLine(true);
-        search.setHint("Search all amiibo");
+        search.setHint(UiText.label(search.getContext(), "Search all amiibo"));
         search.setText(query);
         search.setTextSize(15);
         search.setTextColor(Look.TEXT);
@@ -118,7 +120,7 @@ public final class AmiiboTab {
         String[] words = {"Suggest one of mine", "Only light up this tab", "Place my last one at once"};
         int now = PeanutsPrefs.amiiboWhen(a);
         for (int i = 0; i < words.length; i++) {
-            RadioButton r = new RadioButton(a);
+            RadioButton r = new UiText.Radio(a);
             r.setId(View.generateViewId());
             r.setText(words[i]);
             r.setTextColor(Look.TEXT);
@@ -274,7 +276,7 @@ public final class AmiiboTab {
         if (own == null) return;
         dev.peanuts.ui.MenuFeel.select(a.getWindow().getDecorView().findFocus());
         if (AmiiboWatch.status().searching()) AmiiboWatch.place(own);
-        else if (!AmiiboWatch.placeAhead(own)) android.widget.Toast.makeText(a, "This game's build has no amiibo stand yet.", android.widget.Toast.LENGTH_LONG).show();
+        else if (!AmiiboWatch.placeAhead(own)) dev.peanuts.ui.Toasts.makeText(a, "This game's build has no amiibo stand yet.", android.widget.Toast.LENGTH_LONG).show();
     }
 
     // ---- views in the panel's look ----
@@ -323,7 +325,7 @@ public final class AmiiboTab {
     }
 
     private static TextView text(Activity a, String s, float sp, int color, boolean bold) {
-        TextView t = new TextView(a);
+        TextView t = new UiText.Label(a);
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);

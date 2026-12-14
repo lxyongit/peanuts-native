@@ -1,0 +1,18 @@
+<resources>
+    <string name="retro_invalid">RetroApp のリクエストが無効です。</string>
+    <string name="retro_permission">続行するには、すべてのファイルへのアクセスを許可してください。</string>
+    <string name="retro_game">受け取ったファイルにプレイ可能なゲームがありません。</string>
+    <string name="retro_busy">「Builds」で現在の処理を確認してから、もう一度お試しください。</string>
+    <string name="retro_preparing">ゲームを準備中…</string>
+    <string name="retro_driver">GPU ドライバーを設定中…</string>
+    <string name="retro_install">この GPU ドライバーをインストールして使用しますか？信頼できるドライバーのみインストールしてください。\n\n%1$s</string>
+    <string name="retro_gpu_failed">設定に失敗したため、現在のドライバーを使用します。</string>
+    <string name="retro_cheats">このバージョンのチートを読み込めませんでした。</string>
+    <string name="retro_failure">RetroApp のリクエストに失敗しました。</string>
+    <string name="firmware_checking">端末のファームウェアを確認中…</string>
+    <string name="firmware_downloading">ファームウェアをダウンロード中…</string>
+    <string name="firmware_extracting">ファームウェアを展開中…</string>
+    <string name="firmware_installing">ファームウェアをインストール中…</string>
+    <string name="firmware_failed">ファームウェアを準備できませんでした。接続と空き容量を確認して再試行するか、「設定 › 本体」からインポートしてください。</string>
+    <string name="firmware_retry">再試行</string>
+</resources>

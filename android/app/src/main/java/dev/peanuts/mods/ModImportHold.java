@@ -49,8 +49,8 @@ public final class ModImportHold extends Service {
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Adding mods", NotificationManager.IMPORTANCE_LOW));
         Notification.Builder b = new Notification.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle("Adding a mod")
                 .setContentText("It shows in the game's Mods & Cheats when it is done.").setOngoing(true).setOnlyAlertOnce(true).setProgress(0, 0, true);
-        Intent open = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (open != null) b.setContentIntent(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        Intent open = new android.content.Intent(this, dev.nxnative.android.MainActivity.class);
+        b.setContentIntent(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         try {
             startForeground(NOTE, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
         } catch (RuntimeException e) {

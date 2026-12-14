@@ -90,7 +90,7 @@ public final class UpdatePage extends Activity {
         try { build(); }
         catch (RuntimeException | LinkageError e) {   // the page comes at a start: nothing in it may close the app
             Log.e(TAG, "the update page did not open", e);
-            android.widget.Toast.makeText(this, "The update page could not be shown. The newest version is on the project's releases page.", android.widget.Toast.LENGTH_LONG).show();
+            dev.peanuts.ui.Toasts.makeText(this, "The update page could not be shown. The newest version is on the project's releases page.", android.widget.Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -355,8 +355,8 @@ public final class UpdatePage extends Activity {
 
     /** The Builds page, as a build's notification opens it */
     private void builds() {
-        Intent i = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (i != null) startActivity(i.putExtra(dev.peanuts.build.BuildPipeline.OPEN_BUILDS, "now"));
+        Intent i = new android.content.Intent(this, dev.nxnative.android.MainActivity.class);
+        startActivity(i.putExtra(dev.peanuts.build.BuildPipeline.OPEN_BUILDS, "now"));
         finish();
     }
 

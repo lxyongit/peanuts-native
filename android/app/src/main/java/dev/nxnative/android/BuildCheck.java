@@ -249,7 +249,7 @@ final class BuildCheck {
         return true;
     }
 
-    private static long parse(String version) {
+    static long parse(String version) {
         try { return Long.parseLong(version); } catch (NumberFormatException e) { return -1; }
     }
 

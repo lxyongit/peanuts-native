@@ -17,6 +17,7 @@ final class AdvancedTable {
     static final String[] AREAS = {"Graphics", "Performance", "Memory", "Input", "Audio", "Packing", "Game", "Diagnostics"};
 
     static final class Row {
+        String localizedSearch = "";
         String name = "", tier = "", area = "", label = "", tryIf = "", type = "", choices = "", deflt = "", scope = "", warn = "", owner = "", profileKey = "", games = "", fixes = "", reason = "";
 
         boolean shown() { return !tier.equals("internal"); }
@@ -142,7 +143,7 @@ final class AdvancedTable {
             boolean exact = q.equals(r.name.toLowerCase(Locale.ROOT));
             if (r.developer() && !dev && !exact) continue;
             if (r.owned() && !dev) continue;   // a launcher control already sets it: listed only for developers
-            String hay = (r.name + " " + r.label + " " + r.tryIf + " " + r.fixes.replace(';', ' ') + " " + r.area).toLowerCase(Locale.ROOT);
+            String hay = (r.name + " " + r.label + " " + r.tryIf + " " + r.fixes.replace(';', ' ') + " " + r.area + " " + r.localizedSearch).toLowerCase(Locale.ROOT);
             boolean all = true;
             for (String w : words) if (!hay.contains(w)) { all = false; break; }
             if (!all) continue;

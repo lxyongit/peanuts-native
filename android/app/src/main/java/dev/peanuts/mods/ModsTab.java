@@ -1,5 +1,7 @@
 package dev.peanuts.mods;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -310,7 +312,7 @@ public final class ModsTab {
         LinearLayout line = new LinearLayout(c);
         line.setOrientation(LinearLayout.HORIZONTAL);
         line.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = new TextView(c);
+        TextView name = new UiText.Label(c);
         name.setText(b.cheat.name);
         name.setTextSize(14);
         name.setTextColor(TEXT);
@@ -323,7 +325,7 @@ public final class ModsTab {
         cl.leftMargin = Math.round(6 * dp);
         line.addView(b.chip, cl);
         col.addView(line);
-        b.desc = new TextView(c);
+        b.desc = new UiText.Label(c);
         b.desc.setTextSize(12);
         b.desc.setTextColor(Color.LTGRAY);
         b.desc.setVisibility(View.GONE);
@@ -531,7 +533,7 @@ public final class ModsTab {
         LinearLayout box = new LinearLayout(c);
         box.setOrientation(LinearLayout.VERTICAL);
         box.addView(bar);
-        b.mark = new TextView(c);   // the marker of a set number: the file's own beside it (Reset in the details brings it back)
+        b.mark = new UiText.Label(c);   // the marker of a set number: the file's own beside it (Reset in the details brings it back)
         b.mark.setTextSize(11);
         b.mark.setTextColor(QUIET);
         b.mark.setMaxLines(1);
@@ -554,7 +556,7 @@ public final class ModsTab {
     /** A round − or + for touch (not focusable: the controller's left and right step the field) */
     private static TextView stepper(Context c, String sign, View.OnClickListener click) {
         float dp = c.getResources().getDisplayMetrics().density;
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText(sign);
         t.setTextSize(18);
         t.setTextColor(TEXT);
@@ -692,7 +694,7 @@ public final class ModsTab {
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(c);   // Sheet puts the scroll below on the panel's edges
         box.text(line(b));
         box.note("From " + b.source + "." + (b.group.isEmpty() ? "" : " In " + b.group + "."));
-        TextView code = new TextView(c);
+        TextView code = new UiText.Label(c);
         code.setText(String.join("\n", changed(b) ? CheatValues.lines(b.cheat, b.number) : b.cheat.lines));   // with the number set in the tab
         code.setTypeface(Typeface.MONOSPACE);
         code.setTextSize(12);
@@ -749,7 +751,7 @@ public final class ModsTab {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = Math.round(5 * dp);
         r.setLayoutParams(lp);
-        TextView name = new TextView(c);
+        TextView name = new UiText.Label(c);
         name.setText(m.name);
         name.setTextSize(14);
         name.setTextColor(TEXT);
@@ -800,19 +802,19 @@ public final class ModsTab {
         bar.setBackground(bg);
         LinearLayout col = new LinearLayout(c);
         col.setOrientation(LinearLayout.VERTICAL);
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText("Restart the game to apply");
         t.setTextSize(13);
         t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setTextColor(0xFF2A1D0C);
         col.addView(t);
-        TextView n = new TextView(c);
+        TextView n = new UiText.Label(c);
         n.setText("Save in the game first");
         n.setTextSize(12);
         n.setTextColor(0xFF2A1D0C);
         col.addView(n);
         bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        Button go = new Button(c);
+        Button go = new UiText.Action(c);
         go.setText("Restart");
         go.setAllCaps(false);
         go.setTextColor(YELLOW);
@@ -846,7 +848,7 @@ public final class ModsTab {
 
     private static TextView chip(Context c, String s) {
         float dp = c.getResources().getDisplayMetrics().density;
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText(s);
         t.setTextSize(11);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -862,7 +864,7 @@ public final class ModsTab {
 
     /** A heading as SidePanel.head makes it (PanelPolish gives it the panel's heading look) */
     private static TextView head(Context c, String s) {
-        TextView h = new TextView(c);
+        TextView h = new UiText.Label(c);
         h.setText(s);
         h.setTypeface(Typeface.DEFAULT_BOLD);
         h.setTextSize(15);
@@ -872,7 +874,7 @@ public final class ModsTab {
 
     /** A note as SidePanel.note makes it */
     private static TextView note(Context c, String s) {
-        TextView n = new TextView(c);
+        TextView n = new UiText.Label(c);
         n.setText(s);
         n.setTextSize(12);
         n.setTextColor(Color.LTGRAY);
@@ -893,7 +895,7 @@ public final class ModsTab {
             TextView g = chip(c, x[0]);
             g.setTextColor(TEXT);
             l.addView(g);
-            TextView t = new TextView(c);
+            TextView t = new UiText.Label(c);
             t.setText(x[1]);
             t.setTextSize(11);
             t.setTextColor(QUIET);

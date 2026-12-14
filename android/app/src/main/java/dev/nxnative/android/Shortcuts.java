@@ -33,8 +33,7 @@ final class Shortcuts {
     }
 
     static boolean supported(Context c) {
-        ShortcutManager sm = c.getSystemService(ShortcutManager.class);
-        return sm != null && sm.isRequestPinShortcutSupported();
+        return dev.peanuts.launch.GameShortcuts.supported(c);
     }
 
     /** Asks the launcher to pin the game's shortcut (the launcher shows its own confirmation); a shortcut already pinned is updated in place */

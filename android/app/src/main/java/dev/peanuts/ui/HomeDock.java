@@ -84,7 +84,7 @@ final class HomeDock extends FrameLayout {
         glass.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         field.addView(glass, new LinearLayout.LayoutParams(PUi.dp(c, 24), PUi.dp(c, 24)));
         edit = new EditText(c);
-        edit.setHint("A game's name");
+        edit.setHint(UiText.label(edit.getContext(), "A game's name"));
         edit.setSingleLine(true);
         edit.setBackground(null);
         edit.setTextSize(17);

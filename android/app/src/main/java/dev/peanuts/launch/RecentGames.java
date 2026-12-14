@@ -54,7 +54,7 @@ public final class RecentGames {
 
     private static void publish(Context c, List<Entry> list) {
         ShortcutManager sm = c.getSystemService(ShortcutManager.class);
-        if (sm == null) return;
+        if (sm == null || !GameShortcuts.entryEnabled(c)) return;
         List<android.content.pm.ShortcutInfo> infos = new ArrayList<>();
         int room = Math.max(1, sm.getMaxShortcutCountPerActivity());
         for (Entry e : list) {

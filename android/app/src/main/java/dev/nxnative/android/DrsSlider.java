@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.widget.CheckBox;
@@ -50,7 +52,7 @@ final class DrsSlider {
         });
         CheckBox dflt = null;
         if (dfltLabel != null) {
-            dflt = new CheckBox(c);
+            dflt = new UiText.Check(c);
             dflt.setText(dfltLabel);
             dflt.setChecked(!own);
             slider.setAlpha(own ? 1f : 0.4f);

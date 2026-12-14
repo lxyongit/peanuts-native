@@ -1,0 +1,18 @@
+<resources>
+    <string name="retro_invalid">Invalid RetroApp request.</string>
+    <string name="retro_permission">Allow all files access to continue.</string>
+    <string name="retro_game">No playable game was found in the supplied files.</string>
+    <string name="retro_busy">Check the current job in Builds before trying again.</string>
+    <string name="retro_preparing">Preparing game…</string>
+    <string name="retro_driver">Configuring GPU driver…</string>
+    <string name="retro_install">Install and use this GPU driver? Only install drivers you trust.\n\n%1$s</string>
+    <string name="retro_gpu_failed">Driver setup failed. Continuing with the current driver.</string>
+    <string name="retro_cheats">Could not import cheats for this build.</string>
+    <string name="retro_failure">RetroApp request failed.</string>
+    <string name="firmware_checking">Checking local firmware…</string>
+    <string name="firmware_downloading">Downloading firmware…</string>
+    <string name="firmware_extracting">Extracting firmware…</string>
+    <string name="firmware_installing">Installing firmware…</string>
+    <string name="firmware_failed">Could not prepare the firmware. Check your connection and free space, then retry. You can also import firmware in Settings › Console.</string>
+    <string name="firmware_retry">Retry</string>
+</resources>

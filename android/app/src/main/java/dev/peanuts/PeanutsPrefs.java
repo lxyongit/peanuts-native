@@ -24,7 +24,7 @@ public final class PeanutsPrefs {
 
     // ---- Setup ----
 
-    /** files/keys/prod.keys: where LibrarySettings copies the picked prod.keys (never shipped) — PEANUTS: fixed a stale comment naming the deleted SetupActivity */
+    /** files/keys/prod.keys: shared by BundledKeys and the LibrarySettings picker. PEANUTS: fixed a stale comment naming the deleted SetupActivity */
     public static File keysFile(Context c) { return new File(new File(c.getFilesDir(), "keys"), "prod.keys"); }
     /** files/firmware/fonts: the shared fonts extracted from the user's firmware (standard.ttf, nintendo_ext.ttf) */
     public static File fontsDir(Context c) { return new File(new File(c.getFilesDir(), "firmware"), "fonts"); }
@@ -34,7 +34,11 @@ public final class PeanutsPrefs {
     public static boolean hasKeys(Context c) { return keysFile(c).isFile() && keysFile(c).length() > 0; }
     /** files/firmware/miimodel: the console's MiiModel system data extracted from the user's firmware beside the fonts (nximport.c font_try_mii), for DM_MII_MODEL */
     public static File miiModelDir(Context c) { return new File(fontsDir(c).getParentFile(), "miimodel"); }
-    public static boolean hasFonts(Context c) { return new File(fontsDir(c), "standard.ttf").isFile(); }
+    public static boolean hasFonts(Context c) {
+        File dir = fontsDir(c);
+        File standard = new File(dir, "standard.ttf"), extended = new File(dir, "nintendo_ext.ttf");
+        return standard.isFile() && standard.length() > 0 && extended.isFile() && extended.length() > 0;
+    }
 
     public static String firmwareDir(Context c) { return of(c).getString("firmware_dir", null); }
     public static void firmwareDir(Context c, String p) { put(c, "firmware_dir", p); }
@@ -101,8 +105,8 @@ public final class PeanutsPrefs {
         return dev.peanuts.folders.FolderList.home(gameDirs(c), gameFile == null ? null : gameFile.getAbsolutePath());
     }
 
-    /** Settings › Library › Space › Load NSP / XCI directly: false (default in 0.1.10) = import to .nup; true = build and play uncompressed NSP/XCI directly without a .nup copy */
-    public static boolean directNsp(Context c) { return of(c).getBoolean("direct_nsp", false); }
+    /** Read uncompressed NSP/XCI directly by default unless the user opts into .nup copies. */
+    public static boolean directNsp(Context c) { return of(c).getBoolean("direct_nsp", true); }
     public static void directNsp(Context c, boolean on) { of(c).edit().putBoolean("direct_nsp", on).apply(); }
 
     /** Settings › Library › Build folder: null (default) = beside the game, today's behaviour. A folder the user picked, on the phone or an SD card,

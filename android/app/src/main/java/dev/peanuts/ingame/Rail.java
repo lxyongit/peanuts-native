@@ -1,5 +1,7 @@
 package dev.peanuts.ingame;
 
+import dev.peanuts.ui.UiText;
+
 import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -120,10 +122,10 @@ public final class Rail {
         b.setFocusable(true);
         b.setClickable(true);
         b.setDefaultFocusHighlightEnabled(false);   // the panel's yellow frame alone shows the focus (no grey veil over the button)
-        b.setContentDescription("Back");
+        b.setContentDescription(UiText.label(b.getContext(), "Back"));
         b.setOnClickListener(v -> back.run());
         head.addView(b, new LinearLayout.LayoutParams(Look.dp(c, 36), Look.dp(c, 32)));
-        title = new TextView(c);
+        title = new UiText.Label(c);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         title.setTextColor(Look.TEXT);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -185,7 +187,7 @@ public final class Rail {
         item.setFocusable(true);
         item.setClickable(true);
         item.setDefaultFocusHighlightEnabled(false);   // the yellow frame alone, over the peanut block
-        item.setContentDescription(name);
+        item.setContentDescription(UiText.label(item.getContext(), name));
         item.setId(View.generateViewId());
         return item;
     }
@@ -212,7 +214,7 @@ public final class Rail {
         a.setGravity(Gravity.CENTER_VERTICAL);
         a.setPadding(Look.dp(c, 5), Look.dp(c, 4), Look.dp(c, 14), Look.dp(c, 4));
         a.setBackground(Look.round(Look.ROW, Look.dp(c, 999)));
-        TextView k = new TextView(c);
+        TextView k = new UiText.Label(c);
         k.setText(key);
         k.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         k.setTypeface(Typeface.DEFAULT_BOLD);
@@ -224,7 +226,7 @@ public final class Rail {
         dot.setColor(Look.TEXT);
         k.setBackground(dot);
         a.addView(k, new LinearLayout.LayoutParams(Look.dp(c, 24), Look.dp(c, 24)));
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText(label);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         t.setTextColor(Look.TEXT);
@@ -234,7 +236,7 @@ public final class Rail {
         a.addView(t);
         a.setFocusable(false);
         a.setClickable(true);
-        a.setContentDescription(label);
+        a.setContentDescription(UiText.label(a.getContext(), label));
         a.setOnClickListener(v -> run.run());
         head.addView(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         action = a;

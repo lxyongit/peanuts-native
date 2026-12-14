@@ -55,7 +55,7 @@ final class ExitWatch {
 
     // ---- The game's process ----
     private static volatile File recordFile, runLog, logDir;
-    private static volatile String runId, runName;
+    private static volatile String runId, runName, retroParams;
     private static volatile boolean owned;   // this process wrote the record (a screen restored into a new process did not)
 
     /** GameActivity.onCreate, first: the handler; fresh: a new run starts (not a screen created again, not one restored into a new process), so the record is new */
@@ -63,6 +63,8 @@ final class ExitWatch {
         recordFile = record(c);
         logDir = LogProvider.dir(c);
         runId = id; runName = name;
+        if (fresh && c instanceof android.app.Activity)
+            retroParams = ((android.app.Activity) c).getIntent().getStringExtra("retro_run");
         Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
         if (!(prev instanceof OnCrash)) Thread.setDefaultUncaughtExceptionHandler(new OnCrash(prev));
         if (fresh && !owned) begin();
@@ -72,7 +74,7 @@ final class ExitWatch {
         owned = true;
         try {
             Files.write(recordFile.toPath(), ("v=1\ntitle=" + runId + "\nname=" + oneLine(runName) + "\npid=" + android.os.Process.myPid() + "\nstart=" + System.currentTimeMillis()
-                    + "\nstate=running\n").getBytes(StandardCharsets.UTF_8));
+                    + (retroParams == null ? "" : "\nretro=" + oneLine(retroParams)) + "\nstate=running\n").getBytes(StandardCharsets.UTF_8));
         } catch (IOException ignored) { /* no record: no notice */ }
     }
 
@@ -282,6 +284,8 @@ final class ExitWatch {
                 digesting = false;
                 if (a.isFinishing() || a.isDestroyed()) return;
                 shown(a);
+                String params = rec.get("retro");
+                if (params != null) RetroNetwork.report("game_exit", params + " reason=" + end.reason + " status=" + end.status);
                 File dg = log == null ? null : digestOf(log);
                 Errors.Error err = v == null ? null : v.error;   // the catalogue's words for this end (dm/tools/errors.tsv), when the digest named one
                 if (err != null && Errors.fallback(err.id)) err = null;   // a fallback row: ExitNotice's sentence from Android's reason is more exact

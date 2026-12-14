@@ -400,7 +400,7 @@ final class Cheats {
         return c;
     }
 
-    private static byte[] readMax(InputStream in, int max) throws IOException {
+    static byte[] readMax(InputStream in, int max) throws IOException {
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         byte[] buf = new byte[8192];
         for (int n; (n = in.read(buf)) > 0; ) {

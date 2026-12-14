@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.Manifest;
 import android.app.AlertDialog;
 import android.content.ComponentName;
@@ -178,7 +180,7 @@ final class Ondevice {
         final LinearLayout view, card;
         final TextView head, title, status, detail, tile;
         final ProgressBar bar;
-        final Button go, goOn, anyway, update;
+        final Button go, goOn, anyway;
         final Ui.Details why;   // a failed job's technical part (the tool's error, the folders, the logs), closed by default
         final Ui.Action play;
         final View more;
@@ -248,10 +250,6 @@ final class Ondevice {
             anyway = Ui.button(a, "Try anyway…", Ui.Kind.SOFT, v -> tryAnyway());
             anyway.setVisibility(View.GONE);
             Ui.add(card, anyway, 8);
-            // a failed job that this app build cannot finish (PrepareText.FIX_UPDATE): the release app's updater, where it has one
-            update = Ui.button(a, "Check for updates", Ui.Kind.SOFT, v -> Updater.checkNow(a));
-            update.setVisibility(View.GONE);
-            Ui.add(card, update, 8);
             dev.peanuts.ui.BuildLogUi.card(a, card, () -> job == null ? null : new String[] {job.titleId(), job.name(), job.state()});   // PEANUTS: Share log (the build, or the game's newest run) while the job has failed or is paused
             load();
             show();
@@ -408,7 +406,6 @@ final class Ondevice {
             go.setText(running ? "Pause" : "done".equals(st) && !job.apkChanged() ? "Prepare again" : failed ? "Retry" : "pending".equals(st) ? "Start" : "Resume");
             go.setEnabled(!"done".equals(st) || job.apkChanged());
             go.setVisibility(noFix || broken ? View.GONE : View.VISIBLE);
-            update.setVisibility(broken && Updater.available(a) ? View.VISIBLE : View.GONE);
             goOn.setVisibility(alive && job.canGoOn() ? View.VISIBLE : View.GONE);
             anyway.setVisibility(!alive && failed && !noFix && PrepareText.FIX_ANYWAY.equals(job.fix()) && !job.tryAnyway() ? View.VISIBLE : View.GONE);
             keepScreen(running && Prefs.keepScreenPreparing(a));
@@ -753,7 +750,7 @@ final class Ondevice {
 
         void goOrPause() {
             if (job == null) return;
-            if (go.getText().toString().equals("Pause")) { pauseJob("launcher"); return; }
+            if (UiText.source(go).toString().equals("Pause")) { pauseJob("launcher"); return; }
             // PEANUTS: a finished job of an earlier app version (its shaders or code are another version's: the card comes back with "Resume" after an update). Its
             // game is built again from this fork's build sheet, which keeps the pack's note, its companion and its builds with mods in step (dev.peanuts.build.Prepare);
             // upstream's own job from here made the shaders again and nothing else

@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -193,8 +195,8 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         InGamePanel.attach(this, root, panel);   // PEANUTS: the game menu at the left (dev.peanuts.ingame.GameMenu) and its swipe in from the left edge
         // Paused (pause(): the in-game panel's Pause, or the screen coming back with pause-on-return on): the game is suspended until a tap, or A / Start on a gamepad.
         // Under the panel and its handle, so Stop stays reachable
-        pausedView = new TextView(this);
-        pausedView.setText("Paused\n\nTap to continue  (A or Start on a gamepad)");
+        pausedView = new UiText.Label(this);
+        pausedView.setText(UiText.label(this, "Paused") + "\n\n" + UiText.label(this, "Tap to continue  (A or Start on a gamepad)"));
         pausedView.setTextColor(Color.WHITE);
         pausedView.setTextSize(22);
         pausedView.setGravity(Gravity.CENTER);
@@ -420,8 +422,12 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         GpuDriver.Info drv = GpuDriver.selected(this, titleId());
         String st = Native.skipStatus();
         Native.note("skipped work: notice shown (" + pct + " % of draws; driver: " + (drv == null ? "system" : drv.label()) + ")");
-        TextView h = new TextView(this);
-        h.setText(SkipNotice.noMesh(st) ? SkipNotice.textNoMesh(pct) : SkipNotice.text(pct, drv == null ? null : drv.label()));
+        TextView h = new UiText.Label(this);
+        String driverName = drv == null ? null : drv.label();
+        h.setText(SkipNotice.noMesh(st)
+                ? UiText.format(this, "This GPU has no mesh shading. %1$d%% of draws were skipped. Some models are missing. Changing drivers may not help.", pct)
+                : UiText.format(this, "Driver %2$s skipped %1$d%% of draws. Try another GPU driver in Settings or Game settings.",
+                        pct, android.text.TextUtils.isEmpty(driverName) ? UiText.label(this, "System") : driverName));
         h.setTextColor(Color.WHITE);
         h.setTextSize(13);
         float dp = getResources().getDisplayMetrics().density;
@@ -456,7 +462,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             warmQuiet = true;
         } else if (dev.peanuts.ui.WarmNotice.shown(n)) {
             if (warmView == null) {
-                warmView = new TextView(this);
+                warmView = new UiText.Label(this);
                 warmView.setTextColor(Color.WHITE);
                 warmView.setTextSize(13);
                 float dp = getResources().getDisplayMetrics().density;
@@ -472,7 +478,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                 rootView.addView(warmView, panel != null ? rootView.indexOfChild(panel) : rootView.getChildCount(), lp);
                 Native.note("preparing graphics: notice shown (" + n + " pipelines waiting)");
             }
-            warmView.setText(dev.peanuts.ui.WarmNotice.text(n));
+            warmView.setText(UiText.format(this, "Preparing graphics. Pipelines left: %1$d. Parts of the picture may be missing on first run.", n));
         } else if (warmView != null) {
             rootView.removeView(warmView);
             warmView = null;
@@ -949,7 +955,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
      */
     private void readinessDialog(String title, String msg, String details, String report, String go, boolean required) {
         String id = titleId();
-        android.widget.CheckBox again = required ? null : new android.widget.CheckBox(this);
+        android.widget.CheckBox again = required ? null : new UiText.Check(this);
         AlertDialog.Builder b = new dev.peanuts.ui.Sheet(this).setTitle(title).setCancelable(false).setNeutralButton("Details", null);
         if (again == null) b.setMessage(msg);
         else {
@@ -1832,8 +1838,9 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         int how = Prefs.panelPad(this);
         String pad = how == PadPanel.OPEN_OFF ? "" : how == PadPanel.OPEN_HOME ? "\nController: press Home" : how == PadPanel.OPEN_MINUS_PLUS ? "\nController: hold − and +"
                 : "\nController: press Home, or hold − and +";
-        TextView h = new TextView(this);
-        h.setText("Menu: swipe in from the right edge, or press Back" + pad);
+        TextView h = new UiText.Label(this);
+        h.setText(UiText.label(this, "Menu: swipe in from the right edge, or press Back")
+                + (pad.isEmpty() ? "" : "\n" + UiText.label(this, pad.substring(1))));
         h.setTextColor(Color.WHITE);
         h.setTextSize(14);
         float dp = getResources().getDisplayMetrics().density;

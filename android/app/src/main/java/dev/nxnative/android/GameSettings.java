@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.AlertDialog;
 import android.text.InputType;
 import android.view.Gravity;
@@ -178,7 +180,7 @@ final class GameSettings {
         speed.info = "The in-game panel changes the frame rate cap, Hold 60 fps, Full game speed and frame generation while the game runs.";
         Profile prof = Profile.of(id);
         if (prof == null || prof.options.stream().noneMatch(o -> o.live)) options.info = "These apply at the next start.";
-        advanced.info = "For testing and troubleshooting.";
+        advanced.info = UiText.label(a, "For testing and troubleshooting.");
 
         // ---- Picture ----
         List<ResPresets.Preset> rps = ResPresets.presets(prof);
@@ -340,7 +342,7 @@ final class GameSettings {
         String env = Prefs.gameEnv(a, id);
         int envLines = env.isEmpty() ? 0 : env.split("\n").length;
         advanced.add(new Ui.Setting(a, "📝", "Extra environment", v -> env(a, g, again))
-                .value(envLines == 0 ? "None" : envLines + (envLines == 1 ? " line: " : " lines: ") + env.replace('\n', ' ')).chevron(a));
+                .value(envLines == 0 ? "None" : UiText.format(a, "Lines: %1$d", envLines) + " · " + env.replace('\n', ' ')).chevron(a));
 
         options.rows.addView(dev.peanuts.mods.CheatsPage.entry(a, id, g.name, g.gameDir, g.packDir, again));   // PEANUTS: Mods & Cheats, above Companion: its page has the cheats and the Mods section (install, on/off, delete; a code mod's build with mods)
         options.rows.addView(dev.peanuts.settings.CompanionSection.view(a, id, dev.peanuts.settings.CompanionSection.root(g.packDir)));   // PEANUTS: the Companion section (install/update/remove, second screen)
@@ -421,9 +423,9 @@ final class GameSettings {
             Runnable show = () -> {
                 s.rows.setVisibility(advancedOpen ? View.VISIBLE : View.GONE);
                 sum.setText(advancedOpen ? s.info : s.info + " " + String.join(", ", s.titles) + ".");
-                act.setText(advancedOpen ? "Hide" : "Show " + s.titles.size());
+                act.setText(advancedOpen ? "Hide" : UiText.format(a, "Show %1$d", s.titles.size()));
                 ch.setRotation(advancedOpen ? -90 : 90);
-                head.setContentDescription(advancedOpen ? "Hide Advanced" : "Show Advanced, " + s.titles.size() + " settings");
+                head.setContentDescription(advancedOpen ? UiText.label(a, "Hide Advanced") : UiText.format(a, "Show %1$d", s.titles.size()));
             };
             head.setOnClickListener(v -> { advancedOpen = !advancedOpen; show.run(); });
             show.run();
@@ -534,7 +536,7 @@ final class GameSettings {
     static String gpuTsLabel(MainActivity a, String id) {
         String m = Prefs.gpuTs(a, id);
         Profile p = Profile.of(id);
-        return m != null ? gpuTsName(m) : "Game default · " + gpuTsName(p == null ? "segment" : p.gpuTs);
+        return m != null ? gpuTsName(m) : UiText.label(a, "Game default") + " · " + UiText.label(a, gpuTsName(p == null ? "segment" : p.gpuTs));
     }
 
     /**
@@ -553,7 +555,7 @@ final class GameSettings {
                 + "submission (the older behaviour). A DM_NVN_GPU_TS line in env.txt wins.");
         android.widget.RadioGroup rg = new android.widget.RadioGroup(a);
         for (int k = 0; k < labels.length; k++) {
-            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            android.widget.RadioButton rb = new UiText.Radio(a);
             rb.setText(labels[k]);
             rb.setId(k + 1);
             rg.addView(rb);
@@ -598,15 +600,15 @@ final class GameSettings {
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
         AlertDialog[] d = new AlertDialog[1];
         boolean simple = Prefs.simpleRes(a, g.titleId);
-        box.text(ResPresets.NOTE + " Menus and text follow the window. Sizes marked about are estimates. The 3D pictures are made from your game files when the game is prepared.");
+        box.text(UiText.label(a, ResPresets.NOTE) + " " + UiText.label(a, "Menus and text follow the window. Sizes marked about are estimates. The 3D pictures are made from your game files when the game is prepared."));
         android.widget.RadioGroup rg = new android.widget.RadioGroup(a);
         for (int k = 0; k <= (simple ? ps.size() - 1 : ps.size()); k++) {   // the tester rows add Advanced after the presets
-            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            android.widget.RadioButton rb = new UiText.Radio(a);
             if (k < ps.size()) {
                 ResPresets.Preset p = ps.get(k);
                 boolean missing = p.overlay() && SceneRes.overlay(rows, pd, p.id) == null;
                 rb.setText(ResPresets.itemText(p, k == 0, p.id.equals(recPreset)) + (missing ? " \u00b7 needs Prepare again" : ""));
-            } else rb.setText("Advanced (for testers)\nwindow and 3D scene set apart");
+            } else rb.setText(UiText.label(a, "Advanced (for testers)") + "\n" + UiText.label(a, "Set the window and 3D scene separately"));
             rb.setId(k + 1);
             rg.addView(rb);
         }
@@ -654,7 +656,7 @@ final class GameSettings {
                   + "Made from your game files when the game is prepared; applies at the next start. A DM_ROMFS_OVERLAY line in env.txt wins.");
         android.widget.RadioGroup rg = new android.widget.RadioGroup(a);
         for (int k = 0; k < labels.length; k++) {
-            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            android.widget.RadioButton rb = new UiText.Radio(a);
             rb.setText(labels[k]);
             rb.setId(k + 1);
             rg.addView(rb);
@@ -881,7 +883,7 @@ final class GameSettings {
         t.setHint("DM_WATCH_STALL=25");
         t.setText(Prefs.gameEnv(a, g.titleId));
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
-        box.text("KEY=VALUE lines for the host, one a line (# starts a comment). They come after env.txt and win over it, for " + g.name + " only.");
+        box.text(UiText.format(a, "For %1$s only. Enter one KEY=VALUE per line. # starts a comment. These lines override env.txt.", g.name));
         box.group(t);
         Ui.sheet(a, "Extra environment · " + g.name, box).setPositiveButton("Save", (x, w) -> { Prefs.gameEnv(a, g.titleId, t.getText().toString()); done.run(); })
                 .setNeutralButton("Clear", (x, w) -> { Prefs.gameEnv(a, g.titleId, null); done.run(); }).setNegativeButton("Cancel", null).show();

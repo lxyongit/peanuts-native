@@ -19,6 +19,11 @@ final class GpuGl {
     private static volatile String vendor, renderer, version;
     private static volatile boolean done;
     private static boolean started;
+    private static final java.util.concurrent.CountDownLatch ready = new java.util.concurrent.CountDownLatch(1);
+
+    static String awaitName() throws InterruptedException {
+        return ready.await(3, java.util.concurrent.TimeUnit.SECONDS) ? name() : null;
+    }
 
     /** The GPU's short name (Readiness.gpuName), null until known */
     static String name() { return Readiness.gpuName(renderer); }
@@ -34,6 +39,7 @@ final class GpuGl {
             query();
             Prefs.rememberGlFacts(app, Recommend.glFacts(vendor, version));
             done = true;
+            ready.countDown();
             android.util.Log.i("nxnative", "GLES: " + vendor + " / " + renderer + " / " + version);
             if (then != null) new android.os.Handler(android.os.Looper.getMainLooper()).post(then);
         }, "nx-gpu-gl").start();

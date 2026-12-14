@@ -57,8 +57,6 @@ final class Prepare {
     static final String RETRY_SHARE = "Tap Retry. If it stops again, share the build log with a bug report.";
     /** Where a build with mods is started again (it has no card of its own) */
     private static final String MODS_AGAIN = "Try again from the game's Mods section: hold the cover, then open the Game tab.";
-    /** A game version none of the app's list for the game names: the card's first line (the checker's own words go to Details) */
-    private static final String UNTESTED = "This game version is untested. To try it anyway, open the game page and tap Build anyway.";
     /** The pause reasons the watchdog keeps a job with (BuildWatch): it hung and its processes were ended; its process ended, or it stalled, and nothing runs it */
     static final String HUNG = "hung", ENDED = "ended";
     /** Where the packer's processes are looked up (BuildWatch.pids, cpuTicks), and the clock ticks of their CPU times */
@@ -154,32 +152,35 @@ final class Prepare {
         }
         // 2. the dump. A version this app's profile does not list (otherBuild) used to be retried silently here ("Try anyway" done for the player without asking:
         // found in review, the DQ3 HD-2D case — ~10 minutes lost on a build the sheet never warned about). Now it only goes on when the sheet's own
-        // Version row got the player's explicit "Build anyway" for this request (consent); a resumed job that was already marked tryAnyway (anyBuild from the
+        // Version row or RetroApp dialog got the player's explicit "Build anyway" for this request (consent); a resumed job that was already marked tryAnyway (anyBuild from the
         // existing job.json) still resumes as it was, since that choice was already made once
         Object r = program > 0 ? Upstream.dumpCheckProgram(dump, program, fresh) : Upstream.dumpCheck(dump, fresh, anyBuild);
         String error = (String) Upstream.get(r, "error");
         if (error != null && !anyBuild && Boolean.TRUE.equals(Upstream.get(r, "otherBuild"))) {
             if (!consent && !had) {
-                String detail = Upstream.str(Upstream.get(r, "detail"));
-                throw new BuildListener.Failure(UNTESTED + "\n" + error + (detail.isEmpty() ? "" : "\n" + detail)
-                        + "\nBuild anyway may make a game that does not start or crashes, and its first build looks at every shader.",
-                        BuildListener.WRONG_VERSION);
+                log("prepare: " + error + "\n" + Upstream.str(Upstream.get(r, "detail")));
+                throw new BuildListener.Failure(dev.nxnative.android.VersionNotice.forDump(c, dump, id), BuildListener.WRONG_VERSION);
             }
             log("prepare: untested version (" + error + "), building anyway (the player chose Build anyway)");
-            Object again = Upstream.dumpCheck(dump, fresh, true);
-            if (Upstream.get(again, "error") == null) { r = again; error = null; anyBuild = true; p.on(percent.percent(), "Untested game version, building it anyway"); }
+            r = Upstream.dumpCheck(dump, fresh, true);
+            error = (String) Upstream.get(r, "error");
+            if (error == null) { anyBuild = true; p.on(percent.percent(), "Untested game version, building it anyway"); }
         }
         if (error != null) {
             // not a version mismatch (that already returned above): an incomplete/corrupt dump, no RomFS, the wrong title ID, a bad file name, … — a bad dump,
             // not a missing one (found in review; this used to say FILE_MISSING and offer "pick the file again", which does not fix a bad dump)
-            boolean other = Boolean.TRUE.equals(Upstream.get(r, "otherBuild"));
+            if (Boolean.TRUE.equals(Upstream.get(r, "otherBuild"))) {
+                // Even with consent, no version had the files required to build it.
+                throw new BuildListener.Failure(dev.peanuts.ui.UiText.label(c, "No complete version was found. Check the game files and the update."),
+                        BuildListener.INVALID_DUMP);
+            }
             String detail = Upstream.str(Upstream.get(r, "detail"));
-            String flat = other ? null : VersionFolder.why(dump);   // one version's folder: where its files go, not "pick the folder above it" (GitHub issue #370)
+            String flat = VersionFolder.why(dump);   // one version's folder: where its files go, not "pick the folder above it" (GitHub issue #370)
             // the card's first line in the player's words; the checker's own sentence (file names, folders, title IDs) goes to Details. A version's folder
             // (VersionFolder) is the exception: its sentence is the fix, so it is the first line
-            String head = flat != null ? flat : other ? "This game version is untested." : "Checking the game files stopped. The app cannot use these game files as they are.";
+            String head = flat != null ? flat : "Checking the game files stopped. The app cannot use these game files as they are.";
             throw new BuildListener.Failure(head + (flat != null ? "" : "\n" + error) + (detail.isEmpty() ? "" : "\n" + detail),
-                    other ? BuildListener.WRONG_VERSION : BuildListener.INVALID_DUMP);
+                    BuildListener.INVALID_DUMP);
         }
         String rid = Upstream.str(Upstream.get(r, "titleId"));
         if (!rid.isEmpty()) id = rid;

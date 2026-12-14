@@ -381,7 +381,7 @@ final class SetupPage {
         List<View> buttons = new ArrayList<>();
         if (s == Step.WELCOME && wide) page.addView(new View(a), new LinearLayout.LayoutParams(1, 0, 1));
         if (s == Step.DONE && !wide) page.setPadding(0, PUi.dp(a, 14), 0, 0);
-        String over = s == Step.WELCOME ? "Welcome" : s == Step.DONE ? "All set" : place(s);
+        String over = s == Step.WELCOME ? "Welcome" : s == Step.DONE ? "All set" : place(a, s);
         LinearLayout head = PUi.row(a);   // Back and the step's number on one line: a short screen keeps its height for the step
         head.setGravity(Gravity.CENTER_VERTICAL);
         if (s != Step.WELCOME && s != Step.DONE) {
@@ -440,7 +440,7 @@ final class SetupPage {
             default: {
                 int n = gamesFound();
                 Library lib = Library.now();
-                return n > 0 ? count(n, "game") + " found" : lib != null && lib.scanningNow() ? "Looking for your games" : "Your games are set up";
+                return n > 0 ? UiText.format(a, "Games found: %1$d", n) : lib != null && lib.scanningNow() ? "Looking for your games" : "Your games are set up";
             }
         }
     }
@@ -453,8 +453,9 @@ final class SetupPage {
             case FIRMWARE: return "Games take their fonts from it, Miis their parts. The same version as your keys.";
             case GAMES: return "Every folder with NSP, NSZ, XCI, XCZ, .nup files or dump folders. Add each place you keep games.";
             default:
-                return "In " + count(st.gameFolders, "game folder") + (st.addonFolders > 0 ? ", with " + count(st.addonFolders, "update and DLC folder") : "")
-                        + ". Anything here can be changed later in Settings.";
+                return UiText.label(a, "Game folders") + ": " + st.gameFolders
+                        + (st.addonFolders > 0 ? ", " + UiText.label(a, "Update and DLC folders") + ": " + st.addonFolders : "")
+                        + ". " + UiText.label(a, "Anything here can be changed later in Settings.");
         }
     }
 
@@ -642,7 +643,10 @@ final class SetupPage {
         keysRejected = false;
         waitTimed = false;
         SetupPeanut.reset();
-        Library.changed(owner != null ? owner : a);   // the window on screen now (a rotation during the cover)
+        Activity current = owner != null ? owner : a;   // the window on screen now (a rotation during the cover)
+        Library.changed(current);
+        if (current instanceof dev.nxnative.android.MainActivity)
+            ((dev.nxnative.android.MainActivity) current).retroSetupFinished();
     }
 
     /** Later on Keys or Firmware: the step is left, and the next one shows */
@@ -681,25 +685,25 @@ final class SetupPage {
                 e.keys.add(new String[] {"A", "Set up"});
                 break;
             case ACCESS:
-                e.title = "File access"; e.place = place(s);
+                e.title = "File access"; e.place = place(a, s);
                 e.text = "Android lets an app read folders outside its own only with this access. The app reads the folders you add, and nothing leaves this device.";
                 e.rows.add(new CharSequence[] {"Now", st.access ? "Allowed" : "Not allowed yet"});
                 e.rows.add(new CharSequence[] {"Needed for", "Reading your games"});
                 break;
             case KEYS:
-                e.title = "Keys"; e.place = place(s);
+                e.title = "Keys"; e.place = place(a, s);
                 e.text = "An NSP or XCI file is locked with your console's keys. The app reads it with them on this device and never sends them anywhere.";
                 e.rows.add(new CharSequence[] {"Now", st.keys ? "Added" : "Not added yet"});
                 e.rows.add(new CharSequence[] {"Needed for", "Building a game"});
                 break;
             case FIRMWARE:
-                e.title = "Firmware"; e.place = place(s);
+                e.title = "Firmware"; e.place = place(a, s);
                 e.text = "Games take their fonts from your console's firmware, and Miis their parts. Without the fonts some games stop at their start.";
                 e.rows.add(new CharSequence[] {"Now", st.firmware ? "Added" : "Not added yet"});
                 e.rows.add(new CharSequence[] {"Needed for", "Building a game"});
                 break;
             case GAMES:
-                e.title = "Your games"; e.place = place(s);
+                e.title = "Your games"; e.place = place(a, s);
                 e.text = "Add every folder you keep games in: the phone, an SD card, both. Open a folder's chip to remove it; its files stay.";
                 e.rows.add(new CharSequence[] {"Game folders", String.valueOf(st.gameFolders)});
                 if (st.addonFolders > 0) e.rows.add(new CharSequence[] {"Update and DLC folders", String.valueOf(st.addonFolders)});
@@ -720,7 +724,7 @@ final class SetupPage {
     // ---- Pieces ----
 
     /** "Step 2 of 4" */
-    private static String place(Step s) { return String.format(Locale.ROOT, "Step %d of %d", SetupSteps.number(s), SetupSteps.COUNTED.size()); }
+    private static String place(Activity a, Step s) { return UiText.format(a, "Step %1$d of %2$d", SetupSteps.number(s), SetupSteps.COUNTED.size()); }
 
     private enum Chip { NORMAL, ADD, DONE, WARN }
 
@@ -833,8 +837,9 @@ final class SetupPage {
 
     private static View next(Activity a, Step s) {
         Button b = PUi.button(a, "Continue", PUi.Kind.PRIMARY, Haptics.on(Haptics.Word.TICK, v -> {
-            if (!SetupSteps.canGoOn(s, state(a))) { Haptics.play(v, Haptics.Word.REJECT); return; }
-            go(a, SetupSteps.next(s));
+            SetupSteps.State st = state(a);
+            if (!SetupSteps.canGoOn(s, st)) { Haptics.play(v, Haptics.Word.REJECT); return; }
+            go(a, s == Step.ACCESS && st.keys ? Step.FIRMWARE : SetupSteps.next(s));
         }));
         b.setTag("next");
         return b;

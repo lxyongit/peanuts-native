@@ -62,29 +62,29 @@ public class Sheet extends AlertDialog.Builder {
 
     // ---- What the builder keeps for its own layout
 
-    @Override public Sheet setTitle(CharSequence t) { title = t; return this; }
+    @Override public Sheet setTitle(CharSequence t) { title = UiText.display(getContext(), t); return this; }
     @Override public Sheet setTitle(int res) { return setTitle(getContext().getText(res)); }
-    @Override public Sheet setMessage(CharSequence m) { message = m; return this; }
+    @Override public Sheet setMessage(CharSequence m) { message = UiText.display(getContext(), m); return this; }
     @Override public Sheet setMessage(int res) { return setMessage(getContext().getText(res)); }
     @Override public Sheet setView(View v) { view = v; return this; }
     @Override public Sheet setOnKeyListener(DialogInterface.OnKeyListener l) { keys = l; return this; }
 
-    @Override public Sheet setPositiveButton(CharSequence s, DialogInterface.OnClickListener l) { buttons = true; super.setPositiveButton(s, Feel.confirm(l)); return this; }
+    @Override public Sheet setPositiveButton(CharSequence s, DialogInterface.OnClickListener l) { buttons = true; super.setPositiveButton(UiText.display(getContext(), s), Feel.confirm(l)); return this; }
     @Override public Sheet setPositiveButton(int res, DialogInterface.OnClickListener l) { return setPositiveButton(getContext().getText(res), l); }
-    @Override public Sheet setNegativeButton(CharSequence s, DialogInterface.OnClickListener l) { buttons = true; super.setNegativeButton(s, l); return this; }
+    @Override public Sheet setNegativeButton(CharSequence s, DialogInterface.OnClickListener l) { buttons = true; super.setNegativeButton(UiText.display(getContext(), s), l); return this; }
     @Override public Sheet setNegativeButton(int res, DialogInterface.OnClickListener l) { return setNegativeButton(getContext().getText(res), l); }
-    @Override public Sheet setNeutralButton(CharSequence s, DialogInterface.OnClickListener l) { buttons = true; super.setNeutralButton(s, l); return this; }
+    @Override public Sheet setNeutralButton(CharSequence s, DialogInterface.OnClickListener l) { buttons = true; super.setNeutralButton(UiText.display(getContext(), s), l); return this; }
     @Override public Sheet setNeutralButton(int res, DialogInterface.OnClickListener l) { return setNeutralButton(getContext().getText(res), l); }
 
-    @Override public Sheet setItems(CharSequence[] items, DialogInterface.OnClickListener l) { list = true; super.setItems(items, l); return this; }
+    @Override public Sheet setItems(CharSequence[] items, DialogInterface.OnClickListener l) { list = true; super.setItems(UiText.choices(getContext(), items), l); return this; }
     @Override public Sheet setItems(int res, DialogInterface.OnClickListener l) { list = true; super.setItems(res, l); return this; }
     @Override public Sheet setAdapter(ListAdapter a, DialogInterface.OnClickListener l) { list = true; super.setAdapter(a, l); return this; }
     @Override public Sheet setCursor(Cursor c, DialogInterface.OnClickListener l, String label) { list = true; super.setCursor(c, l, label); return this; }
-    @Override public Sheet setSingleChoiceItems(CharSequence[] items, int checked, DialogInterface.OnClickListener l) { list = true; super.setSingleChoiceItems(items, checked, l); return this; }
+    @Override public Sheet setSingleChoiceItems(CharSequence[] items, int checked, DialogInterface.OnClickListener l) { list = true; super.setSingleChoiceItems(UiText.choices(getContext(), items), checked, l); return this; }
     @Override public Sheet setSingleChoiceItems(int res, int checked, DialogInterface.OnClickListener l) { list = true; super.setSingleChoiceItems(res, checked, l); return this; }
     @Override public Sheet setSingleChoiceItems(ListAdapter a, int checked, DialogInterface.OnClickListener l) { list = true; super.setSingleChoiceItems(a, checked, l); return this; }
     @Override public Sheet setSingleChoiceItems(Cursor c, int checked, String label, DialogInterface.OnClickListener l) { list = true; super.setSingleChoiceItems(c, checked, label, l); return this; }
-    @Override public Sheet setMultiChoiceItems(CharSequence[] items, boolean[] checked, DialogInterface.OnMultiChoiceClickListener l) { list = true; super.setMultiChoiceItems(items, checked, l); return this; }
+    @Override public Sheet setMultiChoiceItems(CharSequence[] items, boolean[] checked, DialogInterface.OnMultiChoiceClickListener l) { list = true; super.setMultiChoiceItems(UiText.choices(getContext(), items), checked, l); return this; }
     @Override public Sheet setMultiChoiceItems(int res, boolean[] checked, DialogInterface.OnMultiChoiceClickListener l) { list = true; super.setMultiChoiceItems(res, checked, l); return this; }
     @Override public Sheet setMultiChoiceItems(Cursor c, String checked, String label, DialogInterface.OnMultiChoiceClickListener l) { list = true; super.setMultiChoiceItems(c, checked, label, l); return this; }
 
@@ -145,15 +145,15 @@ public class Sheet extends AlertDialog.Builder {
     /** A dialog's title changes while it shows (a slider's value in it, a download that starts) */
     public static void title(AlertDialog d, CharSequence t) {
         TextView[] p = PARTS.get(d);
-        if (p != null && p[0] != null) p[0].setText(t);
-        d.setTitle(t);
+        if (p != null && p[0] != null) p[0].setText(UiText.display(d.getContext(), t));
+        d.setTitle(UiText.display(d.getContext(), t));
     }
 
     /** A dialog's message changes while it shows */
     public static void message(AlertDialog d, CharSequence m) {
         TextView[] p = PARTS.get(d);
         if (p != null && p[1] != null) p[1].setText(m);
-        else d.setMessage(m);
+        else d.setMessage(UiText.display(d.getContext(), m));
     }
 
     // ---- The panel's parts

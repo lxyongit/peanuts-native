@@ -209,7 +209,7 @@ final class ScreensCard {
             case NO_TV: fill = Color.TRANSPARENT; stroke = text2; ink = text2; break;
             default: fill = PUi.col(c, R.color.bn_card); stroke = PUi.col(c, R.color.bn_card_stroke); ink = text2; break;   // ANDROID
         }
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText(b.word);
         t.setTextColor(ink);
         t.setTypeface(PUi.face(700));

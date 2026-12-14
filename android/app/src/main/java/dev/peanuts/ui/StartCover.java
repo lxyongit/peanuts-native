@@ -378,13 +378,13 @@ public final class StartCover extends FrameLayout implements Choreographer.Frame
     /** This run's log (the game's newest, which is this run's while it runs) and the digest beside it when there is one, as Settings › Share log sends it */
     private static void share(Activity a) {
         File log = BuildLogUi.newestRunLog(a, a.getIntent().getStringExtra("title_id"));
-        if (log == null) { android.widget.Toast.makeText(a, "No log of this game yet.", android.widget.Toast.LENGTH_SHORT).show(); return; }
+        if (log == null) { dev.peanuts.ui.Toasts.makeText(a, "No log of this game yet.", android.widget.Toast.LENGTH_SHORT).show(); return; }
         Uri uri = Uri.parse("content://" + a.getPackageName() + ".logs/" + Uri.encode(log.getName()));   // LogProvider's
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_SUBJECT, "nxnative log " + log.getName());
         send.setClipData(ClipData.newRawUri(log.getName(), uri));
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try { a.startActivity(Intent.createChooser(send, "Share " + log.getName())); }
-        catch (RuntimeException e) { android.widget.Toast.makeText(a, "The log could not be shared from here. Settings › Help › Share log sends it.", android.widget.Toast.LENGTH_LONG).show(); }
+        catch (RuntimeException e) { dev.peanuts.ui.Toasts.makeText(a, "The log could not be shared from here. Settings › Help › Share log sends it.", android.widget.Toast.LENGTH_LONG).show(); }
     }
 
     private static Bitmap cover(Context c, String titleId) {

@@ -209,7 +209,7 @@ public final class GameCatalogPage extends Activity {
     }
 
     private TextView name(float sp) {
-        TextView t = PUi.text(this, game.name, sp, R.color.bn_text, 800);
+        TextView t = PUi.literal(this, game.name, sp, R.color.bn_text, 800);
         t.setMaxLines(3);
         t.setEllipsize(TextUtils.TruncateAt.END);
         t.setAccessibilityHeading(true);

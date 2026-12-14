@@ -196,18 +196,6 @@ public final class LibrarySettings {
         PUi.Setting quick = new PUi.Setting(a, "", "Quick menu button", null).chevron(a).value(QuickButton.label(a));
         quick.view.setOnClickListener(v -> QuickButton.row(a, () -> quick.value(QuickButton.label(a))));
         card.addView(quick.view);
-        // The app's own update (dev.peanuts.update.Updates; SettingsSections puts the rows under App › Updates): a newer version that is known, and what this one brought
-        if (dev.peanuts.update.Updates.offer() != null) {
-            PUi.Setting up = new PUi.Setting(a, "", "App update", Haptics.on(Haptics.Word.TICK, v -> UpdatePage.open(a))).chevron(a);
-            UpdateHint.follow(up.view, () -> up.value(UpdateHint.line()));
-            card.addView(up.view);
-        }
-        card.addView(new PUi.Setting(a, "", "Changelog", Haptics.on(Haptics.Word.TICK, v -> UpdatePage.openNotes(a))).chevron(a)
-                .value("What is new in " + dev.nxnative.android.BuildConfig.VERSION_NAME).view);
-        PUi.Setting beta = new PUi.Setting(a, "", "Beta updates", null).value("Also offer a new version on its first day, before it is a full release")
-                .toggle(a, PeanutsPrefs.betaUpdates(a), (b, on) -> { Feel.toggled(b, on); PeanutsPrefs.betaUpdates(a, on); UpdatePage.betaChanged(a, on); });
-        beta.view.setOnClickListener(v -> beta.toggle.toggle());
-        card.addView(beta.view);
         // Build kits (dev.peanuts.build.Kits; SettingsSections puts the row under App › Updates): only an APK that downloads them has the row. An APK that brings
         // them and takes newer mod kits only has the row Mod kits in its place
         if (dev.peanuts.build.Kits.remote()) card.addView(KitsUi.row(a));
@@ -355,7 +343,7 @@ public final class LibrarySettings {
 
     static CharSequence keysValue(Activity a) {
         if (!PeanutsPrefs.hasKeys(a)) return "Needed to build a game (Build asks for them). Tap to pick the prod.keys from your own console.";
-        return PUi.joined("prod.keys is in the app (" + PeanutsPrefs.keysFile(a).length() + " bytes)", ImporterPort.get().available() ? null : "the importer is not in this build");
+        return PUi.joined(UiText.format(a, "prod.keys is in the app (%1$d bytes)", PeanutsPrefs.keysFile(a).length()), ImporterPort.get().available() ? null : "the importer is not in this build");
     }
 
     private static String firmwareTried;   // the firmware path a read was last started for by firmwareAfterAccess: once a path, not at every drawing of the row
@@ -386,7 +374,7 @@ public final class LibrarySettings {
         firmwareAfterAccess(a);
         String fw = PeanutsPrefs.firmwareDir(a);
         if (fontsState != null) return fontsState;
-        if (PeanutsPrefs.hasFonts(a)) return "Firmware added" + (fw != null ? " from " + fw : "");
+        if (PeanutsPrefs.hasFonts(a)) return fw == null ? "Firmware added" : UiText.format(a, "Firmware added from %1$s", fw);
         return fw != null ? PUi.joined(fw, "not added yet") : none;
     }
 
@@ -605,8 +593,12 @@ public final class LibrarySettings {
                 UI.post(() -> { fontsState = "Firmware not added: add your prod.keys first (Keys, above). The firmware is read then; choose it again if it is not."; fontsLanded(a); });
                 return;
             }
-            int r = imp.firmwareFonts(source, out.getPath());
-            String err = imp.lastError();
+            int r;
+            String err;
+            synchronized (imp) {
+                r = imp.firmwareFonts(source, out.getPath());
+                err = imp.lastError();
+            }
             if (r == 0) PeanutsPrefs.firmwareRead(a, FIRMWARE_READ);   // read whole: what this firmware lacks is not looked for again (addMissingFonts)
             if (deleteAfter != null) deleteAfter.delete();
             UI.post(() -> { fontsState = r == 0 ? null : "Firmware not added: " + err
@@ -621,6 +613,26 @@ public final class LibrarySettings {
      * too, 3 AvatarImage too (the console's profile pictures). Kept after each read that worked (PeanutsPrefs.firmwareRead)
      */
     static final int FIRMWARE_READ = 3;
+
+    /** Called off the UI thread. The native importer checks both fonts before publishing its output.
+     * A manual import may have finished while the launch was downloading the firmware. */
+    public static boolean importForLaunch(Activity a, File source, File savedSource) throws IOException {
+        ImporterPort imp = ImporterPort.get();
+        synchronized (imp) {
+            if (PeanutsPrefs.hasFonts(a)) return true;
+            if (!ImporterPort.ensureKeys(a)) return false;
+            File out = PeanutsPrefs.fontsDir(a);
+            java.nio.file.Files.createDirectories(out.toPath());
+            if (imp.firmwareFonts(source.getPath(), out.getPath()) != 0 || !PeanutsPrefs.hasFonts(a)) return false;
+            PeanutsPrefs.firmwareDir(a, savedSource == null ? null : savedSource.getPath());
+            PeanutsPrefs.firmwareRead(a, FIRMWARE_READ);
+        }
+        UI.post(() -> {
+            fontsState = null;
+            if (!a.isDestroyed() && !a.isFinishing()) fontsLanded(a);
+        });
+        return true;
+    }
 
     /**
      * A firmware added before the app read its Chinese and Korean fonts, MiiModel and AvatarImage too (cjk_sc.ttf and the others beside standard.ttf: a game in
@@ -731,8 +743,8 @@ public final class LibrarySettings {
                 String size = String.format(java.util.Locale.ROOT, "%.1f GB", f.length() / 1e9);
                 PUi.Setting[] row = new PUi.Setting[1];
                 row[0] = new PUi.Setting(a, "🗑️", t.name.isEmpty() ? t.titleId : t.name, v -> PUi.confirmDanger(a, "Delete the original dump?",
-                        f.getName() + " (" + size + ") is deleted. " + (t.name.isEmpty() ? "The game" : t.name) + " keeps playing from its built copy, with its saves. "
-                                + "To add a later game update you will need this file again.", "Delete", () -> {
+                        UiText.format(a, "Delete %1$s (%2$s)? %3$s will still use its built copy and saves. Future game updates require this file.",
+                                f.getName(), size, t.name.isEmpty() ? t.titleId : t.name), "Delete", () -> {
                             // seconds for a large file on an SD card: the row says so and takes no second tap, which asked again and then could not delete
                             row[0].value("Deleting " + f.getName() + "…");
                             row[0].view.setEnabled(false);

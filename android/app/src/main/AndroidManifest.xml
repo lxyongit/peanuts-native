@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />   <!-- PEANUTS -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />   <!-- PEANUTS: Overnight's alarm at the night's start (dev.peanuts.build.BuildService.nightAlarm); Android 14+ asks the player (LibrarySettings) -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    <!-- Internet: the launcher's driver download (DriverFetch), on the user's tap, and the release app's update check (Updater) -->
+    <!-- Driver downloads, RetroSDK diagnostics and the release update check. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />   <!-- PEANUTS: build kits ready ahead wait for Wi-Fi (KitsAhead: the job's network constraint, a metered network) -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />   <!-- PEANUTS: Peanuts Local's room beacon and rooms list hear mDNS on Android 12, and 13 before T extensions 7 (dev.peanuts.local.RoomBrowser.multicastLock) -->
@@ -42,7 +42,7 @@
         <provider android:name="dev.peanuts.online.NextendoProvider" android:authorities="${applicationId}.nextendo" android:exported="false" />   <!-- PEANUTS: an online game's beats to Nextendo, made in the launcher's process where the account lives (dev.peanuts.online.OnlineBeat) -->
         <activity android:name="dev.peanuts.CompanionScreen" android:exported="false" android:process=":game" android:taskAffinity="dev.peanuts.companion" android:launchMode="singleInstance" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />   <!-- PEANUTS: the companion on the built-in display while Swap screens moved the game (dev.peanuts.Screens, #131) -->
         <activity android:name="dev.peanuts.mii.MiiActivity" android:label="Peanuts Miis" android:exported="false" android:theme="@style/Theme.Banana" />   <!-- PEANUTS: the player's own Miis (Settings › Miis) -->
-        <activity android:name="dev.peanuts.online.SignInBack" android:exported="true" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">   <!-- PEANUTS: the Nextendo sign-in page's Back to Peanuts: brings Peanuts up, nothing else (dev.peanuts.online.SignInBack) -->
+        <activity android:name="dev.peanuts.online.SignInBack" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">   <!-- PEANUTS: the Nextendo sign-in page's Back to Peanuts: brings Peanuts up, nothing else (dev.peanuts.online.SignInBack) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -77,16 +77,51 @@
             android:name=".MainActivity"
             android:theme="@style/Theme.Banana"
             android:launchMode="singleTask"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+        <!-- A launcher tap must never bring the game or a pending RetroSDK request to the front. -->
+        <activity
+            android:name=".LauncherActivity"
             android:exported="true"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- Emulator frontends (FRONTENDS.md): reached only by the exported alias <application ID>.Launch (dev.nxnative.android.peanuts/.Launch); draws nothing of its own -->
+        <activity
+            android:name=".RetroActivity"
+            android:theme="@style/Theme.Banana"
+            android:launchMode="singleTop"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="retrosdk" android:host="openRetroGame" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="retrosdk" android:host="setGPU" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="retrosdk" android:host="openSettings" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="retrosdk" android:host="deleteGame" />
+            </intent-filter>
+        </activity>
+        <!-- Game shortcuts must not bypass the RetroSDK entry. -->
         <activity
             android:name=".FrontendLaunch"
+            android:enabled="false"
             android:exported="false"
             android:taskAffinity=""
             android:excludeFromRecents="true"
@@ -97,19 +132,19 @@
         <activity-alias
             android:name="${applicationId}.Launch"
             android:targetActivity=".FrontendLaunch"
-            android:exported="true" />
+            android:exported="false" />
         <!-- PEANUTS: a second alias for emulator frontends (peanuts-docs/players/LAUNCHERS.md), same contract and no intent filters (FRONTENDS.md's Android-15 note
              applies here too), but under a fixed name that does not embed the applicationId: a frontend's player template names it once and only ever
              has to substitute the package before the "/", never the alias itself across the test app, -PnxApp builds and the release app -->
         <activity-alias
             android:name="dev.peanuts.launch.LaunchActivity"
             android:targetActivity=".FrontendLaunch"
-            android:exported="true" />
+            android:exported="false" />
         <!-- A .nup a file manager opens ("Open with"): its own alias, so the filter never restricts the frontends' one -->
         <activity-alias
             android:name="${applicationId}.Open"
             android:targetActivity=".FrontendLaunch"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

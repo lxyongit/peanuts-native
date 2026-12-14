@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">Pas encore pris en charge</string>
+    <string name="cheats_title">Codes de triche</string>
+    <string name="cheats_caution">Les valeurs modifiées par les codes sont enregistrées dans la sauvegarde.</string>
+    <string name="cheats_on">Liste des codes dans l’onglet Général du panneau en jeu. Les valeurs modifiées sont enregistrées dans la sauvegarde.</string>
+    <string name="cheats_off">Aucun code de triche</string>
+    <string name="cheats_files_title">Fichiers de codes</string>
+    <string name="cheats_files_note">Le fichier fourni pour le jeu et les fichiers au format Atmosphère importés pour cette version</string>
+    <string name="cheats_shipped">%1$s (fourni avec l’application)</string>
+    <string name="cheats_shipped_missing">Préparez à nouveau le jeu pour ajouter son fichier de codes au paquet</string>
+    <string name="cheats_import_file">Importer un fichier de codes…</string>
+    <string name="cheats_export">Exporter les codes…</string>
+    <string name="cheats_import_zip">Importer des codes…</string>
+    <string name="cheats_remove">Retirer</string>
+    <string name="cheats_imported">Importation de %1$s terminée. Les codes apparaîtront dans le panneau au prochain lancement du jeu.</string>
+    <string name="cheats_refused">Impossible d’importer %1$s</string>
+    <string name="cheats_zip_done">Fichiers de codes importés (%1$d) avec leurs paramètres d’activation.</string>
+    <string name="cheats_exported">Codes exportés.</string>
+</resources>

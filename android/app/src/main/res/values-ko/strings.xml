@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">아직 지원되지 않음</string>
+    <string name="cheats_title">치트</string>
+    <string name="cheats_caution">게임을 저장하면 치트로 변경한 값도 함께 저장됩니다.</string>
+    <string name="cheats_on">게임 내 패널의 일반 탭에서 치트 목록을 볼 수 있습니다. 게임을 저장하면 변경한 값도 저장됩니다.</string>
+    <string name="cheats_off">치트 없음</string>
+    <string name="cheats_files_title">치트 파일</string>
+    <string name="cheats_files_note">게임에 기본으로 포함된 파일과 이 게임 버전용으로 가져온 Atmosphère 형식의 파일</string>
+    <string name="cheats_shipped">%1$s(앱에 포함됨)</string>
+    <string name="cheats_shipped_missing">기본 치트 파일을 패키지에 추가하려면 게임을 다시 준비하세요</string>
+    <string name="cheats_import_file">치트 파일 가져오기…</string>
+    <string name="cheats_export">치트 내보내기…</string>
+    <string name="cheats_import_zip">치트 가져오기…</string>
+    <string name="cheats_remove">제거</string>
+    <string name="cheats_imported">%1$s 가져오기를 완료했습니다. 다음에 게임을 시작하면 게임 내 패널에 치트가 표시됩니다.</string>
+    <string name="cheats_refused">%1$s을(를) 가져올 수 없습니다</string>
+    <string name="cheats_zip_done">치트 파일 %1$d개와 활성화 설정을 가져왔습니다.</string>
+    <string name="cheats_exported">치트를 내보냈습니다.</string>
+</resources>

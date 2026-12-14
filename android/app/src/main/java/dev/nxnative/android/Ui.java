@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -76,7 +78,16 @@ final class Ui {
     // ---- Text ----
 
     static TextView text(Context c, CharSequence s, float sp, int colorRes, int weight) {
-        TextView t = new TextView(c);
+        return styled(new UiText.Label(c), s, sp, colorRes, weight);
+    }
+
+    /** Keep game and user names verbatim even when a name matches a UI label. */
+    public static TextView literal(Context c, CharSequence s, float sp, int colorRes, int weight) {
+        return styled(new TextView(c), s, sp, colorRes, weight);
+    }
+
+    private static TextView styled(TextView t, CharSequence s, float sp, int colorRes, int weight) {
+        Context c = t.getContext();
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(col(c, colorRes));
@@ -123,7 +134,7 @@ final class Ui {
 
     static void status(TextView t, CharSequence s, int colorRes) {
         t.setText("●  " + s);
-        t.setContentDescription(s);   // the dot is decoration: a screen reader says the state only
+        t.setContentDescription(UiText.display(t.getContext(), s));   // the dot is decoration: a screen reader says the state only
         t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // the state changes while the screen shows (Checking… → Ready): said when it does
         t.setTextColor(col(t.getContext(), colorRes));
     }
@@ -150,7 +161,7 @@ final class Ui {
             copy = button(c, "Copy details", Kind.QUIET, v -> {
                 android.content.ClipboardManager cm = c.getSystemService(android.content.ClipboardManager.class);
                 if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Peanuts Native details", text.getText()));   // PEANUTS: rebrand
-                android.widget.Toast.makeText(c, "Details copied", android.widget.Toast.LENGTH_SHORT).show();
+                dev.peanuts.ui.Toasts.makeText(c, "Details copied", android.widget.Toast.LENGTH_SHORT).show();
             });
             copy.setPadding(dp(c, 4), 0, dp(c, 4), 0);
             copy.setVisibility(GONE);
@@ -164,7 +175,7 @@ final class Ui {
             text.setVisibility(on ? VISIBLE : GONE);
             copy.setVisibility(on ? VISIBLE : GONE);
             toggle.setText(on ? "Hide details" : "Details");
-            toggle.setContentDescription(on ? "Hide details" : "Show details");
+            toggle.setContentDescription(UiText.label(toggle.getContext(), on ? "Hide details" : "Show details"));
         }
 
         /** The details to show (the view hides when there are none); an open view stays open */
@@ -422,7 +433,7 @@ final class Ui {
      * PRIMARY banana yellow, TONAL the soft tint, SOFT an outline, DANGER red-orange on its tint, QUIET text only in the accent. Disabled ones fade
      */
     static Button button(Context c, CharSequence s, Kind k, View.OnClickListener l) {
-        Button b = new Button(c) {
+        Button b = new UiText.Action(c) {
             @Override public void setEnabled(boolean on) { super.setEnabled(on); setAlpha(on ? 1f : 0.42f); }
         };
         b.setText(s);
@@ -473,11 +484,11 @@ final class Ui {
             lp.leftMargin = dp(c, 10);
             addView(label, lp);
             setIcon(drawable);
-            setContentDescription(s);
+            setContentDescription(UiText.display(c, s));
             setOnClickListener(l);
         }
 
-        void setText(CharSequence s) { label.setText(s); setContentDescription(s); }
+        void setText(CharSequence s) { label.setText(s); setContentDescription(label.getText()); }
 
         void setIcon(int drawable) {
             icon.setImageDrawable(drawable == 0 ? null : Ui.icon(getContext(), drawable, textColor(kind)));
@@ -496,7 +507,7 @@ final class Ui {
         v.setImageDrawable(icon(c, drawable, R.color.bn_text));
         v.setScaleType(ImageView.ScaleType.CENTER);
         style(c, v, k, 14);
-        v.setContentDescription(description);
+        v.setContentDescription(UiText.display(c, description));
         v.setClickable(true);
         v.setFocusable(true);
         v.setOnClickListener(l);
@@ -782,10 +793,10 @@ final class Ui {
 
     /** A state chip's words again (they become known later) */
     static void statusChip(TextView t, CharSequence s) {
-        android.text.SpannableString sp = new android.text.SpannableString("●  " + s);
+        android.text.SpannableString sp = new android.text.SpannableString("●  " + UiText.display(t.getContext(), s));
         sp.setSpan(new android.text.style.ForegroundColorSpan(col(t.getContext(), R.color.bn_leaf)), 0, 1, 0);
         t.setText(sp);
-        t.setContentDescription(s);
+        t.setContentDescription(UiText.display(t.getContext(), s));
     }
 
     /** A small rounded tag (a row's "Recommended" or "Changed"): the accent on the tint, or with warn the danger colour on the warning tint; both read in light and dark */

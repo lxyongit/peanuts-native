@@ -1,5 +1,7 @@
 package dev.peanuts.ingame;
 
+import dev.peanuts.ui.UiText;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Outline;
@@ -25,7 +27,8 @@ import java.util.List;
  */
 public final class GameRows extends LinearLayout {
     private final ImageView cover;
-    private final TextView name, version, time;
+    private final UiText.Label name;
+    private final TextView version, time;
     private final FrameLayout bottom;
     private final LinearLayout footer;   // the hairline and Stop, kept at the sheet's bottom under the rows (Rail), as the game menu's
     private final int rowPx;
@@ -83,8 +86,8 @@ public final class GameRows extends LinearLayout {
     /** The hairline and Stop: the rail puts them under the rows, so Stop stays in sight on a short screen while the rows scroll */
     public View footer() { return footer; }
 
-    private static TextView text(Context c, float sp, int color, boolean bold) {
-        TextView t = new TextView(c);
+    private static UiText.Label text(Context c, float sp, int color, boolean bold) {
+        UiText.Label t = new UiText.Label(c);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
         t.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
@@ -92,7 +95,7 @@ public final class GameRows extends LinearLayout {
         return t;
     }
 
-    public void game(String gameName, String ver, long started) { name.setText(gameName == null ? "" : gameName); version(ver); startedAt = started; time.setText(played()); }
+    public void game(String gameName, String ver, long started) { name.literal(gameName == null ? "" : gameName); version(ver); startedAt = started; time.setText(played()); }
     public void version(String ver) { version.setText(ver == null ? "" : ver); version.setVisibility(ver == null || ver.isEmpty() ? GONE : VISIBLE); }
     public void cover(Bitmap b) { if (b != null) cover.setImageBitmap(b); }
     public void refresh() { time.setText(played()); if (stopRow != null && stopRow.getParent() == null) { bottom.removeAllViews(); bottom.addView(stopRow); } }
@@ -147,7 +150,7 @@ public final class GameRows extends LinearLayout {
         }
         r.setFocusable(true);
         r.setClickable(true);
-        r.setContentDescription(it.title());
+        r.setContentDescription(t.getText());
         r.setOnClickListener(v -> press.run());
         return r;
     }
@@ -196,7 +199,7 @@ public final class GameRows extends LinearLayout {
         if (startedAt <= 0) return "";
         long min = (android.os.SystemClock.elapsedRealtime() - startedAt) / 60000;
         if (min < 1) return "Just started";
-        if (min < 60) return "Playing for " + min + " min";
-        return "Playing for " + (min / 60) + " h" + (min % 60 > 0 ? " " + (min % 60) + " min" : "");
+        if (min < 60) return UiText.label(getContext(), "Playing for") + " " + min + " min";
+        return UiText.label(getContext(), "Playing for") + " " + (min / 60) + " h" + (min % 60 > 0 ? " " + (min % 60) + " min" : "");
     }
 }

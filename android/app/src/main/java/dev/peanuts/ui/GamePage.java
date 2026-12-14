@@ -232,7 +232,7 @@ public final class GamePage {
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(PUi.dp(a, 14), 0, 0, 0);
-        TextView name = PUi.text(a, f.name, 20, R.color.bn_text, 800);
+        TextView name = PUi.literal(a, f.name, 20, R.color.bn_text, 800);
         name.setMaxLines(3);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         name.setAccessibilityHeading(true);
@@ -346,7 +346,7 @@ public final class GamePage {
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(PUi.dp(a, 140), PUi.dp(a, 140));
         cp.topMargin = PUi.dp(a, 10);
         side.addView(cover, cp);
-        TextView name = PUi.text(a, f.name, 18, R.color.bn_text, 800);
+        TextView name = PUi.literal(a, f.name, 18, R.color.bn_text, 800);
         name.setMaxLines(3);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         name.setAccessibilityHeading(true);
@@ -604,7 +604,7 @@ public final class GamePage {
         CharSequence words = null;
         if (card instanceof ViewGroup) for (int i = 1; i < ((ViewGroup) card).getChildCount(); i++) {   // 0 is the heading
             View v = ((ViewGroup) card).getChildAt(i);
-            if (v instanceof TextView && !(v instanceof Button)) { if (words == null) words = ((TextView) v).getText(); }
+            if (v instanceof TextView && !(v instanceof Button)) { if (words == null) words = UiText.source(((TextView) v)); }
             else if (update == null && v.hasOnClickListeners()) update = v;
         }
         LinearLayout t = PUi.row(a);
@@ -771,7 +771,7 @@ public final class GamePage {
         t.addView(col, upright ? PUi.fill() : PUi.weight());
         t.setFocusable(true);
         t.setClickable(true);
-        t.setContentDescription(ar.label + (line == null || line.length() == 0 ? "" : ". " + line));
+        t.setContentDescription(UiText.label(a, ar.label) + (line == null || line.length() == 0 ? "" : ". " + UiText.display(a, line)));
         t.setOnClickListener(Feel.row(v -> open(ar.key)));
         return t;
     }
@@ -854,7 +854,7 @@ public final class GamePage {
         title.setAccessibilityHeading(true);
         t.addView(title);
         if (!wide) {
-            TextView game = PUi.text(a, f.name, 12, R.color.bn_text_2, 400);
+            TextView game = PUi.literal(a, f.name, 12, R.color.bn_text_2, 400);
             game.setSingleLine(true);
             game.setEllipsize(android.text.TextUtils.TruncateAt.END);
             t.addView(game);
@@ -1004,7 +1004,7 @@ public final class GamePage {
                 TextView head = headOf(v);
                 if (head != null) { heading = text(head); afterCard = false; continue; }   // Advanced's label with Show / Hide
                 if (v instanceof Button) {
-                    if (reset == null && "Reset to defaults".contentEquals(((Button) v).getText())) reset = v;
+                    if (reset == null && "Reset to defaults".contentEquals(UiText.source(((Button) v)))) reset = v;
                     continue;
                 }
                 if (v instanceof TextView) {
@@ -1109,9 +1109,9 @@ public final class GamePage {
             placeOf.put(row, new String[] {title, p.area});
             TextView v = value(row);
             android.widget.Switch sw = toggle(row);
-            values.put(title, v != null && v.getVisibility() == View.VISIBLE ? String.valueOf(v.getText()) : "");
+            values.put(title, v != null && v.getVisibility() == View.VISIBLE ? String.valueOf(UiText.source(v)) : "");
             if (sw != null) switches.put(title, sw.isChecked());
-            String icon = GameAreas.icon(p, title, v == null ? null : v.getText(), sw == null ? null : sw.isChecked());
+            String icon = GameAreas.icon(p, title, v == null ? null : UiText.source(v), sw == null ? null : sw.isChecked());
             if (icon != null && ((LinearLayout) row).getChildAt(0) instanceof TextView) Icons.tile((TextView) ((LinearLayout) row).getChildAt(0), icon);
             return true;
         }
@@ -1141,11 +1141,11 @@ public final class GamePage {
                 placeOf.put(v, new String[] {t, area});
                 TextView val = value(v);
                 android.widget.Switch sw = toggle(v);
-                String icon = GameAreas.icon(p, t, val == null ? null : val.getText(), sw == null ? null : sw.isChecked());
+                String icon = GameAreas.icon(p, t, val == null ? null : UiText.source(val), sw == null ? null : sw.isChecked());
                 if (icon == null && area.equals(GameAreas.COMPANION) && String.valueOf(tileText(v)).startsWith("⚠")) icon = "warning";   // the pack's notice: its title is a sentence
                 if (icon != null && ((LinearLayout) v).getChildAt(0) instanceof TextView) Icons.tile((TextView) ((LinearLayout) v).getChildAt(0), icon);
                 if (area.equals(GameAreas.COMPANION) && t.equals("Dual-screen companion")) {   // the catalog read: the tile says it
-                    values.put("Companion", val == null ? "" : String.valueOf(val.getText()));
+                    values.put("Companion", val == null ? "" : String.valueOf(UiText.source(val)));
                     TextView tl = tileLines.get(GameAreas.COMPANION);
                     if (tl != null) { CharSequence l = line(GameAreas.COMPANION); tl.setText(l); tl.setVisibility(l == null || l.length() == 0 ? View.GONE : View.VISIBLE); }
                 }
@@ -1158,7 +1158,7 @@ public final class GamePage {
         CharSequence line(String key) {
             switch (key) {
                 case GameAreas.GRAPHICS:
-                    return GameAreas.line(Boolean.TRUE.equals(f.recommended) ? "Recommended" : null, sv("Resolution"), sv("Upscaler"), sv("Frame rate cap"));
+                    return GameAreas.line(Boolean.TRUE.equals(f.recommended) ? UiText.label(a, "Recommended") : null, sv("Resolution"), sv("Upscaler"), sv("Frame rate cap"));
                 case GameAreas.MODS:
                     return dev.peanuts.mods.CheatsPage.tileLine(a, f.titleId, f.name, f.gameDir, f.packDir);
                 case GameAreas.AMIIBO:
@@ -1171,12 +1171,12 @@ public final class GamePage {
                     int on = 0;
                     Map<String, List<View>> gs = rows.get(GameAreas.OPTIONS);
                     if (gs != null) for (List<View> l : gs.values()) for (View r : l) { String t = SettingsPage.title(r); if (t != null && Boolean.TRUE.equals(switches.get(t))) on++; }
-                    return GameAreas.line(sv("Game language"), on == 0 ? null : on + (on == 1 ? " switch on" : " switches on"));
+                    return GameAreas.line(sv("Game language"), on == 0 ? null : UiText.format(a, on == 1 ? "%1$d switch on" : "%1$d switches on", on));
                 }
                 case GameAreas.CONTROLS: {
                     String map = values.get("Button mapping");
-                    return GameAreas.line(switches.containsKey("Rumble") ? (switches.get("Rumble") ? "Rumble on" : "Rumble off") : null,
-                            map == null ? null : map.startsWith("As in Settings") ? "buttons as in Settings" : "own buttons");
+                    return GameAreas.line(switches.containsKey("Rumble") ? UiText.label(a, switches.get("Rumble") ? "Rumble on" : "Rumble off") : null,
+                            map == null ? null : UiText.label(a, map.startsWith("As in Settings") ? "buttons as in Settings" : "own buttons"));
                 }
                 case GameAreas.COMPANION:
                     return sv("Companion");
@@ -1191,14 +1191,14 @@ public final class GamePage {
                     int i = 0;
                     while (i < v.length() && Character.isDigit(v.charAt(i))) i++;
                     String n = v.substring(0, i);
-                    return !n.isEmpty() && v.startsWith(n + " set") ? n + (n.equals("1") ? " switch set" : " switches set") + ". For testing" : "For testing. Every switch at Auto";
+                    return !n.isEmpty() && v.startsWith(n + " set") ? UiText.format(a, "Configured options: %1$s (testing)", n) : "For testing. Every switch at Auto";
                 }
                 default:
                     return null;
             }
         }
 
-        private String sv(String title) { return GameAreas.shortValue(values.get(title)); }
+        private String sv(String title) { return UiText.label(a, GameAreas.shortValue(values.get(title))); }
     }
 
     // ---- The second screen: what the focus is on (BottomScreen.explain) ----
@@ -1313,13 +1313,13 @@ public final class GamePage {
         GameAreas.Area ar = GameAreas.area(areaKey);
         TextView v = value(row);
         android.widget.Switch sw = toggle(row);
-        String icon = GameAreas.icon(GameAreas.place(title, null, tileText(row)), title, v == null ? null : v.getText(), sw == null ? null : sw.isChecked());
+        String icon = GameAreas.icon(GameAreas.place(title, null, tileText(row)), title, v == null ? null : UiText.source(v), sw == null ? null : sw.isChecked());
         String help = GameHelp.of(title);
         BottomScreen.Explain e = start(row, icon != null ? icon : ar != null ? ar.icon : "game", title, (ar != null ? ar.label + ", " : "") + f.name, help != null ? help : "");
         if (sw != null) {
             e.on = sw.isChecked();
             e.flip = () -> { if (sw.isEnabled()) { sw.toggle(); explainRow(row, title, areaKey); } };
-        } else if (v != null && v.getVisibility() == View.VISIBLE && !GameHelp.action(title)) e.value = v.getText();   // an action's line says what it does: no "Now"
+        } else if (v != null && v.getVisibility() == View.VISIBLE && !GameHelp.action(title)) e.value = UiText.source(v);   // an action's line says what it does: no "Now"
         String a = !row.isClickable() ? null : sw != null ? (sw.isChecked() ? "Turn off" : "Turn on") : GameHelp.action(title) ? "Open" : "Change";   // Played: nothing to press
         e.keys = keys(a == null ? null : new String[] {"A", a}, playKeyIf(), new String[] {"B", area == null ? "Home" : "Back"},
                 area == null ? null : new String[] {"L", ""}, area == null ? null : new String[] {"R", "Areas"});
@@ -1362,7 +1362,7 @@ public final class GamePage {
         android.widget.Switch sw = toggle(row);
         if (sw != null) return sw.isChecked() ? "On" : "Off";
         TextView v = value(row);
-        return v != null && v.getVisibility() == View.VISIBLE ? v.getText() : "";
+        return v != null && v.getVisibility() == View.VISIBLE ? UiText.source(v) : "";
     }
 
     private static List<View> children(ViewGroup g) {
@@ -1371,7 +1371,7 @@ public final class GamePage {
         return out;
     }
 
-    private static String text(View v) { return v instanceof TextView ? String.valueOf(((TextView) v).getText()).trim() : null; }
+    private static String text(View v) { return v instanceof TextView ? String.valueOf(UiText.source(((TextView) v))).trim() : null; }
 
     /** A row of a label over Show / Hide (upstream's folded Advanced): its label */
     private static TextView headOf(View v) {
@@ -1383,7 +1383,7 @@ public final class GamePage {
     /** A row's tile text (its emoji) */
     private static String tileText(View row) {
         View t = row instanceof LinearLayout && ((LinearLayout) row).getChildCount() > 0 ? ((LinearLayout) row).getChildAt(0) : null;
-        return t instanceof TextView ? String.valueOf(((TextView) t).getText()) : null;
+        return t instanceof TextView ? String.valueOf(UiText.source(((TextView) t))) : null;
     }
 
     /** The row's value line (Ui.Setting: the second line of its column), or null */

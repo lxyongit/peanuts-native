@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">暂不支持</string>
+    <string name="cheats_title">金手指</string>
+    <string name="cheats_caution">保存游戏时，金手指修改的数值也会写入存档。</string>
+    <string name="cheats_on">可在游戏内面板的「常规」选项卡中查看金手指列表。保存游戏时，修改的数值也会写入存档。</string>
+    <string name="cheats_off">没有金手指</string>
+    <string name="cheats_files_title">金手指文件</string>
+    <string name="cheats_files_note">游戏自带的文件，以及你为此游戏版本导入的 Atmosphère 格式文件</string>
+    <string name="cheats_shipped">%1$s（应用自带）</string>
+    <string name="cheats_shipped_missing">请重新准备游戏，将自带的金手指文件加入游戏包</string>
+    <string name="cheats_import_file">导入金手指文件…</string>
+    <string name="cheats_export">导出金手指…</string>
+    <string name="cheats_import_zip">导入金手指…</string>
+    <string name="cheats_remove">移除</string>
+    <string name="cheats_imported">已导入 %1$s。下次启动游戏后，可在游戏内面板中查看金手指。</string>
+    <string name="cheats_refused">未能导入 %1$s</string>
+    <string name="cheats_zip_done">已导入 %1$d 个金手指文件及其开关设置。</string>
+    <string name="cheats_exported">金手指已导出。</string>
+</resources>

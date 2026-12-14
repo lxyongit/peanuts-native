@@ -63,7 +63,7 @@ public final class StartView extends FrameLayout implements Choreographer.FrameC
         info = new LinearLayout(c);
         info.setOrientation(LinearLayout.VERTICAL);
         info.setGravity(Gravity.CENTER_HORIZONTAL);
-        name = PUi.text(c, "", wide ? 26 : 22, R.color.bn_text, 800);
+        name = PUi.literal(c, "", wide ? 26 : 22, R.color.bn_text, 800);
         name.setGravity(Gravity.CENTER);
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);

@@ -1,0 +1,18 @@
+<resources>
+    <string name="retro_invalid">Ungültige RetroApp-Anfrage.</string>
+    <string name="retro_permission">Erlaube den Zugriff auf alle Dateien, um fortzufahren.</string>
+    <string name="retro_game">In den übergebenen Dateien wurde kein spielbares Spiel gefunden.</string>
+    <string name="retro_busy">Prüfe zuerst den aktuellen Auftrag unter Builds.</string>
+    <string name="retro_preparing">Spiel wird vorbereitet…</string>
+    <string name="retro_driver">GPU-Treiber wird eingerichtet…</string>
+    <string name="retro_install">Diesen GPU-Treiber installieren und verwenden? Installiere nur vertrauenswürdige Treiber.\n\n%1$s</string>
+    <string name="retro_gpu_failed">Einrichtung fehlgeschlagen. Der aktuelle Treiber wird verwendet.</string>
+    <string name="retro_cheats">Cheats für diese Version konnten nicht importiert werden.</string>
+    <string name="retro_failure">RetroApp-Anfrage fehlgeschlagen.</string>
+    <string name="firmware_checking">Lokale Firmware wird geprüft…</string>
+    <string name="firmware_downloading">Firmware wird heruntergeladen…</string>
+    <string name="firmware_extracting">Firmware wird entpackt…</string>
+    <string name="firmware_installing">Firmware wird installiert…</string>
+    <string name="firmware_failed">Firmware konnte nicht vorbereitet werden. Prüfe Verbindung und Speicherplatz oder importiere sie unter Einstellungen › Konsole.</string>
+    <string name="firmware_retry">Erneut versuchen</string>
+</resources>

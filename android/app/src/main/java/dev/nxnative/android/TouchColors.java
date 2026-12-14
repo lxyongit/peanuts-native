@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -144,7 +146,7 @@ public final class TouchColors extends Activity {
     private void saveDesign() {
         EditText name = new EditText(this);
         name.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        name.setHint("Name");
+        name.setHint(UiText.label(name.getContext(), "Name"));
         name.setSingleLine();
         new dev.peanuts.ui.Sheet(this).setTitle("Save these colors").setView(name)
                 .setPositiveButton("Save", (d, b) -> {
