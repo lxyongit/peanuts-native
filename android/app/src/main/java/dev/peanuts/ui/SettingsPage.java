@@ -447,7 +447,7 @@ public final class SettingsPage {
             if (now != null) facts.add(new String[] {"Playing", now.name});
             if (users.size() > 1) facts.add(new String[] {"Users", String.valueOf(users.size())});
         } else if (s.key.equals("controls")) {   // the Controllers row names each controller, longer than a card shows: here only how many
-            facts.add(new String[] {"Controllers", dev.peanuts.controllers.ControllersActivity.connectedShort(dev.peanuts.controllers.ControllersActivity.connected(a))});
+            facts.add(new String[] {"Controllers", UiText.format(a, "Connected: %1$d", dev.peanuts.controllers.ControllersActivity.connected(a))});
         } else facts = SettingsSections.glance(s, SettingsPage::valueNow);
         if (facts.isEmpty()) return SettingsSections.brief(s);
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();

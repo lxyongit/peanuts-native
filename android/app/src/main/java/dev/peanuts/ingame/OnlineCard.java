@@ -153,7 +153,7 @@ public final class OnlineCard {
     }
 
     private static TextView text(Context c, String s, float sp, int color, boolean medium) {
-        TextView t = new TextView(c);
+        TextView t = new dev.peanuts.ui.UiText.Label(c);
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);

@@ -1017,7 +1017,7 @@ final class TouchControls extends View {
             if (gameKey == null)
                 Ui.confirmDanger((Activity) getContext(), "Reset the layout?", "Every control on this screen goes back to its default place and size. The picture goes back to its default place.", "Reset", this::resetLayout);
             else new dev.peanuts.ui.Sheet(getContext()).setTitle("Reset the layout?")   // in a game: which layout
-                    .setMessage("This game: this screen goes back to the layout for all games.\n\nAll games: the layout for all games goes back to the default on this screen, and the picture to its default place. Games with their own layout keep it.")
+                    .setMessage(UiText.label(getContext(), "This game: use the global layout on this screen.") + "\n\n" + UiText.label(getContext(), "All games: reset this screen’s global layout and picture position. Individual layouts are kept."))
                     .setNeutralButton("This game", (d, b) -> resetGame())
                     .setPositiveButton("All games", (d, b) -> { if (forGame) switchScope(); resetLayout(); })
                     .setNegativeButton("Cancel", null).show();
@@ -1337,13 +1337,13 @@ final class TouchControls extends View {
         }
         text.setTextSize(13 * u);
         text.setColor(Color.rgb(255, 210, 60));   // which layout a change goes to, always in sight
-        if (hintY < h) c.drawText(forGame ? "Editing this game's own layout" : "Editing the layout for all games", w / 2f, hintY, text);
+        if (hintY < h) c.drawText(UiText.label(getContext(), forGame ? "Editing this game's own layout" : "Editing the layout for all games"), w / 2f, hintY, text);
         hintY += 20 * u;
         text.setColor(Color.argb(230, 255, 255, 255));
         String hint = dragI >= 0 ? name(editor.get(dragI)) + String.format(java.util.Locale.ROOT, ": %.1f×", editor.get(dragI).size)
                 : dragI == PICTURE ? "Picture: drag it into the black bars" : editor.barOpen() ? "" : trying ? "Press the controls to try them. Tap Try again to move them."
                 : "Drag a control to move it. Tap it for its size. Two fingers resize it.";
-        if (!hint.isEmpty() && hintY < h) c.drawText(hint, w / 2f, hintY, text);
+        if (!hint.isEmpty() && hintY < h) c.drawText(UiText.label(getContext(), hint), w / 2f, hintY, text);
     }
 
     /** A button of the editor: 0 dark, 1 on (white), 2 the main one (yellow), 3 not usable now */
@@ -1354,6 +1354,9 @@ final class TouchControls extends View {
         c.drawRoundRect(b, 8 * u, 8 * u, line);
         text.setTextSize(Math.min(15 * u, b.width() * 0.21f));
         text.setColor(style == 1 || style == 2 ? Color.BLACK : Color.argb(style == 3 ? 110 : 255, 255, 255, 255));
+        t = UiText.label(getContext(), t);
+        float width = text.measureText(t);
+        if (width > b.width() * 0.92f) text.setTextSize(text.getTextSize() * b.width() * 0.92f / width);
         c.drawText(t, b.centerX(), b.centerY() - (text.descent() + text.ascent()) / 2, text);
     }
 
@@ -1372,7 +1375,7 @@ final class TouchControls extends View {
         float y1 = top + pad, nameW = 72 * u, valW = 52 * u, btnW = rowH;
         text.setTextSize(15 * u); text.setColor(Color.WHITE);
         text.setTextAlign(Paint.Align.LEFT);
-        c.drawText(name(ctl), left + pad, y1 + rowH / 2 - (text.descent() + text.ascent()) / 2, text);
+        c.drawText(UiText.label(getContext(), name(ctl)), left + pad, y1 + rowH / 2 - (text.descent() + text.ascent()) / 2, text);
         c.drawText(String.format(java.util.Locale.ROOT, "%.1f×", ctl.size), bar.right - pad - valW + 6 * u, y1 + rowH / 2 - (text.descent() + text.ascent()) / 2, text);
         text.setTextAlign(Paint.Align.CENTER);
         for (int b = 0; b < barBtn.length; b++) if (barBtn[b] == null) barBtn[b] = new RectF();
@@ -1428,7 +1431,7 @@ final class TouchControls extends View {
         ss.setMax(90); ss.setProgress(Math.round(scale * 100) - 60);     // 60..150 %
         os.setKeyProgressIncrement(5); ss.setKeyProgressIncrement(5);   // the D-pad's left / right: 5 % a press
         lb.setText("Show the log over the game"); lb.setChecked(showLog(ctx));
-        Runnable labels = () -> { ol.setText("Opacity " + (os.getProgress() + 10) + " %"); sl.setText("Size " + (ss.getProgress() + 60) + " %"); };
+        Runnable labels = () -> { ol.setText(UiText.label(ctx, "Opacity") + " " + (os.getProgress() + 10) + " %"); sl.setText(UiText.label(ctx, "Size") + " " + (ss.getProgress() + 60) + " %"); };
         labels.run();
         SeekBar.OnSeekBarChangeListener live = new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar b, int v, boolean user) {

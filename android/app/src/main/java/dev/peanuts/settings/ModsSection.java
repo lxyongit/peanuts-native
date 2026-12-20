@@ -500,8 +500,8 @@ public final class ModsSection {
     }
 
     private void confirmDelete(ModStore.Mod m) {
-        new dev.peanuts.ui.Sheet(a).setTitle("Delete this mod?").setMessage(m.name + " and its files are deleted from this device" + (m.hasCode() ? ", and the builds with mods made with it" : "")
-                        + ". The game and its saves are not changed.")
+        new dev.peanuts.ui.Sheet(a).setTitle("Delete this mod?").setMessage(m.name + "\n" + dev.peanuts.ui.UiText.label(a, "The mod and its files will be deleted. Game files and saves will stay intact.")
+                        + (m.hasCode() ? "\n" + dev.peanuts.ui.UiText.label(a, "Builds made with this mod will also be deleted.") : ""))
                 .setPositiveButton("Delete", dev.peanuts.ui.Feel.confirm((d, w) -> startDelete(m))).setNegativeButton("Cancel", null).show();
     }
 

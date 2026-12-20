@@ -46,6 +46,12 @@ public final class UiText {
         String translated = table.get(s);
         if (translated != null) return translated;
         // Status markers, titles with a game name and labels followed by a value.
+        if (s.startsWith("Default (Settings: ") && s.endsWith(")"))
+            return label(c, "Default") + " (" + label(c, "Settings") + ": " + label(c, s.substring("Default (Settings: ".length(), s.length() - 1)) + ")";
+        if (s.startsWith("Default (this game's: ") && s.endsWith(")"))
+            return label(c, "Game default") + " (" + s.substring("Default (this game's: ".length());
+        if (s.startsWith("Between ") && s.endsWith(" and 100% of the window"))
+            return format(c, "%1$s to 100%% of the window", s.substring(8, s.length() - " and 100% of the window".length()));
         if (s.startsWith("Queued, ")) return label(c, "Queued") + " · " + s.substring(8).replace(" of ", "/");
         if (s.endsWith(", for every game")) return label(c, s.substring(0, s.lastIndexOf(','))) + " · " + label(c, "All games");
         if (s.startsWith("●  ")) return "●  " + label(c, s.substring(3));

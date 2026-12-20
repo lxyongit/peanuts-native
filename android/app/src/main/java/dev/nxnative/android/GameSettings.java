@@ -75,8 +75,7 @@ final class GameSettings {
         LinearLayout card = Ui.add(content, Ui.card(a), 12);
         card.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
         card.addView(Ui.text(a, "Shader update available", 15, R.color.bn_text, 700));
-        TextView t = Ui.add(card, Ui.small(a, "Optional: the game plays as it does now. This version of " + a.getString(R.string.app_name) + " makes shaders with an updated translator. "   // PEANUTS: the app's own name (upstream: "Banana Native")
-                + "Updating makes this game's shaders again on the phone, which can take a long time for a big game: keep the phone charging."), 6);
+        TextView t = Ui.add(card, Ui.small(a, "You can keep playing without updating. Rebuilding shaders with the new translator may take a long time. Keep the device charging."), 6);
         t.setTextSize(13);
         Ui.add(card, Ui.action(a, 0, "Update shaders", Ui.Kind.PRIMARY, v -> a.updateShaders(g)), 10);
     }
@@ -142,7 +141,7 @@ final class GameSettings {
         java.util.Map<String, Ui.Setting> recRows = new java.util.HashMap<>();
         Runnable[] refresh = {() -> {}};
         List<Recommend.State> states = Prefs.recStates(a, id);
-        String recLine = Recommend.line(states, (s, v) -> Prefs.recCardName(a, id, s, v));
+        String recLine = Recommend.line(states, (s, v) -> UiText.label(a, Prefs.recCardName(a, id, s, v)));
         if (recLine != null) {
             // the card shows on Performance; on Game it is built off the page, so the rows it tags (Full vegetation) keep their Recommended / Changed tags
             LinearLayout card = Ui.add(perf ? content : new LinearLayout(a), Ui.card(a), 12);
@@ -164,11 +163,11 @@ final class GameSettings {
                 List<Recommend.State> now = Prefs.recStates(a, id);
                 for (Recommend.State st : now) { Ui.Setting r = recRows.get(st.setting); if (r != null) decorate(a, id, r, st); }
                 int n = Recommend.changedCount(now);
-                String l = Recommend.line(now, (s, v) -> Prefs.recCardName(a, id, s, v)), c = Recommend.changedLine(n);
+                String l = Recommend.line(now, (s, v) -> UiText.label(a, Prefs.recCardName(a, id, s, v)));
                 if (n > 0) custom = false;   // the changed count decides from here on
                 seg[0].select(n > 0 || custom ? 1 : 0);
                 if (l != null) values.setText(l);
-                changed.setText(c != null ? c + " Recommended puts them back." : custom ? "Your own values stay: change any setting below." : "");
+                changed.setText(n > 0 ? UiText.format(a, "Changed settings: %1$d. Choose Recommended to restore them.", n) : custom ? "Your own values stay: change any setting below." : "");
                 changed.setVisibility(changed.length() == 0 ? View.GONE : View.VISIBLE);
             };
         }
@@ -473,9 +472,9 @@ final class GameSettings {
         return e.contains("RES") ? "🔭" : e.contains("POOL") || e.contains("MEM") ? "🧠" : e.contains("FPS") || e.contains("RATE") ? "⏩" : "🎚️";
     }
 
-    /** A row whose value may end in "· needs Prepare again" (presetValue, sceneValue): the value alone, and why on a line of its own: the 3D scene sizes are made from the game's files at Prepare */
+    /** Move the localized Prepare again suffix from the value to a separate status line. */
     private static Ui.Setting prepared(Ui.Setting s, String v) {
-        String tail = " \u00b7 needs Prepare again";
+        String tail = " · " + UiText.label(s.view.getContext(), "Prepare again");
         boolean need = v.endsWith(tail);
         s.value(need ? v.substring(0, v.length() - tail.length()) : v);
         return s.status(need ? "Needs Prepare again: makes this 3D scene size from your game files (Storage › Prepare again)" : null);
@@ -511,7 +510,7 @@ final class GameSettings {
         if (!Prefs.limited(id) && Prefs.ownRate(a, id)) return "Game owned";
         if (Prefs.limited(id)) {   // PEANUTS: a stored 90 or 120 the display cannot show is kept, the game runs at the display's highest rate (fps cap audit B5)
             int v = Prefs.paceCap(a, id), hz = Prefs.displayMaxHz(a);
-            return Prefs.paceLabel(v) + (FrameRateCaps.onScreen(v, hz) != v ? ", runs at " + FrameRateCaps.limitRate(v, hz) + " fps on this screen" : "");
+            return Prefs.paceLabel(v) + (FrameRateCaps.onScreen(v, hz) != v ? " · " + UiText.format(a, "Screen limit: %1$s fps", FrameRateCaps.limitRate(v, hz)) : "");
         }
         int v = Prefs.fpsCap(a, id);
         Profile p = Profile.of(id);
@@ -576,14 +575,25 @@ final class GameSettings {
         try { return pd != null ? Pack.read(pd).scenes : java.util.Map.of(); } catch (java.io.IOException | RuntimeException e) { return java.util.Map.of(); }
     }
 
+    /** The quick menu and the settings dialog use the same translated preset details. */
+    static String presetText(android.content.Context c, ResPresets.Preset p, boolean list, boolean first, boolean recommended) {
+        if (p == null) return UiText.label(c, "Advanced");
+        String title = UiText.label(c, p.label);
+        if (list && (recommended || first)) title += " (" + UiText.label(c, recommended ? "Recommended" : "Game default") + ")";
+        String window = p.window.equals("original") ? UiText.label(c, "Game default") : p.window;
+        String size = (p.measured ? "" : "≈") + Math.round(p.outW * p.scale()) + "×" + p.height;
+        String scene = !p.overlay() ? UiText.label(c, "Game default") : p.mode.equals("floor") ? "≥ " + size : size;
+        return title + (list ? "\n" : " · ") + UiText.label(c, "Window") + " " + window + " · 3D " + scene;
+    }
+
     /** Game settings' value of Resolution: the preset in force with its window and 3D scene, Advanced with its two values; and Prepare again when the pack lacks the overlay */
     private static String presetValue(MainActivity a, Game g, List<ResPresets.Preset> ps, String rc, boolean simple) {
         if (ResPresets.ADVANCED.equals(rc)) return simple ? "Custom setup (window and 3D scene set apart)" : "Advanced: window and 3D scene apart";
         ResPresets.Preset p = ResPresets.of(ps, rc);
         if (p == null) return "";
-        String l = ResPresets.label(ps, rc);
+        String l = presetText(a, p, false, false, false);
         File pd = g.packDir != null ? new File(g.packDir) : null;
-        return !p.overlay() || SceneRes.overlay(packScenes(g), pd, p.id) != null ? l : l + " \u00b7 needs Prepare again";
+        return !p.overlay() || SceneRes.overlay(packScenes(g), pd, p.id) != null ? l : l + " · " + UiText.label(a, "Prepare again");
     }
 
     /**
@@ -607,7 +617,7 @@ final class GameSettings {
             if (k < ps.size()) {
                 ResPresets.Preset p = ps.get(k);
                 boolean missing = p.overlay() && SceneRes.overlay(rows, pd, p.id) == null;
-                rb.setText(ResPresets.itemText(p, k == 0, p.id.equals(recPreset)) + (missing ? " \u00b7 needs Prepare again" : ""));
+                rb.setText(presetText(a, p, true, k == 0, p.id.equals(recPreset)) + (missing ? " · " + UiText.label(a, "Prepare again") : ""));
             } else rb.setText(UiText.label(a, "Advanced (for testers)") + "\n" + UiText.label(a, "Set the window and 3D scene separately"));
             rb.setId(k + 1);
             rg.addView(rb);
@@ -631,7 +641,7 @@ final class GameSettings {
         SceneRes.Preset p = SceneRes.of(ps, choice);
         if (p == null || p.arg()) return label;   // game arguments (scene_arg) need nothing from Prepare
         File pd = g.packDir != null ? new File(g.packDir) : null;
-        return SceneRes.overlay(ps, packScenes(g), pd, choice) != null ? label : label + " · needs Prepare again";
+        return SceneRes.overlay(ps, packScenes(g), pd, choice) != null ? label : UiText.label(a, label) + " · " + UiText.label(a, "Prepare again");
     }
 
     /**
@@ -765,7 +775,7 @@ final class GameSettings {
         String why = Profile.noFill(Profile.of(g.titleId), mainBuild(g));   // null for a game that can fill, else the line that says why Fill is not offered
         boolean fill = why == null;   // PEANUTS: a third choice for a game that can fill (this pack's build, #362)
         boolean guess = fill && Profile.of(g.titleId).aspectUntested;   // PEANUTS: rows nobody has run on a device (not in peanuts/aspect-tested.tsv)
-        String[] labels = {Prefs.DISPLAY_NAMES[0], Prefs.DISPLAY_NAMES[1], fill ? FILL_NAME + (guess ? ". Untested on this game: it may look wrong or not start; pick Fit to go back" : "") : why};   // PEANUTS
+        String[] labels = {Prefs.DISPLAY_NAMES[0], Prefs.DISPLAY_NAMES[1], fill ? UiText.label(a, FILL_NAME) + (guess ? " " + UiText.label(a, "Untested on this game: it may look wrong or not start; pick Fit to go back.") : "") : why};   // PEANUTS
         // where Fill is not offered, its line is greyed and can be neither picked nor focused (capItems, as Frame rate cap's)
         android.widget.ListAdapter names = capItems(a, labels, new boolean[] {true, true, fill});
         new dev.peanuts.ui.Sheet(a).setTitle("Display: " + g.name).setSingleChoiceItems(names, filling(a, g) ? 2 : Prefs.stretch(a, g.titleId) ? 1 : 0, (x, w) -> {   // PEANUTS: names, Fill (the opened card's, #701 review)
@@ -808,7 +818,9 @@ final class GameSettings {
     // PEANUTS end
 
     private static android.widget.ListAdapter capItems(MainActivity a, String[] labels, boolean[] enabled) {
-        return new android.widget.ArrayAdapter<String>(a, android.R.layout.simple_list_item_single_choice, labels) {
+        String[] localized = labels.clone();
+        for (int i = 0; i < localized.length; i++) localized[i] = UiText.label(a, localized[i]);
+        return new android.widget.ArrayAdapter<String>(a, android.R.layout.simple_list_item_single_choice, localized) {
             @Override public boolean areAllItemsEnabled() { return false; }
             @Override public boolean isEnabled(int position) { return enabled[position]; }
             @Override public View getView(int position, View convert, ViewGroup parent) {
@@ -835,7 +847,7 @@ final class GameSettings {
             for (int k = 0; k < choices.length; k++) {
                 boolean has = FrameRateCaps.contains(allowed, choices[k]);
                 enabled[k + 1] = has && FrameRateCaps.contains(FrameRateCaps.onScreen(allowed, hz), choices[k]);
-                labels[k + 1] = Prefs.paceLabel(choices[k]) + (enabled[k + 1] ? "" : has ? ", this screen shows up to " + FrameRateCaps.screenMax(hz) + " fps" : ", unavailable for this game");   // PEANUTS: a comma, not a middle dot (build-text-style.md)
+                labels[k + 1] = Prefs.paceLabel(choices[k]) + (enabled[k + 1] ? "" : has ? " · " + UiText.format(a, "Screen limit: %1$s fps", FrameRateCaps.screenMax(hz)) : " · " + UiText.label(a, "Unavailable for this game"));   // PEANUTS: a comma, not a middle dot (build-text-style.md)
                 if (Prefs.ownFpsCap(a, g.titleId) && choices[k] == cur) checked = k + 1;
             }
             new dev.peanuts.ui.Sheet(a).setTitle("Frame rate cap \u00b7 " + g.name).setSingleChoiceItems(capItems(a, labels, enabled), checked, (x, w) -> {
@@ -847,7 +859,7 @@ final class GameSettings {
         }
         int[] choices = FrameRateCaps.targetMenu(), offered = Prefs.offeredCaps(a, g.titleId);   // PEANUTS: 40 and 45 where the game's engine rows hold them (Prefs.offeredCaps)
         // before a first run the host has not said (#2238): a cap the pack does not confirm may still come with the run (Unreal's 40 and 45, a Frostbite main)
-        String why = Prefs.ownRate(a, g.titleId) || Prefs.hostRates(a, g.titleId) >= 0 ? ", unavailable for this game" : ", unknown until the first run";
+        String why = Prefs.ownRate(a, g.titleId) || Prefs.hostRates(a, g.titleId) >= 0 ? " · " + UiText.label(a, "Unavailable for this game") : " · " + UiText.label(a, "Unknown until the first run");
         int n = choices.length;
         boolean[] enabled = new boolean[n + 2]; enabled[0] = enabled[1] = true;
         String[] labels = new String[n + 2];
@@ -864,7 +876,7 @@ final class GameSettings {
         for (int k = 0; k < n; k++) {
             labels[k + 2] = (choices[k] == 0 ? "Game owned" : MainActivity.capLabel(choices[k]));   // PEANUTS: frame rate caps (0.1.8)
             enabled[k + 2] = FrameRateCaps.contains(offered, choices[k]);
-            if (!enabled[k + 2]) labels[k + 2] += FrameRateCaps.contains(FrameRateCaps.targetCaps(tp, FrameRateCaps.ALL_RATES), choices[k]) ? why : ", unavailable for this game";   // 90, 120 and a rate fps_modes leaves out: never
+            if (!enabled[k + 2]) labels[k + 2] += FrameRateCaps.contains(FrameRateCaps.targetCaps(tp, FrameRateCaps.ALL_RATES), choices[k]) ? why : " · " + UiText.label(a, "Unavailable for this game");   // 90, 120 and a rate fps_modes leaves out: never
             if (own && choices[k] == cur) checked = k + 2;
         }
         new dev.peanuts.ui.Sheet(a).setTitle("Frame rate cap \u00b7 " + g.name).setSingleChoiceItems(capItems(a, labels, enabled), checked, (x, w) -> {

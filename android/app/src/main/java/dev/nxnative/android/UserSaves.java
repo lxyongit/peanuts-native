@@ -1,4 +1,6 @@
 package dev.nxnative.android;
+
+import dev.peanuts.ui.UiText;
 // PEANUTS: new file. Saves for each user on a game's Saves tab (issue #422). Each user has a save of their own (Users.saveDir), but Back up saves, Restore saves,
 // Import save and Delete save data worked on the first user's alone, so an import meant for a second user replaced the first user's save. With two or more
 // users (or the saves of a removed user) the tab shows whose save its rows work on, a card for each, starting at the user playing now; SaveUi takes that
@@ -97,6 +99,10 @@ public final class UserSaves {   // public: Settings › Users lists a user's sa
     // ---- Words: as before with one user, naming the user with more ----
 
     /** "Mario Kart's save" with one user, "Anna's save of Mario Kart" with more; word is "save" or "save data" */
+    static String ownerLabel(Context a, Game g) {
+        return several(a, g) ? g.name + " · " + current(a, g).name : g.name;
+    }
+
     static String saveOf(Context a, Game g, String word) {
         if (!several(a, g)) return g.name + "'s " + word;
         return current(a, g).said + "'s " + word + " of " + g.name;
@@ -118,9 +124,7 @@ public final class UserSaves {   // public: Settings › Users lists a user's sa
     /** Delete save data's note on the other users' saves (empty with one user) */
     static String deleteNote(Context a, Game g) {
         if (!several(a, g)) return "";
-        Who w = current(a, g);
-        if (w.removed) return "\n\nThis save is " + w.said + "'s. The users' saves are in folders of their own and stay as they are.";
-        return "\n\nThis is " + w.name + "'s save. The other users' saves are in folders of their own and stay as they are.";
+        return "\n\n" + UiText.format(a, "Save owner: %1$s. Other users’ saves will not change.", current(a, g).name);
     }
 
     /** A user's name for a backup or a folder of theirs: today's name, else the name the backup recorded, else "Another user" */
@@ -158,10 +162,10 @@ public final class UserSaves {   // public: Settings › Users lists a user's sa
         StringBuilder s = new StringBuilder();
         String src = m != null ? SaveStore.userOf(m) : SaveStore.userOf(from);
         boolean known = m != null || SaveStore.accountOnly(from);   // a plain folder says nothing of its user
-        if (known && several(a, g) && !src.equals(uid(a, g))) s.append("\n\nIt is ").append(nameOf(a, src, m != null ? m.who : "")).append("'s save.");
+        if (known && several(a, g) && !src.equals(uid(a, g))) s.append("\n\n").append(UiText.format(a, "This save belongs to %1$s.", nameOf(a, src, m != null ? m.who : "")));
         boolean srcDevice = m != null ? m.layout >= 2 && m.entries.containsKey(SaveStore.DEVICE) : SaveStore.device(from).isDirectory();
         boolean keep = SaveStore.accountOnly(save) ? srcDevice : !srcDevice && SaveStore.hasFiles(SaveStore.device(save)) && SaveStore.fromUser(from, m != null ? m : new SaveStore.Manifest());
-        if (keep) s.append("\n\nThe game's device save, which every user shares, stays as it is.");
+        if (keep) s.append("\n\n").append(UiText.label(a, "The shared device save will not change."));
         return s.toString();
     }
 

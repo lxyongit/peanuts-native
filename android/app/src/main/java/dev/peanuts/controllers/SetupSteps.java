@@ -48,21 +48,25 @@ public final class SetupSteps {
     public Step step() { return done() ? null : steps.get(at); }
     public int layout() { return symbols ? PadSetup.PLAYSTATION : layout; }
 
+    String shoulderLabel() {
+        String[] lab = thor && layout() == PadSetup.NINTENDO ? new String[] {"L1", "R1", "L2", "R2"} : layout() == PadSetup.NINTENDO ? new String[] {"L", "R", "ZL", "ZR"} : layout() == PadSetup.PLAYSTATION ? new String[] {"L1", "R1", "L2", "R2"}
+                : layout() == PadSetup.XBOX ? new String[] {"LB", "RB", "LT", "RT"} : new String[] {"L", "R", "ZL", "ZR"};
+        return lab[at - GROUP_START[2]];
+    }
+
     /** The words for the current step, in the controller's labels once the layout is known */
     public String prompt() {
         if (done()) return "All set. Try it.";
-        String[] lab = thor && layout() == PadSetup.NINTENDO ? new String[] {"L1", "R1", "L2", "R2"} : layout() == PadSetup.NINTENDO ? new String[] {"L", "R", "ZL", "ZR"} : layout() == PadSetup.PLAYSTATION ? new String[] {"L1", "R1", "L2", "R2"}
-                : layout() == PadSetup.XBOX ? new String[] {"LB", "RB", "LT", "RT"} : new String[] {"L", "R", "ZL", "ZR"};
         switch (at) {
             case 0: return "Press the bottom button";
             case 1: return "Press the right button";
             case 2: return "Press the left button";
             case 3: return "Press the top button";
             case 4: return "Press the button with the letter A";
-            case 5: return "Press " + lab[0] + ", the left shoulder button";
-            case 6: return "Press " + lab[1] + ", the right shoulder button";
-            case 7: return "Press " + lab[2] + ", the left trigger";
-            case 8: return "Press " + lab[3] + ", the right trigger";
+            case 5: return "Press " + shoulderLabel() + ", the left shoulder button";
+            case 6: return "Press " + shoulderLabel() + ", the right shoulder button";
+            case 7: return "Press " + shoulderLabel() + ", the left trigger";
+            case 8: return "Press " + shoulderLabel() + ", the right trigger";
             case 9: return "Push the left stick to the right";
             case 10: return "Push the left stick down";
             case 11: return "Push the right stick to the right";

@@ -373,9 +373,14 @@ public final class LibrarySettings {
     static CharSequence fontsValue(Activity a, String none) {
         firmwareAfterAccess(a);
         String fw = PeanutsPrefs.firmwareDir(a);
-        if (fontsState != null) return fontsState;
+        if (fontsState != null) {
+            String copying = "Copying the firmware zip";
+            if (fontsState.startsWith(copying + ", "))
+                return UiText.label(a, copying) + " · " + fontsState.substring(copying.length() + 2).replace(" of ", "/");
+            return UiText.label(a, fontsState);
+        }
         if (PeanutsPrefs.hasFonts(a)) return fw == null ? "Firmware added" : UiText.format(a, "Firmware added from %1$s", fw);
-        return fw != null ? PUi.joined(fw, "not added yet") : none;
+        return fw != null ? PUi.joined(fw, "Not added yet") : none;
     }
 
     // ---- Pickers ----
@@ -602,7 +607,7 @@ public final class LibrarySettings {
             if (r == 0) PeanutsPrefs.firmwareRead(a, FIRMWARE_READ);   // read whole: what this firmware lacks is not looked for again (addMissingFonts)
             if (deleteAfter != null) deleteAfter.delete();
             UI.post(() -> { fontsState = r == 0 ? null : "Firmware not added: " + err
-                    + "\n" + KEYS_FIRMWARE_GUIDANCE; fontsLanded(a); });
+                    + "\n" + UiText.label(a, KEYS_FIRMWARE_GUIDANCE); fontsLanded(a); });
         }, "peanuts-fonts").start();
     }
 

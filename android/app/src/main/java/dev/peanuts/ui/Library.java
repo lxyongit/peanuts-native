@@ -80,7 +80,7 @@ import java.util.function.Predicate;
 public final class Library {
     private static final int ALL = HomeFilters.ALL, BUILDING = HomeFilters.BUILDING, READY = HomeFilters.READY, BUILD = HomeFilters.BUILD, NO_PROFILE = HomeFilters.NO_PROFILE;
     private static final int REQ_NOTIFY = 71;   // the notification permission's request (nobody reads the answer: the next notification shows or does not)
-    private static final String GOES_ON = " The build goes on if you leave the app.";
+    private static final String GOES_ON = "The build goes on if you leave the app.";
 
     /** The library of the activity that is showing (one MainActivity at a time; a recreated one gets a new instance that keeps the scan) */
     private static Library current;
@@ -1336,7 +1336,7 @@ public final class Library {
 
     /** Remove from queue: the game leaves it (nothing of its files changes); asks first */
     private void removeAsk(BuildQueue.Item i) {
-        PUi.confirmDanger(a, "Remove from the queue?", i.name() + " leaves the build queue and is not built. Its files do not change, and Build adds it again.",
+        PUi.confirmDanger(a, "Remove from the queue?", UiText.format(a, "Remove %1$s from the queue? The files will stay intact. You can add it again later.", i.name()),
                 "Remove", () -> {
                     boolean ok = BuildPipeline.remove(a, i.id);
                     Haptics.play(anchor(), ok ? Haptics.Word.CLICK : Haptics.Word.REJECT);
@@ -3360,7 +3360,7 @@ public final class Library {
 
     /** Asks first, Cancel focused */
     private Runnable stopAsk(String name) {
-        return () -> PUi.confirmDanger(a, "Stop the build?", "The build of " + name + " stops. What it made so far is kept, and the next build goes on from there.",
+        return () -> PUi.confirmDanger(a, "Stop the build?", UiText.format(a, "Stop building %1$s? You can resume from this point later.", name),
                 "Stop", () -> { Haptics.play(anchor(), Haptics.Word.CLICK); BuildPipeline.cancel(a); });
     }
 
@@ -3520,10 +3520,10 @@ public final class Library {
     private static CharSequence stepWords(Build b) {
         if (b.failed) return "Build stopped";
         switch (b.step) {
-            case "prepare": return PUi.joined("Building", "making the game");
-            case "companion": return PUi.joined("Building", "installing the dual-screen companion");
+            case "prepare": return "Building a game";
+            case "companion": return PUi.joined("Building", "Installing the companion");
             case "done": return "Ready";
-            default: return PUi.joined("Building", "importing the game");
+            default: return PUi.joined("Building", "Importing the game");
         }
     }
 
@@ -3690,7 +3690,7 @@ public final class Library {
             buildPct.setVisibility(View.GONE);
         } else {
             String d = b.detail.trim();
-            buildBody.setText((d.isEmpty() ? "Working" : d.endsWith(".") ? d.substring(0, d.length() - 1) : d) + "." + GOES_ON);
+            buildBody.setText(UiText.progress(a, d.isEmpty() ? "Working" : d) + "\n" + UiText.label(a, GOES_ON));
             buildBar.setVisibility(View.VISIBLE);
             Motion.progress(buildBar, b.percent, fresh);
             buildPct.setVisibility(View.VISIBLE);

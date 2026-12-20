@@ -94,6 +94,12 @@ final class BuildSteps {
         return Math.round(ms / 60_000.0) + " min";
     }
 
+    static String remaining(Context c, long ms) {
+        if (ms < 0) return "";
+        if (ms < 60000) return UiText.label(c, "Less than a minute left");
+        return UiText.format(c, "About %1$d min left", Math.round(ms / 60000.0));
+    }
+
     /** Whether the build runs this step (an import only for a game file that needs one, the companion only when one is installed after it) */
     static boolean runs(Now n, int step) {
         if (step == BuildHistory.IMPORT) return n.importing || n.stage == BuildHistory.IMPORT;

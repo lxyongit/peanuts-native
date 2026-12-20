@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
@@ -965,7 +967,7 @@ public final class MainActivity extends Activity {
             UserSaves.copyRow(this, saves, g);   // PEANUTS: Copy to another user
             saves.addView(new Ui.Setting(this, "🗑", "Delete save data", v -> SaveUi.delete(this, g)).value("Backed up first; the game starts from the beginning").chevron(this).view);   // PEANUTS
             File save = UserSaves.save(this, g);   // PEANUTS: the picked user's save (upstream: Folders.save)
-            TextView where = Ui.add(content, Ui.small(this, "The save: " + (save != null ? save.getPath() : "not set")), 6);
+            TextView where = Ui.add(content, Ui.small(this, dev.peanuts.ui.UiText.label(this, "Saves") + ": " + (save != null ? save.getPath() : dev.peanuts.ui.UiText.label(this, "Not set"))), 6);
             UserSaves.where(where, g);   // PEANUTS: kept on the picked user's
             where.setTextSize(12);
             where.setTextIsSelectable(true);
@@ -1012,9 +1014,13 @@ public final class MainActivity extends Activity {
         more.addView(new Ui.Setting(this, "📨", "Share log…", v -> dev.peanuts.ui.BuildLogUi.shareLog(this, g.titleId, g.name, null, () -> shareLog(g.titleId))).value("This game's newest run or build").chevron(this).view);   // PEANUTS: one row asks which (dev.peanuts.ui.BuildLogUi.shareLog; upstream: Share log, shareLog(g.titleId))
         String lp = Pack.libraryProblem(new File(g.packDir), g.titleId);
         File save = Folders.save(this, g);
-        Ui.Details info = Ui.details(this, "Title ID: " + g.titleId + "\nGame: " + (PickedNup.is(this, g.gameDir) ? new File(g.gameDir).getName() + " (.nup used where it is, picked with the file picker)"
-                : g.gameDir + (Nup.isNup(new File(g.gameDir)) ? " (.nup)" : "")) + "\nPack: " + g.packDir
-                + "\nShaders: " + (lp == null ? "present (" + BuildConfig.NX_DMSH_VK_CHAIN + ")" : lp) + "\nSaves: " + (save != null ? save.getPath() : "not set"));
+        Ui.Details info = Ui.details(this, UiText.label(this, "Title ID") + ": " + g.titleId
+                + "\n" + UiText.label(this, "Game") + ": " + (PickedNup.is(this, g.gameDir)
+                ? new File(g.gameDir).getName() + " (" + UiText.label(this, "Opened directly from the file picker") + ")"
+                : g.gameDir + (Nup.isNup(new File(g.gameDir)) ? " (.nup)" : ""))
+                + "\n" + UiText.label(this, "Pack") + ": " + g.packDir
+                + "\n" + UiText.label(this, "Shaders") + ": " + (lp == null ? UiText.label(this, "Ready") + " (" + BuildConfig.NX_DMSH_VK_CHAIN + ")" : UiText.label(this, lp))
+                + "\n" + UiText.label(this, "Saves") + ": " + (save != null ? save.getPath() : UiText.label(this, "Not set")));
         info.text.setTextSize(12);
         Ui.add(content, info, 8);
         Ui.add(content, Ui.divider(this), 12, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));

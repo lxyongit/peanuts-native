@@ -1,21 +1,36 @@
+%1$d min	%1$d 分鐘
+%1$d min ago	%1$d 分鐘前
 %1$d switch on	已開啟 %1$d 項
 %1$d switches on	已開啟 %1$d 項
 %1$s (from Settings)	%1$s（來自全域設定）
 %1$s is ready to play	%1$s 已就緒
 %1$s peanut cracked	已剝 %1$s 顆花生
 %1$s peanuts cracked	已剝 %1$s 顆花生
+%1$s to 100%% of the window	視窗大小的 %1$s 至 100%%
+%1$s will be recognized next time for any player.	下次連接 %1$s 時，分配給任何玩家都會自動辨識。
++ and −	加號和減號
 1 level	1 層
+16:9 (as shipped)	16:9（原始比例）
 2 levels	2 層
 3 levels	3 層
 3 seconds	3 秒
 3D scene	3D 場景
+60 fps plays the game with its speed fixed for 60 fps. Your pick applies at the next start.	選擇 60 FPS 後，遊戲速度會按 60 FPS 固定。下次啟動生效。
+A .dsmod.zip on this device. No internet needed.	從本機 .dsmod.zip 檔離線安裝
+A .nup made from your game files: Build and Rebuild use it as it is. Import again makes it anew.	建置及重新建置會使用現有 .nup。重新匯入會產生新副本。
+A .zip (from Back up saves, or a zipped save folder)	ZIP 檔（存檔備份或壓縮的存檔目錄）
 A .zip file	ZIP 檔案
+A .zip file (made by Export pack…)	ZIP 檔（由「匯出遊戲包」建立）
 A .zip or a pack folder	ZIP 檔案或套件資料夾
 A .zip or a save folder	ZIP 檔案或存檔資料夾
+A backup will be made and checked first. You can restore it later. Existing backups will be kept.	操作前會先備份並檢查目前存檔，日後可從備份還原。現有備份會保留。
 A build with mods is running. The next build starts when it has finished.	正在建置含模組的遊戲，完成後將開始下一項。
 A builder on a computer connected over adb can show on Home what it does for this device and the games it can bring. On, the app leaves what the computer writes unread until you turn it off again. Commands over adb still work.	忽略電腦透過 ADB 寫入的建置狀態，ADB 指令仍可用。
 A button of your own that opens the quick menu in a game at once. Home (on the AYN Thor: Back) still opens the game menu, and held the quick menu.	指定按鍵直接開啟快捷選單。Home 鍵（AYN Thor 為返回鍵）仍可短按開啟遊戲選單、長按開啟快捷選單。
+A button the drawing does not have	圖中沒有此按鍵
+A custom driver may improve performance or graphics in some games and cause problems in others.	自訂驅動程式可能改善部分遊戲的效能或畫面，也可能導致其他遊戲發生問題。
 A driver zip with its meta.json, from anywhere on the phone.	可從裝置任意位置選擇包含 meta.json 的驅動程式 ZIP 檔。
+A dump folder: the build uses it as it is.	建置時直接使用此傾印目錄。
 A folder	資料夾
 A folder for frontends such as Cocoon. Each game ready to play gets a small file here, named after the game, that starts it. The app keeps the files current and changes only its own. Open it to turn it off.	為可執行的遊戲自動建立前端啟動檔，只管理應用程式建立的檔案。
 A folder the app looks in for your games: NSP, NSZ, XCI and XCZ files, .nup files and dump folders. Everything inside shows on Home. Open it to remove it from the list; its files stay where they are.	掃描此目錄中的 NSP、NSZ、XCI、XCZ、.nup 和遊戲資料夾，在首頁顯示遊戲。移除目錄不會刪除檔案。
@@ -25,26 +40,40 @@ A game is running. The next build starts when you close it.	遊戲執行中，�
 A game starts and plays without technical details: a peanut and the game's cover instead of log lines, and no notices about graphics work over the game. The parts show under it while it is on. The logs keep every detail.	用遊戲封面取代啟動記錄，隱藏遊戲內的圖形處理提示。各項可個別調整，完整記錄仍會保留。
 A game's build kit holds its shader list and fixes. The app downloads it from its releases on GitHub to build the game, and keeps it. Ready ahead, a build starts at once and works without internet. Allow unsigned build kits, off unless you turn it on, also takes kit files no release names, each only after you say yes to it; the project has not checked them.	從 GitHub 下載並快取著色器清單和修正檔以供離線建置。未簽署的工具包未經檢查，預設停用，啟用後需逐一確認。
 A game's name	遊戲名稱
+A is at the bottom or on the right. Press the one that says A.	A 鍵在下方或右側，請按標有 A 的按鍵。
+A mod is being deleted. Add this one when the delete is done.	正在刪除模組，請完成後再加入。
 A mod kit converts a whole mod, such as CTGP Deluxe, for your version of the game. The app brings mod kits. With downloads on, it looks for newer ones in its releases on GitHub, and an installed mod changes only when you update it in the game's Mods & Cheats.	將模組轉成目前遊戲版本適用的格式。開啟下載後會在 GitHub 搜尋新版工具包，已安裝模組需手動更新。
 A new build starts only while the phone charges	僅在充電時開始新的建置
 A new build starts only while the phone charges. A build that runs goes on when the phone is unplugged; the next one waits for the charger.	僅在充電時開始新建置。拔掉充電器不會中斷目前工作。
+A pack folder (with pack.tsv and shaders/)	遊戲包資料夾（含 pack.tsv 和 shaders/）
 A row's name, a word of what it does or its value. Advanced's switches are found too.	可搜尋設定名稱、功能關鍵字或目前的值，也可尋找進階開關。
+A save folder	存檔資料夾
 A short pop-in, not a stutter	短暫延遲顯示，減少卡頓
+A to change it, then press the button you want.	按 A 修改，再按目標按鍵。
+A to change it, then press the button you want. The button it replaces takes the old one.	按 A 開始修改，再按目標按鍵，兩者將交換對應。
 ADB control (debug)	ADB 控制（偵錯）
+AVERAGE	平均
 About	關於
+About %1$d min left	約剩 %1$d 分鐘
 Add	新增
+Add a DLC folder	加入 DLC 資料夾
+Add a button	新增按鍵
 Add a driver	新增驅動程式
+Add a file…	加入檔案…
 Add a folder	新增資料夾
 Add a game folder first in Settings › Library	請先在「設定 › 遊戲庫」加入遊戲資料夾
 Add another	繼續加入
 Add another update and DLC folder	新增其他更新與 DLC 資料夾
+Add every folder you keep games in: the phone, an SD card, both. Open a folder's chip to remove it; its files stay.	可加入內部儲存空間和 SD 卡上的多個遊戲資料夾。點選即可移出清單，檔案會保留。
 Add folder	新增資料夾
 Add keys	加入金鑰
 Add to home screen	加入主畫面
 Add to queue	加入佇列
 Add your firmware	新增韌體
 Add your keys	新增金鑰
+Add your keys first: the firmware is read with them	請先加入金鑰，讀取韌體時需要使用。
 Added	已新增
+Added by you	手動加入
 Adds a folder with games, with updates and DLC, for builds, for your saves, with your frontend's pictures, or for a frontend: it asks what is in it, then opens the folder picker. Add several in a row, on the phone and on an SD card.	選擇目錄用途，再從裝置或 SD 卡加入資料夾。可連續加入多個。
 Adds frames between the game's own	在遊戲原生幀之間插幀
 Advanced	進階
@@ -56,17 +85,28 @@ Advanced: window and 3D scene apart	進階設定，分別調整視窗與 3D 場�
 All	全部
 All %1$d in Advanced	查看全部 %1$d 個進階選項
 All games	所有遊戲
+All games: reset this screen’s global layout and picture position. Individual layouts are kept.	所有遊戲：重設目前螢幕的全域配置及畫面位置。保留個別遊戲配置。
 All grass and foliage	顯示全部草木
 All set	設定完成
+All set. Try it.	設定完成，請試用。
+All the way, then let go.	推到底後放開。
+Allow	允許
 Allow access	允許存取
+Allow alarms	允許鬧鐘和提醒
 Allow file access	允許存取檔案
 Allow file access first	請先允許存取檔案
 Allow file access: the firmware is read then	允許存取檔案後即可讀取韌體
 Allowed	已允許
 Already built	已建置
 Also offer a new version on its first day, before it is a full release	新版本推出首日即可取得測試版，無需等到正式發布
+Also on the bottom screen (the companion)	同時套用至下螢幕的輔助頁面
+An NSP or XCI file is locked with your console's keys. The app reads it with them on this device and never sends them anywhere.	讀取 NSP 或 XCI 檔案需要主機金鑰。金鑰只在本機使用，不會上傳。
+An NSP or XCI: the build imports it into one .nup file first.	建置前先將 NSP 或 XCI 匯入為一個 .nup 檔案。
+Android has no Alarms & reminders page here	此裝置沒有「鬧鐘和提醒」設定頁面
+Android lets an app read folders outside its own only with this access. The app reads the folders you add, and nothing leaves this device.	Android 需要此權限才能讀取應用程式目錄外的資料夾。加入的資料夾只在本機讀取。
 Android opens its page for this app: turn the switch on, then come back here.	請在 Android 開啟的應用程式設定頁允許存取，再回到這裡。
 Android places the threads	由 Android 調度執行緒
+Another mod is being installed. Add this one when it is done.	正在安裝其他模組，請完成後再加入。
 Answers to common questions, and what to try when something fails. Opens the browser.	在瀏覽器中查看常見問題與疑難排解。
 Anything here can be changed later in Settings.	稍後可在設定中變更這些選項。
 App	應用程式
@@ -74,16 +114,27 @@ App default	應用程式預設值
 App update	應用程式更新
 Appearance and feedback	外觀與回饋
 Appearance, feedback, pop-ups and the in-game panel	外觀、回饋、彈窗和遊戲內面板
+Applies at the next start (the same setting as Game settings › Game resolution).	與遊戲解析度設定同步，下次啟動生效。
 Applies at the next start.	下次啟動時生效。
+Applies from the next frame, kept for this game (the same setting as Game settings › Upscaler).	下一影格生效，與此遊戲的升頻設定同步儲存。
+Applies now: the game resizes its picture within a few frames. Kept for this game (the same setting as Game settings › Game resolution).	立即生效，畫面將在幾個影格內調整。設定僅對此遊戲儲存。
 Areas	分類
+Arena lighting fix	修正場地光照
 Arrange screens	排列螢幕
+As a .zip, to a place you pick	匯出為 ZIP 檔，自選儲存位置
 As in Settings	沿用全域設定
 As it comes	無須解壓縮
+As labelled	依按鍵標示
+As the others	與其他按鍵相同
+Asked again: in Handheld this game may take only one player.	遊戲再次要求選擇玩家。掌機模式可能只支援一名玩家。
 Aspect ratio	長寬比
 Audio	音訊
 Auto	自動
 Automatic	自動
 Automatic: the game follows the phone's rotation, portrait too	自動隨手機旋轉，支援直向
+Available	可用
+BATTERY	電量
+BETA	測試版
 Back	返回
 Back from the background: paused until a tap	從背景返回時暫停，點一下繼續
 Back from the background: runs at once	從背景返回時立即繼續
@@ -95,14 +146,28 @@ Back up, restore and import	備份、還原與匯入
 Backed up first; the game starts from the beginning	刪除前自動備份，遊戲將從頭開始
 Background pipelines	背景管線
 Backing up	正在備份
+Backing up, then deleting	正在備份，完成後將刪除存檔
+Backup	備份
+Backup not exported	備份未匯出
+Backups this session: %1$d	本次已備份 %1$d 次
 Balanced	平衡
 Base	遊戲本體
 Base game	遊戲本體
 Battery	省電
+Battery level	剩餘電量
+Battery target	續航目標
+Battery target sets the frame rate cap, as Performance does, and keeps it for this game. With a time to play for, Peanuts moves the cap a step down or up every 30 seconds so the battery lasts, for this session.	續航模式會為遊戲儲存影格率上限。設定遊玩時間後，本次遊戲每 30 秒會依電量逐級調整上限。
 Battery temperature and level	電池溫度與電量
+Beta	測試版
 Beta updates	測試版更新
+Bilinear	雙線性
+Bilinear (fastest, softest)	雙線性（最快，畫面最柔和）
+Bloom and water flash fix	修正泛光及水面閃爍
+Both found	皆已辨識
 Both screens, the companion, a TV, rotation, keeping the screen on	雙螢幕、副螢幕擴充、電視、旋轉與保持螢幕開啟
+Both skipped	皆已略過
 Bottom	底部
+Bottom button	下方按鍵
 Bottom screen	下螢幕
 Build	建置
 Build all	全部建置
@@ -114,8 +179,14 @@ Build folder	建置資料夾
 Build kits	建置工具套件
 Build log and title ID	建置記錄與遊戲 ID
 Build needed	需要建置
+Build next	下一個建置
 Build stopped	建置已停止
 Build tag	建置標記
+Build the game first	請先建置遊戲
+Build the game first. Its companion is installed next to the build.	請先建置遊戲。副螢幕擴充功能會安裝在建置目錄旁。
+Build with it	使用此版本建置
+Build with mods	含模組建置
+Build with mods failed	含模組建置失敗
 Build with mods finished	含模組的遊戲建置完成
 Building	建置中
 Building %1$s stopped	%1$s 的建置已停止
@@ -123,31 +194,43 @@ Building a game	正在建置遊戲
 Building games	遊戲建置
 Builds	建置工作
 Builds and plays uncompressed NSP and XCI files directly without creating a .nup copy. Saves gigabytes of storage, but the original files must stay where they are and your keys must stay in the app at every start. NSZ and XCZ files still import to .nup.	直接讀取未壓縮的 NSP 和 XCI，可節省 .nup 副本占用的空間。原檔須留在原位置，每次啟動都需要金鑰。NSZ 和 XCZ 仍會匯入為 .nup。
+Builds made with this mod will also be deleted.	使用此模組產生的建置也會刪除。
+Builds shows how far it is.	在「建置工作」查看進度。
 Builds start from 23:00 to 7:00	在 23:00 至隔日 7:00 之間開始建置
 Built	已建置
 Busy threads off the small cores	高負載執行緒避開小核心
 Button mapping	按鍵對應
+Button mapping for every game	全域按鍵對應
+Buttons	按鍵
 Buttons, touch and controller	按鍵、觸控與控制器
 Buttons, touch controls and the controller	按鍵、觸控與控制器
 By touch: swipe in from the left edge, or the right edge for the quick menu, or Back	可從左側邊緣向內滑動或按返回鍵，從右側邊緣向內滑動開啟快速選單
 CPU clock caps	CPU 時脈上限
+CRT (scanlines, mask, vignette)	CRT（掃描線、遮罩、暗角）
 CRT filter	CRT 濾鏡
 CRT filter on the bottom screen	下螢幕 CRT 濾鏡
 Can this phone run your games?	檢查此裝置能否執行遊戲
 Cancel	取消
 Cancel all	全部取消
+Capture	擷取畫面
 Carousel	輪播
+Catalog not loaded. Check the connection.	無法載入擴充功能目錄，請檢查網路連線。
 Centre	置中
 Change	變更
+Change order	調整順序
 Changed	已變更
+Changed settings: %1$d. Choose Recommended to restore them.	已修改 %1$d 項設定。選擇「推薦」可還原推薦值。
 Changelog	更新紀錄
+Changes now, as when a Switch leaves its dock, and is kept for this game. A game may take the new picture size only at its next scene, or at its next start.	立即切換並為此遊戲儲存。畫面尺寸可能在切換場景或下次啟動時才會改變。
 Charging	充電中
 Cheat files	金手指檔案
 Cheats	金手指
 Cheats and mods in the quick menu	在快速選單顯示金手指與模組
 Cheats and mods you added from this device. A cheat works at once in the game, a mod from its next start.	管理從本機新增的金手指與模組。金手指立即生效，模組於下次啟動時生效。
+Check each release's supported GPUs.	請確認驅動版本支援你的 GPU。
 Check for updates	檢查更新
 Checking	檢查中
+Checking the catalog…	正在檢查擴充功能目錄…
 Checking the game files	正在檢查遊戲檔案
 Checking the saved shaders	正在檢查已儲存的著色器
 Checking your games.	正在檢查遊戲。
@@ -167,8 +250,13 @@ Choose prod.keys	選擇 prod.keys
 Classic	經典
 Classic render passes	傳統算繪通道
 Clear	清除
+Clearest	最清晰
 Clock	時鐘
 Close	關閉
+Code: needs a build with mods	程式碼模組，需含模組建置
+Color	顏色
+Colors	顏色
+Colors for all games	所有遊戲的顏色
 Compact	精簡
 Companion	副螢幕擴充
 Companion beside the game	在遊戲旁顯示副螢幕擴充
@@ -177,9 +265,16 @@ Companion, TV and rotation	副螢幕擴充、電視與螢幕旋轉
 Configure in %1$s	在「%1$s」中設定
 Configured options: %1$s	已設定 %1$s 項
 Configured options: %1$s (testing)	已設定 %1$s 項，僅供測試
+Confirm in most games	多數遊戲中用於確認
+Connect a controller by Bluetooth or USB, then press any button on it.	透過藍牙或 USB 連接控制器，再按任意鍵。
+Connect it again to go on where you were.	重新連接後可從目前步驟繼續。
+Connected, not playing	已連接，未分配玩家
+Connected: %1$d	已連接 %1$d 支控制器
 Console	主機
 Console mode	主機模式
 Continue	繼續
+Controller	控制器
+Controller type	控制器類型
 Controller: hold − and +	控制器同時按住 − 與 +
 Controller: in-game panel	控制器開啟遊戲內面板
 Controller: press Home	控制器按 Home 鍵
@@ -191,34 +286,64 @@ Copy	複製
 Copy details	複製詳細資料
 Copy to another user	複製給其他使用者
 Copying	複製中
+Copying the firmware zip	正在複製韌體壓縮檔
+Counting its files…	正在統計檔案…
 Cover	封面
 Covers	封面牆
 Covers and banners from ES-DE, Cocoon and the like	來自 ES-DE、Cocoon 等前端的封面和橫幅
 Credits	致謝
+Cross	十字形
 Current version: %1$s	目前版本：%1$s
+Curved CRT	曲面 CRT
+Curved CRT (as CRT, with a curved screen)	曲面 CRT（增加螢幕彎曲效果）
 Custom	自訂
+Custom (as the default)	自訂（與預設相同）
 Custom setup	自訂設定
 Custom setup (window and 3D scene set apart)	自訂設定（視窗與 3D 場景分開設定）
+Custom. Each controller's own buttons go over it	自訂，控制器個別設定優先
+D-pad	方向鍵
+D-pad down	方向鍵下
+D-pad left	方向鍵左
+D-pad right	方向鍵右
+D-pad up	方向鍵上
+DLC that goes in	要匯入的 DLC
+Dead zone	死區
+Decal blinking fix	修正貼花閃爍
 Default	預設
 Default (System)	預設（系統）
+Default location	預設位置
+Default. Each controller's own buttons go over it	預設，控制器個別設定優先
 Delete	刪除
 Delete %1$s (%2$s)? %3$s will still use its built copy and saves. Future game updates require this file.	要刪除 %1$s（%2$s）嗎？%3$s 仍可使用已建置的副本和存檔。日後更新遊戲需要此檔案。
+Delete failed	刪除失敗
 Delete original dumps of games already built	刪除已建置遊戲的原始傾印檔
 Delete save data	刪除存檔
 Delete the original dump?	刪除原始遊戲檔案？
+Delete this mod	刪除此模組
+Delete this mod?	刪除此模組？
 Deletes the original dump of a game that is built already. The game keeps playing from its build. Keep the original while a later update may come: an update needs it.	刪除已建置遊戲的原始檔，保留可執行的副本。日後更新仍需原檔，如有更新計畫請保留。
+Destination	儲存位置
 Details	詳細資料
 Details copied	已複製詳細資料
+Detected during setup	設定時辨識
 Developer	開發人員
 Developer view	開發人員檢視
 Diagnostics	診斷
+Did not load	載入失敗
 Direct NSP/XCI	直接載入 NSP/XCI
+Direct NSP/XCI: the game reads your original NSP/XCI files, with no .nup copy. Keep them where they are.	遊戲直接讀取原始 NSP/XCI，不建立 .nup 副本。請勿移動原檔。
+Dismiss	關閉
 Display	顯示
 Docked	底座模式
 Docked draws as on a TV, up to 1080p. Handheld draws as on the Switch's own screen, up to 720p, which is lighter. Unset, each game uses its own mode.	底座模式最高 1080p，掌機模式最高 720p，負載較低。未設定時使用遊戲預設模式。
+Docked now.	已切換至底座模式。
 Docked: the TV picture, up to 1080p	底座模式，電視畫面最高 1080p
 Don't show this again	不再顯示
 Done	完成
+Dot matrix	點陣
+Dot matrix (a handheld LCD's dots)	點陣（模擬掌機液晶螢幕）
+Down	下
+Drag a control to move it. Tap it for its size. Two fingers resize it.	拖曳移動，點選調整大小，亦可雙指縮放。
 Draws a test picture for a few seconds, with no game, and says whether the GPU and its driver passed.	無須啟動遊戲，繪製幾秒測試畫面以檢查 GPU 和驅動程式。
 Draws every layer	繪製所有圖層
 Draws frames between the game's own, for smoother motion with a little more input delay. Needs Lossless.dll.	插入中間影格讓畫面更流暢，會略微增加操作延遲。需要 Lossless.dll。
@@ -241,24 +366,39 @@ Each game ready to play gets a small file here that frontends such as Cocoon lis
 Each game's own	依各遊戲設定
 Each game's own (most: Docked)	依各遊戲設定（多為底座模式）
 Each player and the controller on it: its button mapping, the set-up, sticks and rumble. Kept for each controller.	為每位玩家分配控制器，分別儲存按鍵對應、搖桿和震動設定。
+Each player presses L and R together.	每位玩家同時按下自己控制器的 L 和 R。
+Each step, the queue and what stopped.	查看建置步驟、佇列和中斷原因。
+Edit layout	編輯配置
+Editing the layout for all games	正在編輯全域配置
+Editing this game's own layout	正在編輯此遊戲的專屬配置
+Empty	空白
 Empty or Auto writes nothing.	留空或選擇「自動」時不寫入設定。
 English (UK)	英文（英國）
 English (US)	英文（美國）
 Enter the value after %1$s=	輸入 %1$s= 後方的值
 Error	錯誤
+Every control on this screen goes back to its default place and size. The picture goes back to its default place.	目前螢幕上的控制項會還原預設位置和大小，遊戲畫面也會還原預設位置。
 Every folder with NSP, NSZ, XCI, XCZ, .nup files or dump folders. Add each place you keep games.	加入所有存放 NSP、NSZ、XCI、XCZ、.nup 檔案或遊戲傾印目錄的資料夾。
+Every press only lights up, also B, L and R	按鍵只會亮起，B、L 和 R 也一樣
 Every row you set under Advanced goes back to Auto, for every game.	將所有遊戲的進階選項還原為自動。
 Every switch starts at Auto: nothing is written and the app decides. A change applies at the next start; a line in env.txt or Extra environment wins.	所有選項預設為自動，由應用程式決定，不寫入設定。變更將於下次啟動生效，env.txt 或額外環境變數中的設定優先。
 Every switch the app's host has for this game, by area, with a search. Each starts at Auto.	依類別瀏覽或搜尋目前遊戲的所有執行選項，預設為自動。
 Every switch the app's host offers, by area, with a search. Each starts at Auto, which writes nothing.	依類別瀏覽或搜尋模擬器的所有開關。預設為自動，不會寫入設定。
 Everything about playing this game over the internet: online play with Nextendo, who plays, and why it may be off.	查看 Nextendo 連線、參與玩家與連線無法使用的原因。
+Everything you press lights up. Hold B to finish.	按下的按鍵會亮起。按住 B 完成設定。
 Experimental	實驗性
+Experimental for this game. Changing the frame rate may change game speed or cause bugs.	此遊戲的影格率調整仍在測試，可能影響遊戲速度或導致異常。
 Export	匯出
 Export pack	匯出遊戲套件
+Export the session report	匯出本次遊戲報告
 Extra environment	額外環境變數
 Extracting game code	正在擷取遊戲程式碼
 Extras	其他功能
+FSR 1 (sharp, fast)	FSR 1（清晰、快速）
+FSR 1 (sharp, fast; too bright on Qualcomm's driver in some games)	FSR 1（清晰、快速，部分遊戲使用高通驅動時畫面過亮）
+FSR 3.1 (sharp, steady)	FSR 3.1（清晰、穩定）
 FSR sharpness	FSR 銳利度
+Face buttons	正面按鍵
 Failed	失敗
 Faster	較快
 Feel	操作回饋
@@ -266,7 +406,13 @@ File access	檔案存取權限
 File access allowed	已允許存取檔案
 File gone	檔案遺失
 Files	檔案
+Files, cheats and code mods from this device	從本機安裝檔案模組、金手指和程式碼模組
 Fill	填滿
+Fill makes the game draw for this screen's shape, so nothing is stretched and there are no bars: from the next start.	填滿模式依螢幕比例繪製，不拉伸也不留黑邊。下次啟動生效。
+Fill the screen	填滿螢幕
+Fill the screen (the game draws for this screen's shape; from the next start)	填滿螢幕（依螢幕比例繪製，下次啟動生效）
+Fill: not available for this game yet	此遊戲暫不支援填滿螢幕
+Fill: not available for this version of the game yet	此遊戲版本暫不支援填滿螢幕
 Find	尋找
 Find a game	尋找遊戲
 Finding the shaders	正在尋找著色器
@@ -277,45 +423,72 @@ Firmware	韌體
 Firmware added	韌體已新增
 Firmware added from %1$s	已從 %1$s 新增韌體
 Firmware and keys	韌體與金鑰
+Firmware and keys should be the same version.	韌體和金鑰的版本應一致。
+Firmware is needed before building.	建置前需要加入韌體。
 Firmware later: needed before your first build	首次建置前需新增韌體
 Firmware needed	需要韌體
 Firmware not added	未新增韌體
+Firmware not added: add your prod.keys first (Keys, above). The firmware is read then; choose it again if it is not.	尚未加入韌體。請先在上方「金鑰」加入 prod.keys，若未自動讀取韌體，請重新選擇。
 Fit	符合螢幕
+Fit (keep aspect)	適應螢幕（保持比例）
+Fit keeps the game's shape, Stretch fills the screen; below 100 % the picture is smaller, with black around it. Applies now, kept for this game.	適應模式保留比例，拉伸模式占滿螢幕。低於 100% 時周圍有黑邊。立即生效並儲存。
+Fixed	固定
+Fixed docked resolution	固定底座模式解析度
+Floating	浮動
 Folder	資料夾
 Folders	資料夾
 Folders, builds and space	資料夾、建置與儲存空間
+Follow the recommendation for this game or the app default.	使用此遊戲的推薦驅動或應用程式預設驅動。
 For %1$s only. Enter one KEY=VALUE per line. # starts a comment. These lines override env.txt.	僅適用於《%1$s》。每行輸入一組 KEY=VALUE，# 後的內容為註解。這裡的設定優先於 env.txt。
+For %1$s only. Restart to apply. Reset restores the global mapping.	僅適用《%1$s》，下次啟動生效。重設後使用全域對應。
+For all games	套用至所有遊戲
+For every controller, and the phone without one. A game can turn it off for itself.	適用所有控制器，未連接時也適用手機。可為個別遊戲關閉。
+For every game without its own mapping, from its next start.	下次啟動時套用至未單獨設定按鍵對應的遊戲。
 For every game. A game's own settings come first.	適用於所有遊戲，個別遊戲的設定優先。
 For example Racing	例如賽車
 For testing and for adb. Leave these as they are unless you were asked to change one.	供測試與 ADB 偵錯使用。除非有指示，否則請保留原設定。
 For testing and troubleshooting.	用於測試與疑難排解。
 For testing and troubleshooting. Each switch starts at Auto.	用於測試及排除問題，所有開關預設為自動。
 For testing. Every switch at Auto	測試用，所有開關均為自動
+For this game only. Default follows Settings.	僅對此遊戲生效。選擇「預設」時沿用全域設定。
+For this game, at once and at its next starts. Off keeps the bottom screen black, which saves battery.	立即生效並儲存至此遊戲。關閉時下螢幕保持黑屏以省電。
+For this game. Settings › Controls › On-screen controller sets them for every game.	僅對此遊戲生效。可在「設定 › 控制 › 虛擬控制器」修改全域選項。
+Forget the job or delete its files	移除工作記錄或刪除工作檔案
+Found	已辨識
+Four steps, about a minute. Everything can be changed later in Settings.	只需四步，約一分鐘。日後可在設定中修改所有選項。
 Frame generation	幀生成
+Frame generation (LSFG)	影格生成（LSFG）
+Frame generation (Lossless Scaling, your own Lossless.dll)	影格生成（Lossless Scaling，需自備 Lossless.dll）
 Frame generation floor	幀生成最低幀率
 Frame rate	幀率
 Frame rate and frame time	幀率與幀時間
 Frame rate cap	幀率上限
 Frame time graph and 1% low	幀時間曲線與最低 1% 幀率
+Frames per game frame	每個遊戲影格對應的輸出影格數
 Free up space	釋放空間
 French	法文
 French (Canada)	法文（加拿大）
 From a backup; the current save is backed up first	先備份目前存檔，再從備份還原
 From a file	從檔案匯入
+From the controller	使用控制器感測器
+From this device	使用本機感測器
 Frontend	前端
 Frontend folder	前端資料夾
 Frontend pictures	前端圖片
 Full	完整
 Full game speed	全速執行
 Full game speed at low frame rates	低幀率下仍以正常速度執行
+Full size	完整尺寸
 Full vegetation	顯示全部植被
 GPU driver	GPU 驅動程式
 GPU driver, picture and speed	GPU 驅動程式、畫面與速度
 GPU load, clock and time a frame	GPU 負載、時脈與每幀耗時
 GPU timing	GPU 時序
+GSR 2 (smooth images)	GSR 2（畫面平滑）
 Game	遊戲
 Game code extracted (direct)	已擷取遊戲程式碼（直接載入）
 Game default	遊戲預設值
+Game default (its own dynamic resolution)	遊戲預設值（使用遊戲本身的動態解析度）
 Game files	遊戲檔案
 Game files imported	遊戲檔案已匯入
 Game files imported earlier	遊戲檔案先前已匯入
@@ -335,9 +508,12 @@ Games	遊戲
 Games found	找到的遊戲
 Games found: %1$d	找到 %1$d 款遊戲
 Games take their fonts from it, Miis their parts. The same version as your keys.	韌體提供遊戲字型與 Mii 元件，版本應與金鑰一致。
+Games take their fonts from your console's firmware, and Miis their parts. Without the fonts some games stop at their start.	主機韌體提供遊戲字型和 Mii 元件。缺少字型時，部分遊戲可能無法啟動。
+Games that ask for players open the Players window at their start. What it decides there counts for that game.	部分遊戲啟動時會顯示玩家選擇視窗，選擇只對此遊戲生效。
 Games without a companion	無副螢幕擴充的遊戲
 General	一般
 German	德文
+Get mods	取得模組
 Getting the build kit	正在取得建置工具套件
 Go on anyway	仍要繼續
 Go to keys	前往金鑰設定
@@ -346,17 +522,22 @@ Graphics driver notice	顯示卡驅動程式提示
 Graphics self-test	圖形自我檢測
 Grid	格狀
 Handheld	掌機模式
+Handheld, the console's own controls	掌機模式，使用內建按鍵
 Handheld: up to 720p, lighter on the GPU	掌機模式，最高 720p，GPU 負載較低
 Haptics	觸覺回饋
+Held at 30 fps while the phone is hot; the chosen rate comes back 30 s after it has cooled.	裝置過熱時限制為 30 FPS，降溫 30 秒後恢復所選影格率。
 Help	說明
+Hidden	隱藏
 Hidden layers off	停用隱藏圖層
 Hidden: a game with Resolution choices shows just those	已隱藏測試選項，僅顯示遊戲支援的解析度選項
 Hide	收合
 Hide Advanced	隱藏進階設定
 Hide details	隱藏詳細資料
 Hide notes	隱藏說明
+History	歷史記錄
 Hold 60 fps	鎖定 60 幀
 Hold 60 fps: never drop to 30, no frame holds	鎖定 60 幀，不降至 30 幀，不重複畫面
+Hold B for two seconds to stop.	按住 B 兩秒可停止。
 Hold − and + only (half a second)	僅同時按住 − 與 + 半秒
 Home	首頁
 Home button only	僅 Home 鍵
@@ -370,34 +551,50 @@ How far the phone's gyro turns the aim; from the next start	設定手機陀螺�
 How long a pop-up stays before it goes. A warning stays half as long again. With TalkBack on, as long as Android's accessibility timeout asks.	設定顯示時間。警告延長 50%，啟用 TalkBack 時依系統無障礙設定。
 How many pop-ups show at the same time. The others wait their turn.	限制同時顯示的提示數量，其餘依序顯示。
 How strongly FSR sharpens the picture. Higher is crisper and can show hard edges.	調整 FSR 銳化強度。數值越高越清晰，也可能使邊緣過硬。
+How strongly this controller rumbles in games. Pick one to feel it.	選擇遊戲中的控制器震動強度，點選即可試震。
 How the app looks and feels, its pop-ups, its in-game panel, and its updates.	自訂應用程式外觀、操作回饋、提示、遊戲內面板與更新。
 How the app looks: its background and its colours, on both screens. Games never change.	更改雙螢幕背景及配色，不影響遊戲畫面。
 How the game is drawn and how fast it runs. What is not set here follows Settings.	調整遊戲畫面與執行速度，未單獨設定的選項沿用全域設定。
 How the game's picture is scaled up to the screen. FSR and SGSR also sharpen it, the plain filters only scale.	選擇畫面放大方式。FSR 和 SGSR 也會銳化畫面，一般濾鏡只縮放。
 Ignore PCs	忽略電腦
 Import	匯入
+Import %1$s first	先匯入 %1$s
+Import again with DLC	連同 DLC 重新匯入
 Import pack	匯入遊戲套件
 Import pack is working on the next game. Its build starts when the import has finished.	正在匯入下一款遊戲的套件，完成後將開始建置。
 Import pack, home screen shortcut	匯入遊戲套件、主畫面捷徑
 Import save	匯入存檔
+Import save… (a .zip or a folder)	匯入存檔…（ZIP 檔或資料夾）
 Importing the game	正在匯入遊戲
 Importing the game files	正在匯入遊戲檔案
 Imports the game files again first	先重新匯入遊戲檔案
 In game	遊戲中
+In games, A is	遊戲中的 A 鍵對應
 In the app's driver folder.	位於應用程式的驅動程式資料夾。
 In the game's .nup	位於遊戲的 .nup 檔案中
 In-game panel	遊戲內面板
 Included with the game	遊戲內含
+Includes device save	含裝置共用存檔
 Input	輸入
 Install	安裝
+Install again	重新安裝
 Install from file	從檔案安裝
+Install mod	安裝模組
+Install the companion	安裝副螢幕擴充功能
 Installed	已安裝
+Installed from this file	已從此檔案安裝
 Installing	安裝中
+Installing a mod	正在安裝模組
 Installing the companion	正在安裝副螢幕擴充
 Instanced draws	實例化繪製
+It has symbols, no letters	只有符號，沒有字母
+It installs after the build when this is on.	開啟後會在建置完成後安裝。
+It is installed.	已安裝。
+It rumbles now.	控制器正在震動。
 Italian	義大利文
 Items	顯示項目
 Its NCA files, unpacked	包含解壓縮後的 NCA 檔案
+Its shaders need DLC that was not imported.	著色器需要尚未匯入的 DLC。
 Japanese	日文
 Join	加入
 Join with code or address	使用房間代碼或位址加入
@@ -415,23 +612,38 @@ Keeps the game's busiest threads off the small cores. Faster, and a little warme
 Keeps the screen on while Home shows a game being prepared. Some phones stop a job once the screen goes off.	在首頁準備遊戲時保持螢幕開啟，避免熄屏後工作中斷。
 Keys	金鑰
 Keys and firmware	金鑰與韌體
+Keys and firmware are needed before building.	建置前需要加入金鑰和韌體。
+Keys are needed before building.	建置前需要加入金鑰。
 Keys later: needed before your first build	首次建置前需新增金鑰
+Keys loaded	金鑰已載入
 Keys, firmware and folders stay on this device.	金鑰、韌體與資料夾都會保留在此裝置上。
 Keys, firmware and the clock	金鑰、韌體與時鐘
 Korean	韓文
+L stick click	按下左搖桿
+LCD3x (an LCD's RGB subpixels)	LCD3x（模擬液晶螢幕 RGB 子像素）
 Landscape	橫向
 Landscape (fixed)	固定橫向
 Landscape (fixed): the game window keeps one landscape side and never flips	固定橫向，遊戲視窗不會翻轉
 Landscape: the game window stays horizontal on a phone	橫向，遊戲視窗保持水平
+Large	大
+Last backup failed	上次備份失敗
 Last played	最近遊玩
 Later	稍後
 Layout	版面配置
+Layout not known yet	尚未辨識配置
+Layout to edit	選擇要編輯的配置
 Layout, when it shows, size, opacity and vibration	配置、顯示時機、大小、不透明度與震動
 Learn shaders while playing	遊戲時記錄著色器
 Left	左側
+Left button	左側按鍵
+Left found, right skipped	已辨識左側，略過右側
+Left out by you	已手動排除
+Left stick	左搖桿
+Left stick press	按下左搖桿
 Less CPU a pass on Qualcomm's driver	降低高通驅動程式每個算繪通道的 CPU 負擔
 Less grass and foliage, less GPU work	減少草木，降低 GPU 負載
 Less than a minute	不到一分鐘
+Less than a minute left	剩餘不到 1 分鐘
 Lets a game draw smaller while a scene is heavy, so its frame rate holds.	複雜場景下自動降低繪製解析度，盡量保持影格率穩定。
 Lets adb commands add games, start Prepare and install GPU drivers. Off: only you, in the app	允許 ADB 新增遊戲、開始準備與安裝 GPU 驅動程式。關閉後只能在應用程式內操作
 Lets adb commands add games, start Prepare and install GPU drivers. Turn it on only while you use adb.	允許 ADB 指令新增遊戲、開始準備和安裝 GPU 驅動程式。請僅在使用 ADB 時開啟。
@@ -448,6 +660,7 @@ Look	外觀
 Look, feel and updates	外觀、操作回饋與更新
 Looking for your games	正在尋找遊戲
 Looking up the dual-screen companion	正在尋找雙螢幕擴充
+Made from your game files before	先前已從原始遊戲檔案匯入
 Made when first drawn: may stutter	首次繪製時建立，可能頓挫
 Make Miis of your own. Games that ask for a Mii list them as the console's.	建立自己的 Mii，供支援的遊戲選擇。
 Make a Games folder	建立 Games 資料夾
@@ -468,11 +681,16 @@ Menu settings	選單設定
 Menu sounds	選單音效
 Menu: swipe in from the right edge, or press Back	從右側邊緣向內滑動或按返回鍵開啟選單
 Menus and text follow the window. Sizes marked about are estimates. The 3D pictures are made from your game files when the game is prepared.	選單與文字隨視窗縮放。標示「約」的尺寸為估計值。準備遊戲時會從遊戲檔案產生 3D 畫面。
+Mesa PanVK builds for supported Mali and Immortalis GPUs with Arm's kbase kernel driver.	Mesa PanVK，適用使用 Arm kbase 核心驅動的部分 Mali 和 Immortalis GPU。
 Mesh prepass workaround	網格預先算繪相容修正
 Miis	Mii 角色
 Minimal	精簡
 Missing	缺少
+Missing shaders: %1$,d / %2$,d	缺少著色器 %1$,d / %2$,d
+Mod kit	模組工具組
 Mod kits	模組工具套件
+Mode	模式
+Mode: performance.	模式：效能優先。
 Mods	模組
 Mods & Cheats	模組與金手指
 Mods tab	模組分頁
@@ -481,30 +699,60 @@ Most hours first	遊戲時間由長到短
 Most recent first	最近玩的排在前面
 Motion	動畫效果
 Motion clarity	動態清晰度
+Motion controls	體感控制
+Motion estimation resolution (lower is faster)	動態估算解析度（越低越快）
 Motion sensitivity	體感靈敏度
+Move down	下移
+Move the stick, not a button.	請推動搖桿。
+Move up	上移
+NSP or XCI, read directly	直接讀取 NSP 或 XCI
 NSP, NSZ, XCI, XCZ, .nup files and dump folders	NSP、NSZ、XCI、XCZ、.nup 檔案及遊戲傾印目錄
 Name	名稱
 Name A–Z	名稱 A–Z
 Name, short name or title ID	名稱、簡稱或遊戲 ID
+Native	原生
+Native (sharpest, slowest)	原生（最清晰，最慢）
+Nearest neighbor	最鄰近
+Nearest neighbor (fastest, blocky)	最鄰近（最快，像素感明顯）
+Needed	必要
 Needed for	用於
 Needed once, before the first build	首次建置前加入一次即可
 Needs Bottom screen on.	請先開啟下螢幕。
+Needs Prepare again: makes this 3D scene size from your game files (Storage › Prepare again)	需從遊戲檔案重新產生此 3D 解析度（儲存空間 › 重新準備）
+Needs Prepare again: patches the game's code (Storage › Prepare again)	需重新準備以修補遊戲程式碼（儲存空間 › 重新準備）
+Needs a build	需要建置
 Needs no game	無需遊戲檔案
 Never drops to 30; less even under 60	不降至 30 幀，低於 60 幀時可能不夠穩定
 New builds start only from 23:00 to 7:00. A build that runs at 7:00 goes on; the next one waits for the night. On Android 14 and newer it asks once for Alarms & reminders, so the builds start on time.	僅在 23:00 至翌日 7:00 開始建置，進行中不會中斷。Android 14 以上需允許鬧鐘和提醒。
 Newest in the library first	最近新增的排在前面
 Next	下一步
 Next start	下次啟動生效
+Nintendo layout	任天堂配置
+Nintendo: A on the right	任天堂：A 在右側
 No	否
+No app on this device takes it.	裝置上沒有可處理此操作的應用程式。
+No backup made	未建立備份
+No backups yet	尚無備份
 No base game found	找不到遊戲本體
+No base game found. Only an update or DLC is in the folder.	找不到遊戲本體。資料夾裡只有更新檔或 DLC。
+No builds yet	尚無建置記錄
 No complete version was found. Check the game files and the update.	找不到完整的遊戲版本。請檢查遊戲本體和更新檔是否完整。
+No controller	無控制器
+No controller connected. Buttons, set-up, sticks and rumble for each one	未連接控制器。連接後可設定按鍵、搖桿和震動。
+No controller. Connect one, then press any button on it.	未連接控制器。請連接後按任意鍵。
 No dual-screen companion chosen	未選擇雙螢幕擴充
+No dual-screen companion for this game yet	此遊戲暫無副螢幕擴充功能
+No goal	不設目標
 No log of this game yet.	此遊戲尚無記錄。
+No longer where it was found	原位置找不到檔案
+No mods installed	尚未安裝模組
 No rumble	不震動
+No rumble: the AYN Thor's mapping service passes this controller on without it.	AYN Thor 的對應服務未轉送震動訊號。
 No save yet	尚無存檔
 No space left	儲存空間不足
 No update	不使用更新檔
 None	無
+None connected	未連接控制器
 None found	找不到
 Normal	標準
 Normal speed when the frame rate drops	幀率下降時仍保持正常遊戲速度
@@ -514,15 +762,27 @@ Not added yet	尚未新增
 Not allowed yet	尚未允許
 Not backed up	尚未備份
 Not built yet	尚未建置
+Not designed for %1$s	不適用於 %1$s
 Not enough space. What it made so far is kept.	儲存空間不足，已保留目前進度。
+Not imported	匯入失敗
 Not in a local room	尚未加入本機房間
+Not in this version of the app.	目前版本不支援此功能。
 Not installed	未安裝
+Not known yet. Set up finds it.	尚未辨識，請執行設定精靈。
+Not made for this version of the game	不適用於此遊戲版本
 Not now	暫時不要
+Not on this controller	此控制器不支援
 Not played	尚未遊玩
+Not read	未讀取
 Not read. Pick your own console's firmware, the same version as your keys	讀取失敗，請選擇與金鑰版本相符的主機韌體
+Not restored	還原失敗
 Not set	未設定
+Not set up yet	尚未設定
+Not set up yet. Press each button once, about a minute	尚未設定。依序按下各按鍵，約需一分鐘。
 Not supported yet	尚未支援
+Not while the AYN Thor's mapping service passes it on	AYN Thor 按鍵對應服務轉送輸入時無法震動
 Notes	說明
+Nothing builds now	目前沒有建置工作
 Nothing matches.	沒有符合的項目。
 Nothing matches. Try another word, or a word of what the setting does.	沒有符合的項目，請換個關鍵字或搜尋設定的功能。
 Nothing matches. Turn on Developer to search every switch.	沒有符合的項目。開啟「開發人員」可搜尋所有開關。
@@ -530,9 +790,20 @@ Nothing to free: no built game still has its original game files in your folders
 Nothing to set here.	此處沒有可設定的選項。
 Nothing to set here. Experimental shows the rest.	目前沒有可設定的選項。開啟「實驗性」可查看更多。
 Now	目前
+Now: adding frames.	正在產生中間影格。
+Now: could not start. Share log has the details.	啟動失敗。請透過「分享記錄」查看詳細資料。
+Now: needs your Lossless.dll. Pick it in Settings › Graphics › Frame generation.	需要 Lossless.dll。請在「設定 › 圖形 › 影格生成」中選取。
+Now: not in this version of the app.	目前應用程式版本不支援。
+Now: not running yet.	尚未執行。
+Now: off.	目前已關閉。
+Now: this phone's GPU cannot run it.	此裝置的 GPU 不支援影格生成。
+Now: waiting for a steady frame rate.	正在等候影格率穩定。
+Now: your Lossless.dll could not be read. Pick it again in Settings.	無法讀取 Lossless.dll，請在設定中重新選取。
 OK	確定
+Object flicker fix	修正物件閃爍
 Off	關閉
 Off, starting a game pauses music or a video, as most games do. On, they keep playing beside the game, a video in picture-in-picture too, and a phone call still pauses the game's sound. From the next game start.	允許遊戲啟動後繼續播放音樂或影片，支援子母畫面。通話時仍暫停遊戲音效。下次啟動生效。
+Off. Keeps the newest 10 of its own backups. They come back with Restore saves on the game's page.	已關閉。開啟後會保留最近 10 份自動備份，可在遊戲頁還原存檔。
 Off. Tap for soft sounds on each step, choice and Play, here and in the in-game menus.	已關閉。點一下可為應用程式與遊戲內選單的操作、選擇和啟動開啟提示音。
 Off. Tap to follow the system's touch feedback setting again.	已關閉。點一下可再次跟隨系統觸覺設定。
 Off: a second screen shows Android's own launcher while you are here. Tap to turn it on.	副螢幕目前顯示 Android 主畫面，點一下可啟用副螢幕。
@@ -540,22 +811,27 @@ Off: games start on this screen, the companion is on the other one. Tap to swap,
 Off: imports into a .nup copy	已關閉，匯入時建立 .nup 副本
 Off: no messages for testers, and the in-game menu in plain words. The log keeps them. Tap to show them.	隱藏測試提示，遊戲內選單使用一般用語。記錄仍保留技術資訊，點一下可重新顯示。
 Off: starting a game pauses music or a video.	已關閉，啟動遊戲時暫停音樂或影片。
+Off: the companion does not load	已關閉，不載入副螢幕擴充功能
 Off: the companion stays on this device.	副螢幕擴充保留在本機。
 Off: the game keeps the whole screen; Companion in the in-game menu opens the companion over it.	遊戲佔滿螢幕。在遊戲內選單選擇「副螢幕擴充」可疊加顯示。
 On	開啟
 On a device with a second screen: the game you are on, with Play and its page, while you are in the app. Off leaves that screen to Android.	在副螢幕顯示目前遊戲、啟動按鈕及詳情。關閉後由 Android 管理。
 On a device with one screen, while a controller is connected, the game and its companion share the screen: the game at the left or on top, the companion beside it. Arrange screens in the in-game menu moves and resizes them. Without a controller the touch controls need the whole screen, so the game keeps it.	單螢幕裝置連接控制器後可並排顯示，從遊戲選單調整配置。觸控時遊戲全螢幕顯示。
+On or off is kept for this game. The other choices count for every game.	開關僅對此遊戲生效，其他選項適用所有遊戲。
 On this device	此裝置上
 On this phone	此裝置
 On with Qualcomm's driver when its mesh shaders are on, else off	僅在高通驅動程式啟用網格著色器時開啟
 On-screen controller	螢幕控制器
 On-screen controls	螢幕操作
+On. Nothing backed up yet: the game has not saved since.	已開啟。遊戲尚未儲存，暫無備份。
+On: Companion in the in-game menu opens it	已開啟，可從遊戲選單開啟輔助頁面
 On: a second screen shows the game you are on, with Play and its page. Tap to leave that screen to Android.	副螢幕顯示目前的遊戲、開始按鈕與遊戲資訊。點一下可交由 Android 管理。
 On: games start on the other screen, the companion is on this one. Tap to swap back. Takes effect at the next game start.	遊戲在另一個螢幕啟動，此處顯示副螢幕擴充。點一下可換回，下次啟動時生效。
 On: messages for testers and the in-game menu's tool words show. Tap to turn them off.	顯示測試提示與遊戲內選單的技術用語，點一下可關閉。
 On: music or a video keeps playing beside the game.	已開啟，遊戲時可繼續播放音樂或影片。
 On: no .nup copy for NSP and XCI	已開啟，NSP 與 XCI 不建立 .nup 副本
 On: soft sounds for each step, choice and Play. Silent when Android's touch sounds are off or the phone is on silent.	操作、選擇和啟動遊戲時播放輕提示音。系統觸控音關閉或手機靜音時不播放。
+On: the companion shows on the second screen	已開啟，在副螢幕顯示擴充功能
 On: the texture cache shrinks when Android stalls on memory	開啟，Android 因記憶體壓力停頓時縮減紋理快取
 On: while you play on this device, a connected TV or monitor shows the companion.	在本機玩遊戲時，外接電視或顯示器顯示副螢幕擴充。
 On: with a controller connected, the game shares this screen with its companion. Arrange screens in the in-game menu moves them.	連接控制器後，遊戲與副螢幕擴充並排顯示。可在遊戲內選單的「排列螢幕」調整位置。
@@ -567,35 +843,52 @@ One menu at the right	僅右側選單
 Only while charging	僅在充電時
 Only while charging is on	已開啟僅在充電時建置
 Only while charging is on. The next build starts when the phone charges.	已開啟「僅在充電時」，充電後將開始下一項建置。
+Opacity	不透明度
 Open	開啟
 Open Builds	查看建置工作
 Open settings	開啟設定
 Open the game page	開啟遊戲詳細資料
 Open the in-game panel with a controller	使用控制器開啟遊戲內面板
+Opened directly from the file picker	透過檔案選擇器直接開啟
+Opens the game menu	開啟遊戲選單
 Optional	選用
 Optional update	選用更新
+Order of the mods	模組順序
 Overlay	浮動資訊
 Overnight	夜間建置
 Overnight is on. The next build starts at 23:00.	已開啟夜間建置，下一項將於 23:00 開始。
 Overrides global settings for %1$s only. Auto writes nothing. Changes apply at the next start.	僅對《%1$s》生效，優先於全域設定。選擇自動時不寫入設定。變更於下次啟動生效。
 Overview	總覽
+PEAK	峰值
+POWER	功耗
 Pack	遊戲套件
+Pack exported	遊戲包已匯出
+Pack imported	遊戲包已匯入
+Pack not imported	遊戲包匯入失敗
 Pack, folders and shortcut	遊戲套件、資料夾與捷徑
 Packing	封裝
+PanVK builds for Mali-G57, G77, G610 and G710. From v1.1.5 with placed memory maps on G57 and G77.	PanVK 適用 Mali-G57、G77、G610 及 G710。自 1.1.5 起，G57 和 G77 支援指定位址記憶體映射。
 Panel	面板
 Part of Smooth Experience: no notice when the graphics driver left out parts of the picture.	驅動程式未繪製部分畫面時不顯示提示。
 Part of Smooth Experience: no notice while a game makes graphics in the background. On a first run parts of the picture may be missing for a moment.	隱藏背景準備圖形的提示。首次執行時畫面可能暫時不完整。
 Part of Smooth Experience: the game's cover and a peanut instead of log lines, until the game shows.	啟動時顯示封面與花生圖案並隱藏記錄。
+Partly found	部分辨識
 Pause	暫停
 Pause on return	返回時暫停
 Pause the game	暫停遊戲
 Pause when the game comes back from the background	從背景返回遊戲時暫停
 Paused	已暫停
+Paused: the phone is too hot	裝置溫度過高，已暫停
+Peanuts cannot use this button yet. Pick another.	暫不支援此按鍵，請改選其他按鍵。
+Peanuts cannot use this button yet. Skip it.	暫不支援此按鍵，請略過。
+Peanuts session report	Peanuts 遊戲報告
 Per segment	依區段計時
 Per segment: the game's timestamps see the real GPU time, so its dynamic resolution can adapt. Per submission: one time for the whole submission (the older behaviour). A DM_NVN_GPU_TS line in env.txt wins.	依區段計時可讓遊戲根據實際 GPU 耗時調整動態解析度。依提交計時沿用舊方式，每次提交只記錄一個時間。env.txt 中的 DM_NVN_GPU_TS 優先。
 Per submission	依提交計時
 Performance	效能
+Phone	內部儲存空間
 Phone's language	跟隨系統語言
+Pick a DLC (.nsp, .nsz, .xci or .xcz)	選擇 DLC（.nsp、.nsz、.xci 或 .xcz）
 Pick a build folder	選擇建置資料夾
 Pick a file…	選擇檔案…
 Pick a folder with updates or DLC	選擇更新檔或 DLC 資料夾
@@ -604,25 +897,43 @@ Pick a folder your frontend lists games from	選擇前端掃描遊戲的資料�
 Pick a zip file	選擇 ZIP 檔案
 Pick another	另選資料夾
 Pick the file again first	請先重新選擇檔案
+Pick the folder for the pack's .zip	選擇遊戲包 ZIP 儲存目錄
 Pick the folder for your saves	選擇存檔資料夾
+Pick the pack folder (the one with pack.tsv and shaders/)	選擇含 pack.tsv 和 shaders/ 的遊戲包資料夾
+Pick the pack's .zip file	選擇遊戲包 ZIP 檔
+Pick the save folder (the one that holds the save's files)	選擇包含存檔檔案的資料夾
+Pick the update (.nsp, .nsz, .xci or .xcz)	選擇更新檔（.nsp、.nsz、.xci 或 .xcz）
+Pick where the backup goes (a .zip)	選擇備份 ZIP 儲存位置
 Pick your firmware folder	選擇韌體資料夾
 Pick your firmware zip	選擇韌體 ZIP 檔案
 Pick your frontend's downloaded_media folder	選擇前端的 downloaded_media 資料夾
 Pick your prod.keys	選擇 prod.keys 檔案
+Picked by you	手動選擇
 Picture	畫面
+Picture: drag it into the black bars	拖曳畫面至黑邊區域
 Pill	膠囊
 Place in games	遊戲中位置
 Play	開始遊戲
 Play anyway	仍要執行
+Play for	預計遊玩時間
+Play now	立即執行
 Play on the TV is on: the game goes to the TV, its companion stays on this device.	已開啟電視遊戲模式，遊戲顯示在電視上，擴充留在本機。
 Play on the TV: a game starts full screen on a TV or monitor. Tap to follow the system.	遊戲在電視或顯示器上全螢幕啟動。點一下可跟隨系統。
+Play starts the Switch 2 Edition (its own pack). Same save as the Switch game.	啟動 Switch 2 版，使用獨立遊戲包，與 Switch 版共用存檔。
+Play starts the Switch game. Turn on for the Switch 2 Edition; the save is shared.	目前啟動 Switch 版。開啟後啟動 Switch 2 版，兩者共用存檔。
 Play time	遊戲時間
+Play time reached	已達預計時間
 Play with other apps' sound	允許其他應用程式同時播放音訊
+Play with touch	使用觸控遊玩
+PlayStation layout	PlayStation 配置
+PlayStation: symbols	PlayStation：符號按鍵
 Played	已玩時間
 Played today	今天玩過
 Played yesterday	昨天玩過
+Player	玩家
 Player 1	玩家 1
 Players	玩家
+Players still needed: %1$d	還需 %1$d 名玩家
 Playing	遊戲中
 Playing for	已遊玩
 Plays your own Switch games natively on this device.	在此裝置上原生執行你的 Switch 遊戲。
@@ -636,73 +947,175 @@ Portrait	直向
 Portuguese	葡萄牙文
 Portuguese (Brazil)	葡萄牙文（巴西）
 Position	位置
+Position (this screen)	位置（目前螢幕）
 Power draw (W)	耗電功率（W）
 Prepare	準備
 Prepare again	重新準備
+Prepare learned shaders before the next start to reduce stutter.	下次啟動前預先準備已學習的著色器，減少卡頓。
 Preparing	準備中
 Preparing graphics notice	圖形準備提示
 Preparing graphics. Pipelines left: %1$d. Parts of the picture may be missing on first run.	正在準備圖形，還剩 %1$d 條管線。首次執行時，部分畫面可能暫時缺失。
+Present without CPU wait	顯示畫面時不等候 CPU
 Preset	預設組合
+Press A	按 A
+Press L + R	按 L + R
+Press L and R together on the controller you want to play with.	在要使用的控制器上同時按下 L 和 R。
+Press a button for %1$s to swap assignments. Tap the row again to cancel.	按下要對應至 %1$s 的按鍵以交換設定。再次點選此列可取消。
+Press a button, not a stick.	請按下按鍵。
+Press anything to test it. What you press lights up.	按任意鍵測試。按下的按鍵會亮起。
+Press anything.	請按任意鍵。
+Press each button once	每個按鍵按一次
+Press one of the four buttons on the right.	按右側四個按鍵中的一個。
+Press right on the D-pad	按方向鍵右
+Press the bottom button	按下方按鍵
+Press the button with the letter A	按下標有 A 的按鍵
+Press the button you want	請按目標按鍵
+Press the controller button for Switch %1$s.	請按下要對應至 Switch %1$s 的控制器按鍵。
+Press the controls to try them. Tap Try again to move them.	按下控制項測試，再點「試用」可繼續移動。
+Press the left button	按左側按鍵
+Press the left menu button (− or Select)	按左側選單鍵（− 或 Select）
+Press the left shoulder button	按左肩鍵
+Press the left stick in	按下左搖桿
+Press the left trigger	按左扳機鍵
+Press the right button	按右側按鍵
+Press the right menu button (+ or Start)	按右側選單鍵（+ 或 Start）
+Press the right shoulder button	按右肩鍵
+Press the right stick in	按下右搖桿
+Press the right trigger	按右扳機鍵
+Press the top button	按上方按鍵
+Press up on the D-pad	按方向鍵上
+Presses	按下時觸發
+Pro Controller	Pro 控制器
+Pro Controller. One Joy-Con alone has half the buttons: skip the others in the set-up.	Pro 控制器。單個 Joy-Con 僅有部分按鍵，請跳過缺少的按鍵。
+Push it down.	請向下推。
+Push it to the right.	請向右推。
+Push the left stick down	將左搖桿向下推
+Push the left stick to the right	將左搖桿向右推
+Push the right stick down	將右搖桿向下推
+Push the right stick to the right	將右搖桿向右推
+Pushed.	搖桿已推動。
 Put the missing NSP/XCI file back first	請先將遺失的 NSP/XCI 放回原位
+Qualcomm's drivers from GameHub, for Adreno 8xx (Snapdragon 8 Elite).	來自 GameHub 的高通驅動，適用 Adreno 8xx（Snapdragon 8 Elite）。
+Quality	畫質優先
 Questions and answers	常見問題
 Questions and logs	常見問題與記錄
 Queued	已加入佇列
 Quick menu	快速選單
 Quick menu button	快速選單按鈕
+R stick click	按下右搖桿
 RAM saver	節省記憶體
+Range	行程範圍
 Range: %1$s–%2$s	範圍為 %1$s 至 %2$s
 Readiness check	執行環境檢查
 Readiness check, self-test, log and answers	執行環境檢查、自我檢測、記錄與常見問題
 Reading	讀取中
 Reading the firmware	正在讀取韌體
+Reading the firmware…	正在讀取韌體…
 Reading the game files	正在讀取遊戲檔案
+Reading the save…	正在讀取存檔…
 Reading the update you picked	正在讀取所選更新檔
+Reading your games	讀取遊戲
+Reading…	正在讀取…
 Reads the folders again	重新讀取所有資料夾
 Reads the folders again, for games you added or removed while the app was open.	重新掃描資料夾，更新新增或移除的遊戲。
 Reads your NSP/XCI files directly, no .nup copy	直接讀取 NSP/XCI，不建立 .nup 副本
+Reads your original NSP/XCI files	直接讀取原始 NSP/XCI 檔案
 Ready	就緒
+Ready for next start: %1$d	下次啟動可用 %1$d 個
+Ready, without its companion	已就緒，未安裝副螢幕擴充功能
 Rebuild	重新建置
+Rebuild with mods	含模組重新建置
 Rebuild, import again	重新建置或匯入
 Recently added	最近新增
 Recommended	建議
 Recommended for this phone	此裝置的建議設定
+Recommended for this phone.	建議此裝置使用。
 Reduced: fades and progress only. Tap to follow the system's animation setting again.	減少動畫，僅保留淡入淡出與進度動畫。點一下可再次跟隨系統。
 Refresh	重新整理
+Reimport to include this update	重新匯入以套用此更新檔
+Reimport to remove this update	重新匯入以移除此更新檔
+Remakes what does not fit	重新建置不符的內容
+Remapped buttons: %1$d	已對應 %1$d 個按鍵
 Remove	移除
+Remove %1$s from the queue? The files will stay intact. You can add it again later.	將《%1$s》移出佇列？檔案會保留，稍後可重新加入。
+Remove all waiting games (%1$d) from the queue? Build progress will be kept.	移除全部 %1$d 個等候中的遊戲？會保留建置進度。
 Remove driver	移除驅動程式
 Remove from queue	移出佇列
+Remove from the queue?	移出佇列？
 Remove leftovers and old files; never saves	清除殘留與舊檔案，保留存檔
+Remove the companion?	移除副螢幕擴充功能？
+Removed	已移除
+Removing the companion…	正在移除副螢幕擴充功能…
 Render passes as before dynamic rendering: less work on the CPU with Qualcomm's driver. For testing.	使用動態算繪出現前的傳統算繪通道，可降低高通驅動程式的 CPU 負擔。僅供測試。
 Repeated meshes drawn as one	合併繪製重複網格
+Replace the current save with %1$s?	用 %1$s 取代目前存檔？
 Rescan	重新掃描
 Reset	重設
 Reset all	全部重設
 Reset all advanced options for %1$s to Auto?	要將《%1$s》的所有進階選項還原為自動嗎？
+Reset the layout?	重設配置？
+Reset to default	還原預設
 Reset to defaults	還原預設設定
 Resolution	解析度
 Resolution scale	解析度縮放
+Restart the game to apply %1$s.	重新啟動遊戲以套用 %1$s。
+Restart the game to apply Fill.	重新啟動遊戲以套用填滿模式。
+Restart the game to leave Fill.	重新啟動遊戲以離開填滿模式。
+Restore	還原
 Restore saves	還原存檔
+Restoring	正在還原
+Rests a little off centre: caught by the dead zone.	略微偏離中心，仍在死區內。
+Rests in the centre.	搖桿已回中。
 Resume	繼續
 Retry	重試
 Reverse	反向
 Reverse landscape (fixed)	固定反向橫向
 Reverse landscape (fixed): the game window keeps the other landscape side and never flips	固定反向橫向，遊戲視窗不會翻轉
 Right	右側
+Right button	右側按鍵
+Right found, left skipped	已辨識右側，略過左側
+Right stick	右搖桿
+Right stick press	按下右搖桿
+Road markings fix	修正道路標線
+Road tiles fix	修正路面圖塊
 Room code or address	房間代碼或位址
+Round	圓形
 Row	橫列
 Rumble	震動
 Rumble (the game's vibration)	控制器震動（遊戲回饋）
+Rumble and motion	震動與體感
+Rumble in games	遊戲內震動
+Rumble no	不支援震動
 Rumble off	震動已關閉
 Rumble on	震動已開啟
+Rumble to find	震動尋找
+Rumble yes	支援震動
 Rumble, buttons and motion for this game. What is not set here follows Settings.	設定此遊戲的震動、按鍵與體感，未單獨設定的選項沿用全域設定。
 Russian	俄文
+SD card	SD 卡
+SD card files	SD 卡檔案
+SGSR 1 (sharp, fast, one pass)	SGSR 1（清晰、快速，單次處理）
+SOC	晶片溫度
 Save	儲存
+Save as…	另存新檔…
+Save data deleted	存檔已刪除
 Save guard	存檔保護
+Save not deleted	存檔未刪除
+Save owner: %1$s. Other users’ saves will not change.	存檔屬於 %1$s。其他使用者的存檔不會變更。
+Save this game's layout as	將此遊戲的配置另存為
+Saved for this game.	僅為此遊戲儲存。
 Saves	存檔
+Saves backed up	存檔已備份
 Saves folder	存檔資料夾
 Saving the shaders	正在儲存著色器
+Scanlines	掃描線
+Screen limit: %1$s fps	螢幕上限 %1$s FPS
 Screen rotation	螢幕旋轉
+Screen shape	螢幕比例
+Screen shape (the picture fills the window; applies at the next start)	螢幕比例（畫面填滿視窗，下次啟動生效）
 Screens	螢幕
+Screens off	關閉螢幕
+Screens off while a build runs	建置時關閉螢幕
 Search	搜尋
 Search a name, a symptom or DM_...	搜尋名稱、症狀或 DM_…
 Search all amiibo	搜尋所有 amiibo
@@ -711,26 +1124,34 @@ Search every switch; each starts at Auto	搜尋所有開關，預設為自動
 Search finds more switches.	搜尋可找到更多開關。
 Search settings	搜尋設定
 Second screen	第二螢幕
+Selected: %1$d / %2$d	已選取 %1$d / %2$d
 Sends the newest log of a game run or of a build, for a bug report.	分享最近一次執行或建置記錄以回報問題。
 Session report	本次遊戲報告
 Set the window and 3D scene separately	分別設定視窗與 3D 場景的解析度
 Set up	設定
+Set up again	重新設定
 Setting up Peanuts Native	正在設定 Peanuts Native
 Settings	設定
 Shader update	著色器更新
 Shader update available	有可用的著色器更新
+Shaders	著色器
+Shaders learned: %1$d	已學習 %1$d 個著色器
 Share	分享
 Share build log	分享建置記錄
 Share log	分享記錄
 Share log sends what happened, so it can be looked into.	可透過「分享記錄」傳送執行記錄，協助釐清問題。
 Share log, title ID and folders	分享記錄、遊戲 ID 與資料夾
+Share the session report	分享本次遊戲報告
+Sharper	更銳利
 Sharpness	銳利度
 Short messages over the game and in the app, like when the second screen hides or comes back. Off shows none.	在應用程式和遊戲中顯示簡短提示。關閉後不顯示。
 Show	顯示
 Show %1$d	展開 %1$d 項
 Show Advanced	顯示進階設定
+Show all	全部顯示
 Show details	顯示詳細資料
 Show older releases	顯示舊版本
+Show the log over the game	在遊戲畫面上顯示記錄
 Show the overlay over the game	在遊戲上方顯示浮動資訊
 Showing the rows made for testing: Advanced resolution, Upscaler and Dynamic resolution	顯示進階解析度、升頻演算法與動態解析度的測試選項
 Shows the frame rate and other values over the game. Tap the row to pick what it shows.	在遊戲上方顯示影格率等資訊。點選可選擇顯示項目。
@@ -738,14 +1159,20 @@ Shows the messages only testers need, such as an unknown switch or an ignored ad
 Shows the rows made for testing in a game's settings: advanced resolution, Upscaler and Dynamic resolution.	在個別遊戲設定中顯示進階解析度、升頻演算法與動態解析度等測試選項。
 Size	大小
 Skip	略過
+Skipped	已略過
 Skips layers drawn over later	略過稍後會被覆蓋的圖層
 Slower	較慢
 Slows down with the frame rate	幀率下降時遊戲也會變慢
+Small	小
 Smooth Experience	流暢體驗
+Smoother next start	下次執行更流暢
+So Peanuts knows where your controller has its A.	用來辨識 A 鍵的位置。
 SoC temperature (hottest CPU / GPU zone)	晶片溫度（CPU / GPU 最高溫區）
+Soft	柔和
 Soft sounds for each step, choice and Play, in the app and in the in-game menus. Silent when Android's touch sounds are off or the phone is on silent.	在應用程式及遊戲選單播放操作音。系統靜音或關閉觸控音效時不播放。
 Soft texture levels	紋理精度降低層級
 Soft textures	降低紋理精度
+Softer	更柔和
 Sort	排序
 Sounds	音效
 Space	儲存空間
@@ -758,29 +1185,61 @@ Start screen	啟動畫面
 Starting	啟動中
 Starts games on the other screen and the companion on this one, for a clip-on top screen. From the next game start.	下次啟動時交換遊戲和輔助頁面的螢幕。
 Stats	統計
+Steadiest	最穩定
+Steady	穩定
+Step %1$d	第 %1$d 步
 Step %1$d of %2$d	第 %1$d 步，共 %2$d 步
+Steps	設定步驟
+Stick presses	搖桿按壓
+Sticks	搖桿
 Stop	停止
+Stop all	全部停止
+Stop building %1$s? You can resume from this point later.	停止建置《%1$s》？會保留進度，稍後可繼續。
+Stop the build queue?	停止建置佇列？
+Stop the build?	停止建置？
 Stop the game	結束遊戲
 Stop the game?	確定要結束遊戲嗎？
 Stopped	已停止
 Stopped by you	已手動停止
+Stopped by you. What it made so far is kept.	你已停止建置，已保留目前進度。
+Stopped: a game file is damaged	遊戲檔案損毀，已停止
+Stopped: a game file is gone	遊戲檔案遺失，已停止
+Stopped: it made no progress	長時間沒有進度，已停止
+Stopped: it needs another game version	需要其他遊戲版本，已停止
+Stopped: its shaders need the DLC	已停止，著色器需要對應的 DLC
+Stopped: not enough space	儲存空間不足，已停止
+Stopped: the game files cannot be used	無法使用這些遊戲檔案，已停止
 Stopped: untested game version	建置已停止：遊戲版本未經測試
 Storage	儲存管理
 Stretch	延展
+Stretch to screen	拉伸至全螢幕
+Strong	強
+Stutters this session: %1$d	本次卡頓 %1$d 次
+Stutters: %1$d	卡頓 %1$d 次
 Style	樣式
 Supported	已支援
 Supported, slower first build	已支援，首次建置較慢
 Swap screens	交換螢幕
+Swipe	滑動
 Switch 2 Edition	Switch 2 版
+Switch to Docked	切換至底座模式
+Switching to or from Game owned applies on the next start.	切換至或離開「由遊戲決定」模式將於下次啟動生效。
 System	系統
 System driver	系統驅動程式
 System: a TV or monitor shows what Android sends it. Tap to start games on the TV instead.	由 Android 控制外接顯示。點一下可改為在電視上啟動遊戲。
 System: follows Android's animation setting. Tap for reduced motion (fades and progress only).	跟隨 Android 動畫設定。點一下可僅保留淡入淡出與進度動畫。
 System: follows Android's touch feedback setting. Tap to turn the app's own haptics off.	跟隨 Android 觸覺回饋設定。點一下可關閉應用程式震動。
+THIS SESSION	本次遊戲
 TV and monitors	電視與顯示器
 Table	表格
+Tap a Switch button, then press the controller button for it.	點選 Switch 按鍵，再按下控制器上對應的按鍵。
+Tap the arrow or hold %1$s together to finish testing.	點選返回箭頭或同時按住 %1$s 結束測試。
 Tap to continue  (A or Start on a gamepad)	點一下螢幕繼續，或按控制器的 A 或 Start 鍵
+Target frame rate	目標影格率
+Target time left: %1$d min	距離目標還有 %1$d 分鐘
+Target: %1$s fps. Actual: %2$s fps at full game speed.	目標 %1$s FPS，全速執行時實際為 %2$s FPS。
 Temporal sharpness	時域銳利度
+Test every button	測試所有按鍵
 Tested builds	已測試的組建版本
 Tested versions: %1$s	已測試版本：%1$s
 Tester settings	測試人員設定
@@ -792,6 +1251,12 @@ Texture data in compressed RAM	紋理資料壓縮存放於記憶體
 Textures look slightly softer. Not measured on every game.	紋理會稍微模糊。尚未在所有遊戲中評估效果。
 Textures look softer with more levels.	層級越多，紋理越模糊。
 Thai	泰文
+That is the left stick. Move the right one.	這是左搖桿，請推動右搖桿。
+That is the right stick. Move the left one.	這是右搖桿，請推動左搖桿。
+That one is already set. Press another, or Skip.	此按鍵已對應，請按其他鍵或略過。
+The 3D scene as a scale of the window's upscaler output, before the upscaler takes it to the window: lower is faster and softer. Menus and text stay sharp. Made from your game files when the game is prepared; applies at the next start. A DM_ROMFS_OVERLAY line in env.txt wins.	設定放大前的 3D 繪製比例。降低比例可提高速度，畫面較柔和，選單和文字仍清晰。準備遊戲時產生，下次啟動生效。env.txt 的 DM_ROMFS_OVERLAY 優先。
+The 3D scene as a share of the picture, set through the game's own settings: higher is sharper and slower, menus and text stay sharp. Sizes are the most the game draws; under load its dynamic resolution lowers them. Applies at the next start. A DM_GAME_ARGS_ADD line in env.txt wins.	調整遊戲內 3D 場景的繪製比例。越高越清晰，負載也越高。選單和文字保持清晰。顯示的是最高解析度，高負載時會動態降低。下次啟動生效，env.txt 的 DM_GAME_ARGS_ADD 優先。
+The Games folder could not be made. Add a folder instead.	無法建立 Games 資料夾，請選擇現有資料夾。
 The Legend of Zelda: Tears of the Kingdom	薩爾達傳說 王國之淚
 The Vulkan driver games run on: the phone's own, or one you installed. A game can have its own.	使用系統或已安裝的 Vulkan 驅動程式，可為個別遊戲設定。
 The app needs All files access to read the games in these folders	需要「所有檔案存取權」才能讀取這些資料夾中的遊戲。
@@ -801,23 +1266,36 @@ The app's touch feedback. System follows Android's setting, Off turns the app's 
 The app, credits and licenses	應用程式資訊、致謝與授權
 The app, its games, credits, licenses and Peanuts cracked	應用程式、遊戲、致謝、授權與已剝花生數
 The app, the games in it and the people who made it.	瞭解應用程式、支援的遊戲和開發團隊。
+The backup did not finish. The save was only read, never changed.	備份未完成，原存檔未變更。
 The battery is low. The next build starts when the phone charges.	電量不足，開始充電後將繼續建置。
+The bottom one	下方按鍵
+The build goes on if you leave the app.	離開應用程式後會繼續建置。
 The build queue has finished	建置佇列已完成
 The build queue is paused	建置佇列已暫停
 The build queue was stopped	建置佇列已停止
 The build stopped.	建置已停止。
+The build stopped. Builds says why and what helps.	建置已停止。請在「建置工作」查看原因與解決方法。
+The button labelled A	標有 A 的按鍵
 The clock a game sees from its next start.	下次啟動遊戲時使用的系統時間。
 The companion beside the game, a TV, rotation, keeping the screen on	遊戲旁的副螢幕擴充、電視、旋轉與保持螢幕開啟
+The companion did not install	副螢幕擴充功能安裝失敗
 The companion's screen follows the main screen's brightness	副螢幕亮度跟隨主螢幕
 The console's users, each with saves of their own, and the one games start with.	管理主機使用者並選擇啟動帳號。各使用者的存檔彼此獨立。
+The controller went away	控制器已中斷連線
 The controller, or the phone without one	優先使用控制器震動，未連接時使用手機震動
+The dot is your stick right now. Let go of it: the yellow circle should just hold the dot. A bigger circle stops drift, a smaller one reacts sooner. Range: a stick that never reaches its edge gets full tilt sooner with less.	圓點代表搖桿位置。放開後，黃色圓圈應剛好包住圓點。加大死區可減少飄移，縮小可加快反應。推不到邊緣時可縮小行程範圍。
+The dual-screen companion is deleted from this device. The catalog can install it again.	將從本機刪除副螢幕擴充功能。稍後可從目錄重新安裝。
 The folder where your frontend, such as ES-DE or Cocoon, keeps the covers and pictures it scraped. Each game takes its cover and banner from there, and Game options › Pictures can still choose others. The app only reads the folder.	從前端的圖片目錄讀取封面和橫幅。可為個別遊戲另選圖片，原檔不變。
+The game ends; unsaved progress is lost. The log stays for Share log.	結束遊戲將失去未儲存的進度。記錄仍可分享。
 The game is not ready.	遊戲尚未就緒。
 The game is ready to play.	遊戲已就緒。
+The game kept saving while it was copied. Try again in a moment.	備份期間遊戲正在寫入存檔，請稍後再試。
 The game may not start, may crash or display incorrectly. The first build scans every shader and may take longer. Your game files and saves will not change.	遊戲可能無法啟動、閃退或出現畫面異常。首次建置需要掃描所有著色器，可能耗時較久。遊戲檔案和存檔不會被修改。
+The game runs on behind this panel; every change applies now and is kept, except those marked for the next start.	開啟選單時遊戲仍在執行。除標示「下次啟動」的項目外，變更會立即生效並儲存。
 The game stopped	遊戲已停止
 The game stopped while starting	遊戲在啟動時停止
 The game will follow global settings. Extra environment lines are kept.	遊戲將沿用全域設定，保留額外環境變數。
+The game will start from the beginning.	下次將從頭開始遊戲。
 The game's build is up to date, nothing to do	遊戲建置已是最新，無需操作
 The game's files, its pack, its folders and its shortcut.	管理遊戲檔案、套件、資料夾與捷徑。
 The game's own	使用遊戲預設值
@@ -826,15 +1304,31 @@ The game's own switches and its language. Most apply from the next start.	設定
 The game's profile decides	由遊戲設定檔決定
 The game's saves: back one up, bring one back, or give it to another user.	備份、還原存檔，或將存檔複製給其他使用者。
 The highest frame rate games run at. A lower cap saves battery and keeps the device cooler.	限制遊戲最高影格率。降低上限可省電並減少發熱。
+The in-game panel changes the frame rate cap, Hold 60 fps, Full game speed and frame generation while the game runs.	遊戲內面板可即時調整影格率上限、維持 60 FPS、全速執行及影格生成。
+The in-game panel changes the upscaler and the window while the game runs; the rest applies at the next start.	遊戲內面板可即時調整升頻演算法和視窗。其餘設定下次啟動生效。
+The larger sizes run the game as on a docked console.	較高解析度使用底座模式。
+The last build stopped	上次建置中斷
+The last build was stopped	上次建置已停止
 The menus' soft open sound when a pop-up comes. Only while Sounds is on.	提示出現時播放選單音效，需先開啟聲音。
+The mod and its files will be deleted. Game files and saves will stay intact.	將刪除模組及其檔案，保留遊戲檔案及存檔。
+The new order applies from the game's next start.	新順序會在下次啟動遊戲時生效。
+The newest found	偵測到的最新版本
 The newest log	最新記錄
+The one that lights up. Any letter is fine.	按圖中亮起的按鍵，不必理會字母。
+The other one connected shares these settings.	另一支同型號控制器共用這些設定。
+The others connected share these settings.	其他同型號控制器共用這些設定。
 The phone is hot. The next build starts when it has cooled down.	裝置溫度過高，降溫後將開始下一項建置。
 The phone's clock	裝置時間
 The phone's own driver.	裝置內建的驅動程式。
 The prod.keys of your own console. The app opens NSP and XCI files with them; they never leave this device.	應用程式在本機使用主機的 prod.keys 開啟 NSP 與 XCI 檔案。
 The quick menu's Cheats and Mods tabs: the game's cheats and mods while it runs, each tab when the game has some. A game's own Mods & Cheats page can hide them for that game.	遊戲有金手指或模組時，在快捷選單顯示對應分頁。可為個別遊戲隱藏。
+The report could not be written. Try again in a moment.	無法寫入報告，請稍後再試。
+The right one, like a Switch	右側按鍵（與 Switch 相同）
 The same look on a game's companion screen	副螢幕擴充使用相同顯示效果
+The save could not be backed up. It was only read, never changed.	無法備份存檔。原存檔未變更。
 The second screen's page made for this game, and what that screen shows while it runs.	設定本遊戲的專屬副螢幕頁面與遊戲中的顯示內容。
+The settings you changed for this game that have a recommendation for this phone take it again. Your other settings stay.	將此遊戲中有裝置推薦值的選項還原為推薦值，其他設定不變。
+The shared device save will not change.	裝置共用存檔不會變更。
 The size games with a choice of their own draw at.	設定支援切換解析度的遊戲所使用的繪製尺寸。
 The size of a pop-up's text, and with it the pop-up.	調整提示文字和彈窗大小。
 The size of the game's 3D scene inside its window. Menus and text stay sharp. From the next start.	調整視窗內 3D 場景的解析度，選單與文字保持清晰。下次啟動生效。
@@ -843,26 +1337,46 @@ The time you played every game in this app, counted only while a game runs. Each
 The touch controls over the game: their layout, when they show, their size and opacity, and vibration.	設定觸控控制器的配置、顯示時機、大小、不透明度和震動。
 Theme	佈景主題
 Then the firmware, then Build	接著加入韌體，再建置遊戲
+These apply at the next start.	下次啟動遊戲時生效。
 These games are built, so they play and rebuild without their original dump. Keep the original if you will add a later game update: an update can only be applied to the original.	這些遊戲已建置，可使用副本執行及重新建置。日後更新遊戲仍需原始檔，請視需要保留。
+They stay on this device. Nothing is uploaded.	檔案保留在本機，不會上傳。
 This GPU has no mesh shading. %1$d%% of draws were skipped. Some models are missing. Changing drivers may not help.	此 GPU 不支援網格著色，已略過 %1$d%% 的繪製，部分模型無法顯示。更換驅動程式可能也無效。
 This app version does not include this game. Install an app version that includes it.	目前的應用程式版本不支援此遊戲，請安裝支援此遊戲的版本。
+This build has no frame rate cap.	此建置版本沒有影格率限制。
+This controller cannot rumble.	此控制器不支援震動。
+This device	本裝置
+This device has no browser.	此裝置未安裝瀏覽器。
+This driver targets %1$s. Your GPU is %2$s. Games may fail to start. You can switch back to the system driver.	此驅動適用於 %1$s，你的 GPU 是 %2$s。遊戲可能無法啟動，可隨時切回系統驅動。
 This folder is not there now (an SD card that is out, say). Its games come back when it is.	目前無法存取此資料夾。重新連接儲存裝置後會再次顯示遊戲。
 This game	目前遊戲
+This game changes its frame rate only at its next start, so there is nothing to move now.	此遊戲的影格率設定下次啟動才生效，目前無法調整。
+This game has a Button mapping of its own. Here you change the controller's buttons for every game; in this game they go over the game's.	此遊戲有個別對應。此處設定適用所有遊戲，優先於遊戲設定。
 This game has no save yet.	此遊戲尚無存檔。
+This game picks its own frame rate.	由遊戲自行控制影格率。
+This game runs only at its own frame rate, so there is nothing to move.	此遊戲使用固定影格率，無法調整。
 This game stops at startup with Android's fonts. Add your firmware first (Settings › Console › Firmware), then play.	使用 Android 字型會導致此遊戲在啟動時停止。請先在「設定 › 主機 › 韌體」新增韌體。
 This game version is untested.	此遊戲版本尚未測試。
 This game's newest run or build	本遊戲最近一次執行或建置的記錄
+This game: use the global layout on this screen.	此遊戲：在目前螢幕使用全域配置。
 This goes on without the check that stopped it. The game may not start, may crash, or may draw parts wrongly or not at all. It has not been tested this way. Your game files and saves are not changed.	繼續執行將略過這次未通過的檢查。這種執行方式未經測試，遊戲可能無法啟動、閃退，或出現畫面異常、部分內容缺失。遊戲檔案和存檔不會被修改。
+This save belongs to %1$s.	此存檔屬於 %1$s。
+This source has no driver zips in its releases.	此來源尚未發佈驅動 ZIP 檔。
 This step finishes automatically.	此步驟會自動完成。
+This version of the app has no frame rate cap.	目前版本不支援限制影格率。
 Throttle dot (green / yellow / red)	降頻指示點（綠 / 黃 / 紅）
+Time	時間
 Time of day	系統時間
 Title ID	遊戲 ID
+Today	今天
 Too high a limit lets Android kill the game.	上限過高可能導致 Android 終止遊戲。
 Top	頂部
+Top button	上方按鍵
 Top center	頂部中央
 Touch	觸控
+Try	試用
 Try again	重試
 Try anyway	仍要嘗試
+Try anyway?	仍要嘗試？
 Try this if generated frames look bad when the game runs slowly (raise it); 0 always generates.	遊戲幀率低時若插幀畫面異常，請調高此值。設為 0 時一律產生新幀。
 Try this if textures reload and stutter although the phone has free memory (Off gives the older behaviour).	裝置仍有可用記憶體，但紋理反覆載入而頓挫時，可關閉此項以還原舊有行為。
 Try this if the game is killed for memory (lower it) or textures keep reloading (raise it).	遊戲因記憶體不足而結束時請調低上限。紋理反覆載入時請調高上限。
@@ -874,14 +1388,27 @@ Turn ADB control on?	開啟 ADB 控制？
 Turn off	關閉
 Turn on	開啟
 Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it, while amiibo is on, and keeps it on this device. Off, the app downloads nothing for amiibo and shows its own card.	顯示 amiibo 時從 GitHub 的 AmiiboAPI 下載圖片並快取。關閉後只顯示本機卡片。
+Turnip builds and Qualcomm's own drivers, most of them for Adreno 8xx.	Turnip 和高通原廠驅動，主要適用 Adreno 8xx。
+Turnip builds for Adreno, including an edition tuned for Snapdragon 8 Gen 2.	適用 Adreno 的 Turnip，含 Snapdragon 8 Gen 2 最佳化版。
+Turnip builds, and Qualcomm's own drivers taken from other devices.	Turnip 驅動及從其他裝置取得的高通原廠驅動。
+Turnip built from Mesa every two weeks, with builds for some phones' quirks.	每兩週從 Mesa 建置的 Turnip，含特定機型版本。
+Turnip test builds aimed at Adreno 8xx. Its author calls them unstable.	適用 Adreno 8xx 的 Turnip 測試版，作者標示為不穩定。
+Turnip, the open Mesa driver, in one build for Adreno 6xx, 7xx and 8xx.	適用 Adreno 6xx、7xx 及 8xx 的 Mesa 開源 Turnip 通用驅動。
 Two menus	雙選單
+Unavailable for this game	此遊戲不支援
+Undo	復原
 Unknown	未知
+Unknown until the first run	首次執行後確認
 Unpacking	正在解壓縮
 Unsaved progress is lost. The log stays for Share log.	未儲存的進度將遺失。記錄會保留，可透過「分享記錄」傳送。
 Untested	未經測試
 Untested game version	未經測試的遊戲版本
 Untested game version, building it anyway	正在建置未經測試的遊戲版本
+Untested on this game: it may look wrong or not start; pick Fit to go back.	此遊戲尚未測試，可能顯示異常或無法啟動。選擇「適應」可還原。
 Untested: it may not start or may crash. Play asks first.	此版本未經測試，遊戲可能無法啟動或閃退。執行前會請你確認。
+Unverified	未經驗證
+Up next	接下來
+Up to date	已是最新版本
 Up to four	最多四則
 Update	更新
 Update %1$s	更新檔 %1$s
@@ -896,27 +1423,42 @@ Use Download	使用下載資料夾
 Use fast cores	使用高效能核心
 Use recommended	使用建議設定
 Use the Games folder	使用 Games 資料夾
+Used as it is	直接使用
 Used by games and companions. Missing characters in Android's fonts can prevent a game from starting.	遊戲及副螢幕擴充會使用韌體字型。Android 字型缺字可能導致遊戲無法啟動。
 Users	使用者
 Users, Miis and amiibo	使用者、Mii 與 amiibo
 Version	版本
+Versions	版本
+Versions…	版本資訊…
 Vibrate on each step	每次移動時震動
 View	檢視
+Waiting	等候中
 Waiting for another game's build to finish	正在等待其他遊戲建置完成
 Waiting for file access	等待檔案存取權限
+Waiting for file access: allow All files access for the app, and the firmware is read.	等候檔案存取授權。允許存取所有檔案後會自動讀取韌體。
+Waiting for the charger	等候連接充電器
+Waiting for the night	等候夜間建置時段
 Waiting to build	等待建置
+Waiting: a game is running	等候遊戲結束
+Waiting: the battery is low	電量不足，等候中
+Waiting: the phone is hot	等候裝置降溫
+Weak	弱
 Website	官方網站
 Welcome	歡迎
+What Peanuts keeps for this controller	已儲存的控制器設定
 What a connected TV or monitor shows. System leaves it to Android and the device, as for any app. Play on the TV starts a game full screen there, and the screen it left goes black.	由 Android 管理外接螢幕，或在電視全螢幕執行遊戲並讓本機螢幕變黑。
 What each screen shows, where the companion goes, and when the screen stays on.	設定各螢幕顯示內容、副螢幕擴充位置及保持螢幕開啟的條件。
 What games find on a console of their own: its keys, its firmware and its clock.	設定模擬主機的金鑰、韌體與時鐘。
+What helps	解決方法
 What is in the folder?	資料夾裡有什麼？
 What is new in %1$s	%1$s 版更新內容
 What the game's GPU timestamps measure. Per segment lets its dynamic resolution see the real GPU time.	選擇 GPU 時間戳記的計時方式。依區段計時可讓動態解析度根據實際 GPU 耗時調整。
 What the game's GPU timestamps measure: per segment lets its dynamic resolution see the real GPU time	依區段計時時，遊戲可根據實際 GPU 耗時調整動態解析度
 What the second screen shows while you play a game that has no companion: Android's own screen, the game's live stats, or its cover. The stats page's gear picks what it shows and its OLED guards.	沒有輔助頁面時，副螢幕可顯示 Android、即時統計或封面。點齒輪設定統計和 OLED 保護。
 What's new	更新內容
+When two mods that are on have the same file, the one higher in the list wins.	已啟用的模組含有同名檔案時，優先使用清單中較上方的模組。
 When you come back to the game from another app, it waits paused until a tap.	從其他應用程式返回遊戲時保持暫停，點一下螢幕後繼續。
+Where and how	建置位置和方式
 Where are your games?	遊戲在哪個資料夾？
 Where every game's save goes, for a sync app such as Syncthing	集中管理存檔，方便透過 Syncthing 等工具同步
 Where new builds are written, on the phone or on an SD card. The first folder is the default, and a game page can pick another.	建置結果儲存在裝置或 SD 卡上。預設使用第一個目錄，也可為個別遊戲選擇。
@@ -934,14 +1476,23 @@ Window and 3D picture together; lower is faster and softer. In a running game th
 With bottom stats	下螢幕顯示統計時
 Working	處理中
 Wrong version	版本不符
+Xbox layout	Xbox 配置
+Xbox: A at the bottom	Xbox：A 在下方
 Yes	是
+Yesterday	昨天
+You can keep playing without updating. Rebuilding shaders with the new translator may take a long time. Keep the device charging.	無須更新也能繼續遊戲。以新版轉換器重建著色器可能耗時較久，請保持充電。
 Your amiibo and every one this game uses: what each does here, the game's data on it, and Import.	查看已有及相容的 amiibo、用途和遊戲資料，也可匯入 amiibo。
+Your choice applies to games using the app default.	適用使用應用程式預設驅動的遊戲。
+Your choice applies to this game on its next start.	此選擇會在下次啟動此遊戲時生效。
 Your console's firmware, from a folder or a .zip. The app takes its fonts and Mii parts from it. Use the same version as your keys.	從資料夾或 ZIP 韌體包匯入字型和 Mii 元件。韌體版本應與金鑰相符。
 Your console's prod.keys. The app needs them to read inside NSP and XCI files and to build a game. They stay inside the app.	讀取 NSP、XCI 和建置遊戲需要主機的 prod.keys。金鑰保存在應用程式內。
+Your game files and saves do not change.	遊戲檔案和存檔不會被修改。
 Your games	我的遊戲
 Your games are ready to play	所有遊戲均已就緒
 Your games are set up	遊戲設定完成
+Your games show on Home now. Anything here can be changed later in Settings.	遊戲會顯示在首頁。日後可在設定中修改這些選項。
 Your own Switch games, built for this device. Four short steps: file access, your keys, your firmware, your games.	為此裝置準備你的 Switch 遊戲。依序設定檔案存取權限、金鑰、韌體與遊戲。
+Your own values stay: change any setting below.	保留目前的自訂值，可在下方調整。
 Your play time, the newest log for a bug report, and the game's details.	查看遊戲時間、用於回報問題的最新記錄與遊戲詳細資料。
 Zip file	ZIP 壓縮檔
 [PEANUTS] `=<r>` or `=<l>,<r>` (Android, default 0) radial anti-deadzone applied past `DM_PAD_DEADZONE`, mapping `(m - dz) / (1 - dz)` into `[anti_dz, 1]` (`input_map.c`)	超過 DM_PAD_DEADZONE 後將搖桿輸出對應至指定下限到 1。可輸入一個值或以逗號分隔左右搖桿值，預設 0。
@@ -955,7 +1506,11 @@ Zip file	ZIP 壓縮檔
 amiibo pictures	amiibo 圖片
 buttons as in Settings	按鍵沿用全域設定
 in progress	進行中
+motion no	不支援體感
+motion yes	支援體感
+no buttons moved	未修改按鍵
 not a console language, so English (US)	主機不支援此語言，使用英文（美國）
+nothing	未綁定
 own buttons	自訂按鍵
 prod.keys added	已新增 prod.keys
 prod.keys is in the app (%1$d bytes)	已匯入 prod.keys（%1$d 位元組）

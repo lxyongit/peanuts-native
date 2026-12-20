@@ -169,8 +169,8 @@ public final class DriverActivity extends Activity {
 
     private void main() {
         content.addView(PUi.header(this, PUi.back(this, v -> finish()), "GPU driver", gameName, null));
-        PUi.add(content, PUi.body(this, "System is the phone's own driver. A custom one can make a game run faster or look right, and another game worse. "
-                + (gameTitleId != null ? "Your choice applies to this game on its next start." : "Your choice applies to games using the app default.")), 4);
+        PUi.add(content, PUi.body(this, UiText.label(this, "A custom driver may improve performance or graphics in some games and cause problems in others.") + " "
+                + UiText.label(this, gameTitleId != null ? "Your choice applies to this game on its next start." : "Your choice applies to games using the app default.")), 4);
 
         List<DriverPort.Driver> drivers = new ArrayList<>();
         String chosen = null;
@@ -197,22 +197,20 @@ public final class DriverActivity extends Activity {
         if (gameTitleId != null)
             list.addView(choice(defaultTitle, "Follow the recommendation for this game or the app default.", useDefault, null, true));
         boolean useSystem = !useDefault && pickedDriver(drivers, chosen) == null;
-        list.addView(choice("System", gpu != null ? "The phone's own driver for its " + gpu + "." : "The phone's own driver.", useSystem, null, false));
+        list.addView(choice("System", gpu != null ? UiText.label(this, "System driver") + " · " + gpu : "The phone's own driver.", useSystem, null, false));
         for (DriverPort.Driver d : drivers) list.addView(choice(d.name, withProblem(about(d), problem(d)), d.dir.getName().equals(chosen), d, false));
 
         PUi.add(content, PUi.section(this, "Add a driver"), PUi.SECTION_GAP);
         String family = DriverMatch.family(gpu);
-        if (gpu != null) PUi.add(content, PUi.small(this, "This phone's GPU is " + gpu + ". "
-                + (family == null ? "Check each release's supported GPUs."
-                : family.equals(DriverMatch.MALI) ? MaliDriver.hint()
-                : "Look for drivers made for Adreno " + family + ".")), 8);
+        if (gpu != null) PUi.add(content, PUi.small(this, "GPU: " + gpu + " · " + (DriverMatch.MALI.equals(family) ? UiText.label(this, MaliDriver.hint())
+                : UiText.label(this, "Check each release's supported GPUs.") + (family == null ? "" : " (Adreno " + family + ")"))), 8);
         LinearLayout sources = PUi.add(content, PUi.listCard(this), 8);
         String[][] all = new String[0][];
         try { all = DriverPort.sources(); } catch (ReflectiveOperationException | RuntimeException e) { Log.w(TAG, "driver sources: " + e); }
         View focus = null;
         for (String[] s : all) {
             String about = ABOUT.get(s[0]);
-            LinearLayout r = row(s[1], (about != null ? about + "\n" : "") + "github.com/" + s[0], v -> openSource(s));
+            LinearLayout r = row(s[1], (about != null ? UiText.label(this, about) + "\n" : "") + "github.com/" + s[0], v -> openSource(s));
             r.addView(chevron());
             sources.addView(r);
             if (s[0].equals(focusSource)) focus = r;
@@ -263,18 +261,17 @@ public final class DriverActivity extends Activity {
         android.text.SpannableStringBuilder s = new android.text.SpannableStringBuilder(about);
         if (s.length() > 0) s.append('\n');
         int from = s.length();
-        s.append(problem);
+        s.append(UiText.label(this, problem));
         s.setSpan(new android.text.style.ForegroundColorSpan(getColor(R.color.bn_danger)), from, s.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return s;
     }
 
     /** A driver's line under its name: version and author, and the app's recommendation */
-    private static String about(DriverPort.Driver d) {
+    private String about(DriverPort.Driver d) {
         StringBuilder s = new StringBuilder();
-        if (!d.version.isEmpty()) s.append("Version ").append(d.version);
-        if (!d.author.isEmpty()) s.append(s.length() > 0 ? ", by " : "By ").append(d.author);
-        if (s.length() > 0) s.append('.');
-        if (d.recommended) s.append(s.length() > 0 ? " " : "").append("Recommended for this phone.");
+        if (!d.version.isEmpty()) s.append(UiText.label(this, "Version")).append(" ").append(d.version);
+        if (!d.author.isEmpty()) s.append(s.length() > 0 ? " · " : "").append(d.author);
+        if (d.recommended) s.append(s.length() > 0 ? " · " : "").append(UiText.label(this, "Recommended for this phone"));
         return s.toString();
     }
 
@@ -391,7 +388,7 @@ public final class DriverActivity extends Activity {
     private View release(Release r, String phone, Map<String, String> from) {
         LinearLayout card = PUi.card(this);
         card.setPadding(PUi.dp(this, 18), PUi.dp(this, 12), PUi.dp(this, 12), PUi.dp(this, 12));
-        String when = (r.prerelease ? "Pre-release, " : "") + day(r.date);
+        String when = (r.prerelease ? UiText.label(this, "Beta") + " · " : "") + day(r.date);
         TextView notes = null;
         Button toggle = null;
         if (!r.notes.trim().isEmpty()) {
@@ -414,7 +411,7 @@ public final class DriverActivity extends Activity {
             LinearLayout col = new LinearLayout(this);
             col.setOrientation(LinearLayout.VERTICAL);
             col.addView(PUi.text(this, r.title, 17, R.color.bn_text, 700));
-            col.addView(PUi.small(this, when + ", " + r.assets.size() + " files."));
+            col.addView(PUi.small(this, when + " · " + UiText.label(this, "Files") + ": " + r.assets.size()));
             head.addView(col, PUi.weight());
             if (toggle != null) head.addView(toggle);
             card.addView(head);
@@ -435,16 +432,16 @@ public final class DriverActivity extends Activity {
         col.addView(title != null ? PUi.text(this, title, 17, R.color.bn_text, 700) : PUi.text(this, a.name, 15, R.color.bn_text, 600));
         String gpus = DriverMatch.words(a.gpus);
         boolean other = DriverMatch.otherGpu(a.gpus, phone);
-        col.addView(PUi.small(this, (when != null ? when + ", " : "") + mb(a.size) + (gpus.isEmpty() ? "." : ", for " + gpus + ".")));
+        col.addView(PUi.small(this, (when != null ? when + ", " : "") + mb(a.size) + (gpus.isEmpty() ? "." : " · " + gpus)));
         boolean installed = from.containsKey(a.url);
         boolean mine = job != null && job.url.equals(a.url);
-        if (other) PUi.add(col, PUi.status(this, "Not made for this phone's " + DriverPort.gpu(), R.color.bn_danger), 2);
+        if (other) PUi.add(col, PUi.status(this, UiText.format(this, "Not designed for %1$s", DriverPort.gpu()), R.color.bn_danger), 2);
         else if (installed && !(mine && job.finished)) PUi.add(col, PUi.status(this, "Installed from this file", R.color.bn_leaf), 2);   // else the install's own line says it
         top.addView(col, PUi.weight());
         Button b = PUi.button(this, installed ? "Install again" : "Install", other || installed ? PUi.Kind.TONAL : PUi.Kind.PRIMARY, v -> {
             if (!other) { download(a); return; }
-            new Sheet(this).setTitle("Install " + a.name + "?").setMessage("It is made for " + gpus + ". This phone's GPU is " + DriverPort.gpu()
-                    + ", so games may not start with it. You can pick System again at any time.").setPositiveButton("Install", (d, w) -> download(a)).setNegativeButton("Cancel", null).show();
+            new Sheet(this).setTitle(UiText.label(this, "Install") + " · " + a.name).setMessage(UiText.format(this,
+                    "This driver targets %1$s. Your GPU is %2$s. Games may fail to start. You can switch back to the system driver.", gpus, DriverPort.gpu())).setPositiveButton("Install", (d, w) -> download(a)).setNegativeButton("Cancel", null).show();
         });
         b.setEnabled(!installing);
         if (beside != null) top.addView(beside);
@@ -468,7 +465,7 @@ public final class DriverActivity extends Activity {
         if (jobBar == null || job == null) return;
         jobBar.setIndeterminate(job.total <= 0);
         if (job.total > 0) { jobBar.setMax(1000); jobBar.setProgress((int) (job.done * 1000 / job.total)); }
-        jobText.setText(job.done >= job.total && job.total > 0 ? "Installing" : mb(job.done) + " of " + mb(job.total));
+        jobText.setText(job.done >= job.total && job.total > 0 ? "Installing" : mb(job.done) + " / " + mb(job.total));
     }
 
     /** Downloads a file into the cache with its progress, installs it through upstream and picks it */

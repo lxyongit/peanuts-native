@@ -419,7 +419,7 @@ public final class BuildsPage {
         if (n == null) return;
         nowPct.setText(n.percent + " %");
         Motion.progress(nowBar, Math.max(0, Math.min(100, n.percent)), false);
-        nowLeft.setText(n.mods ? "" : BuildTime.leftWords(n.left));
+        nowLeft.setText(n.mods ? "" : BuildSteps.remaining(a, n.left));
         for (int s = 0; s < BuildHistory.STEPS; s++) {
             TextView t = stepRight[s];
             if (t == null) continue;
@@ -434,7 +434,7 @@ public final class BuildsPage {
     }
 
     private static void stopAsk(Activity a, BuildSteps.Now n) {
-        PUi.confirmDanger(a, "Stop the build?", "The build of " + n.name + " stops. What it made so far is kept, and the next build goes on from there.", "Stop", () -> {
+        PUi.confirmDanger(a, "Stop the build?", UiText.format(a, "Stop building %1$s? You can resume from this point later.", n.name), "Stop", () -> {
             Haptics.play(a.getWindow().getDecorView(), Haptics.Word.CLICK);
             if (n.mods) ModBuildPipeline.cancel(a); else BuildPipeline.cancel(a);
         });
@@ -469,7 +469,7 @@ public final class BuildsPage {
                 : BuildQueue.WAIT_GAME.equals(w) ? "Waiting: a game is running" : BuildQueue.WAIT_CHARGER.equals(w) ? "Waiting for the charger"
                 : BuildQueue.WAIT_NIGHT.equals(w) ? "Waiting for the night" : "Waiting", 16, R.color.bn_text, 700));
         PUi.add(card, PUi.small(a, BuildQueue.waitText(w)), 4);
-        PUi.add(card, PUi.small(a, next.name() + " builds next."), 4);
+        PUi.add(card, PUi.small(a, UiText.label(a, "Up next") + ": " + next.name()), 4);
         View first;
         if (BuildQueue.WAIT_HEAT.equals(w)) {
             Button go = PUi.button(a, "Go on anyway", PUi.Kind.TONAL, v -> { Haptics.play(v, Haptics.Word.HEAVY); BuildPipeline.goOnAnyway(a); });
@@ -580,7 +580,7 @@ public final class BuildsPage {
     }
 
     private static void removeAsk(Activity a, BuildQueue.Item i) {
-        PUi.confirmDanger(a, "Remove from the queue?", i.name() + " leaves the build queue and is not built. Its files do not change, and Build adds it again.", "Remove", () -> {
+        PUi.confirmDanger(a, "Remove from the queue?", UiText.format(a, "Remove %1$s from the queue? The files will stay intact. You can add it again later.", i.name()), "Remove", () -> {
             boolean ok = BuildPipeline.remove(a, i.id);
             Haptics.play(a.getWindow().getDecorView(), ok ? Haptics.Word.CLICK : Haptics.Word.REJECT);
             if (!ok) Toasts.makeText(a, i.name() + " is being built now.", Toast.LENGTH_LONG).show();
@@ -591,9 +591,9 @@ public final class BuildsPage {
         BuildQueue q = BuildPipeline.queue(a);
         BuildQueue.Item r = q.running();
         List<BuildQueue.Item> w = q.waiting();
-        String now = r != null ? "The build of " + r.name() + " stops, and " : "";
-        String rest = w.size() == 1 ? w.get(0).name() + " leaves the queue." : w.size() + " waiting games leave the queue.";
-        PUi.confirmDanger(a, "Stop the build queue?", now + rest + " What is built so far is kept, and Build adds a game again.", "Stop all", () -> {
+        String message = UiText.format(a, "Remove all waiting games (%1$d) from the queue? Build progress will be kept.", w.size());
+        if (r != null) message = UiText.format(a, "Stop building %1$s? You can resume from this point later.", r.name()) + "\n" + message;
+        PUi.confirmDanger(a, "Stop the build queue?", message, "Stop all", () -> {
             Haptics.play(a.getWindow().getDecorView(), Haptics.Word.CLICK);
             BuildPipeline.cancelAll(a);
         });
@@ -851,7 +851,7 @@ public final class BuildsPage {
         BuildSteps.Now n = BuildSteps.now(a);
         if (n == null) { explainPage(); return; }
         String step = n.stage >= 0 ? BuildSteps.NAMES[n.stage] : "Starting";
-        String left = BuildTime.leftWords(n.left);
+        String left = BuildSteps.remaining(a, n.left);
         BottomScreen.Explain e = start("running", "build", n.mods ? n.name + " with mods" : n.name, n.mods ? n.detail
                 : step + (n.stagePercent >= 0 ? ", " + n.stagePercent + " % of this step" : "") + ". " + (left.isEmpty() ? "" : left + ". ")
                 + "Before each game the queue waits while the phone is hot, the battery is low or a game runs. It goes on with the screens off.", n.percent + " %");

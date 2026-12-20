@@ -87,9 +87,9 @@ public final class PeanutsTab extends LinearLayout {
         for (int i = 0; i < Power.GOALS.length; i++) if (Power.GOALS[i] == g) at = i;
         goal.setProgress(at);
         goal.setKeyProgressIncrement(1);
-        goalValue.setText(goalText(Power.GOALS[at]));
+        goalValue.setText(goalText(a, Power.GOALS[at]));
         goal.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override public void onProgressChanged(SeekBar s, int v, boolean user) { goalValue.setText(goalText(Power.GOALS[v])); if (user) Power.goal(Power.GOALS[v]); }
+            @Override public void onProgressChanged(SeekBar s, int v, boolean user) { goalValue.setText(goalText(a, Power.GOALS[v])); if (user) Power.goal(Power.GOALS[v]); }
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) {}
         });
@@ -120,11 +120,11 @@ public final class PeanutsTab extends LinearLayout {
         guard.setText("Back up each time the game saves");
         guard.setChecked(h.guardOn());
         addView(guard);
-        TextView guardLine = note(a, guardText(h));
+        TextView guardLine = note(a, guardText(a, h));
         addView(guardLine);
-        guard.setOnCheckedChangeListener((b, on) -> { h.guard(on); guardLine.setText(guardText(h)); });
-        h.guardListen(() -> guardLine.setText(guardText(h)));
-        live.add(() -> guardLine.setText(guardText(h)));
+        guard.setOnCheckedChangeListener((b, on) -> { h.guard(on); guardLine.setText(guardText(a, h)); });
+        h.guardListen(() -> guardLine.setText(guardText(a, h)));
+        live.add(() -> guardLine.setText(guardText(a, h)));
 
         // Smoother next start (experimental)
         addView(head(a, "Smoother next start", "Experimental"));
@@ -194,7 +194,7 @@ public final class PeanutsTab extends LinearLayout {
         TextView[] fps = tile(a, tiles, "FPS"), pow = tile(a, tiles, "POWER"), bat = tile(a, tiles, "BATTERY"), soc = tile(a, tiles, "SOC");
         card.addView(tiles);
         live.add(() -> {
-            played.setText(GameStats.duration((int) (Session.playedMs() / 60000)));
+            played.setText(GameStats.clock(Session.playedMs()));
             long total = dev.peanuts.ui.Cracked.total(a);
             count.setText(String.format(Locale.getDefault(), "%,d", total));
             nuts.setContentDescription(total + " peanuts cracked");
@@ -203,13 +203,13 @@ public final class PeanutsTab extends LinearLayout {
             fps[1].setText(Float.isNaN(l) ? "" : String.format(Locale.ROOT, "1%% low %.0f", l));
             pow[0].setText(Session.charging() ? "Charging" : Float.isNaN(w) ? NONE : String.format(Locale.ROOT, "%.1f W", w));
             float avg = Session.average(true, 150);   // the last five minutes
-            pow[1].setText(Float.isNaN(avg) ? "" : String.format(Locale.ROOT, "%.1f W average", avg));
+            pow[1].setText(Float.isNaN(avg) ? "" : UiText.label(a, "AVERAGE") + " " + String.format(Locale.ROOT, "%.1f W", avg));
             int lv = Session.level(), left = Session.minutesLeft();
             bat[0].setText(lv < 0 ? NONE : lv + " %");
-            bat[1].setText(left > 0 ? GameStats.duration(left) + " left" : "");
+            bat[1].setText(left > 0 ? UiText.format(a, "About %1$d min left", left) : "");
             int s = Session.soc(), pk = Session.socPeak();
             soc[0].setText(s == dev.peanuts.overlay.SocTemp.NONE ? NONE : s + " °C");
-            soc[1].setText(pk == Integer.MIN_VALUE ? "" : "peak " + pk);
+            soc[1].setText(pk == Integer.MIN_VALUE ? "" : UiText.label(a, "PEAK") + " " + pk);
         });
         return card;
     }
@@ -275,15 +275,15 @@ public final class PeanutsTab extends LinearLayout {
             avg[0].setText(Float.isNaN(f) ? NONE : String.format(Locale.ROOT, "%.0f fps", f));
             avg[1].setText(Float.isNaN(l) ? "" : String.format(Locale.ROOT, "1%% low %.0f", l));
             pow[0].setText(Float.isNaN(w) ? NONE : String.format(Locale.ROOT, "%.1f W", w));
-            pow[1].setText(String.format(Locale.ROOT, "%.1f Wh used", Session.whUsed()));
+            pow[1].setText(String.format(Locale.ROOT, "%.1f Wh", Session.whUsed()));
             int pk = Session.socPeak();
             peak[0].setText(pk == Integer.MIN_VALUE ? NONE : pk + " °C");
             int st = ShaderWatch.status(a, tid).stutters;
-            peak[1].setText(st == 1 ? "1 stutter" : st + " stutters");
+            peak[1].setText(UiText.format(a, "Stutters: %1$d", st));
             String drv = Session.driverNow(), set = Session.settingsNow();
             StringBuilder s = new StringBuilder();
-            if (drv != null) s.append("GPU driver: ").append(drv);
-            if (set != null && !set.isEmpty()) s.append(s.length() > 0 ? "\n" : "").append("Settings: ").append(set);
+            if (drv != null) s.append(UiText.label(a, "GPU driver")).append(": ").append(drv);
+            if (set != null && !set.isEmpty()) s.append(s.length() > 0 ? "\n" : "").append(UiText.label(a, "Settings")).append(": ").append(set);
             facts.setText(s);
             facts.setVisibility(s.length() > 0 ? VISIBLE : GONE);
         });
@@ -321,24 +321,26 @@ public final class PeanutsTab extends LinearLayout {
 
     // ---- Lines ----
 
-    private static String goalText(int minutes) { return minutes <= 0 ? "No goal" : GameStats.duration(minutes); }
+    private static String goalText(Context c, int minutes) { return minutes <= 0 ? "No goal" : UiText.format(c, "%1$d min", minutes); }
 
-    private static String guardText(Host h) {
+    private static String guardText(Context c, Host h) {
         String why = h.guardNote();
-        if (h.guardOn() && why != null) return "On. The last backup did not finish: " + why;
+        if (h.guardOn() && why != null) return UiText.label(c, "Last backup failed") + ": " + UiText.label(c, why);
         if (!h.guardOn()) return "Off. Keeps the newest 10 of its own backups. They come back with Restore saves on the game's page.";
         int n = h.guardCount();
         if (n == 0) return "On. Nothing backed up yet: the game has not saved since.";
         long min = (android.os.SystemClock.elapsedRealtime() - h.guardLast()) / 60000;
-        return "On. " + n + (n == 1 ? " backup" : " backups") + " this session, the last one " + (min < 1 ? "just now" : min + " min ago") + ".";
+        return UiText.format(c, "Backups this session: %1$d", n) + " · "
+                + (min < 1 ? UiText.label(c, "Just now") : UiText.format(c, "%1$d min ago", min));
     }
 
     private static String learnText(Context c, String tid) {
         ShaderWatch.Status s = ShaderWatch.status(c, tid);
-        String st = "This session: " + s.stutters + (s.stutters == 1 ? " stutter" : " stutters");
-        if (!ShaderWatch.available(c, tid)) return st + ". Not available for this game yet.";
-        if (!ShaderWatch.on(c, tid)) return st + ". On: the shaders this game uses are made before its next start, so it stutters less.";
-        return st + (s.learned >= 0 ? ", " + s.learned + " shaders learned" : "") + "." + (s.ready > 0 ? " " + s.ready + " are ready for the next start." : "");
+        String st = UiText.format(c, "Stutters this session: %1$d", s.stutters);
+        if (!ShaderWatch.available(c, tid)) return st + " · " + UiText.label(c, "Unavailable for this game");
+        if (!ShaderWatch.on(c, tid)) return st + "\n" + UiText.label(c, "Prepare learned shaders before the next start to reduce stutter.");
+        return st + (s.learned >= 0 ? " · " + UiText.format(c, "Shaders learned: %1$d", s.learned) : "")
+                + (s.ready > 0 ? " · " + UiText.format(c, "Ready for next start: %1$d", s.ready) : "");
     }
 
     // ---- Small views in the panel's conventions (PanelPolish styles them) ----
@@ -356,7 +358,7 @@ public final class PeanutsTab extends LinearLayout {
         row.setGravity(Gravity.BOTTOM);
         row.addView(h);
         TextView b = new UiText.Label(c);
-        b.setText(badge.toUpperCase(Locale.ROOT));
+        b.setText(UiText.label(c, badge).toUpperCase(Locale.ROOT));
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setLetterSpacing(0.08f);

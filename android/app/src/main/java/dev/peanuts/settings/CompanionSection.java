@@ -1,5 +1,7 @@
 package dev.peanuts.settings;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -159,9 +161,9 @@ public final class CompanionSection {
             boolean update = item != null && have != null && Companions.compareVersions(item.version, have) > 0;
             CharSequence value;
             if (busy) value = busyText;
-            else if (have != null) value = dev.peanuts.ui.PUi.joined("Installed: version " + have, !installedVerified ? "unverified" : null,
-                    item == null ? (catalog == null && catalogError == null ? "checking the catalog…" : null) : update ? "update " + item.version + " available" : "up to date");
-            else if (item != null) value = dev.peanuts.ui.PUi.joined("Available: version " + item.version, root == null ? "build the game first" : null);
+            else if (have != null) value = dev.peanuts.ui.PUi.joined(UiText.label(c, "Installed") + " · " + have, !installedVerified ? "Unverified" : null,
+                    item == null ? (catalog == null && catalogError == null ? "Checking the catalog…" : null) : update ? UiText.format(c, "Update %1$s", item.version) : "Up to date");
+            else if (item != null) value = dev.peanuts.ui.PUi.joined(UiText.label(c, "Available") + " · " + item.version, root == null ? "Build the game first" : null);
             else if (catalog == null && catalogError == null) value = "Checking the catalog…";
             else if (catalogError != null) value = "Catalog not loaded. Check the connection.";
             else value = "No dual-screen companion for this game yet";

@@ -20,18 +20,20 @@ final class DrsSlider {
 
     private static int pos(int index) { return Prefs.DRS.length - 1 - index; }   // slider position: 0 = the smallest size
     /** The title with the range appended: "Dynamic resolution: 40% to 100%", "Dynamic resolution: Off (native size)" */
-    static String title(int index) { return "Dynamic resolution: " + Prefs.DRS_NAMES[index] + (index == 0 ? " (native size)" : " to 100%"); }
+    static String title(Context c, int index) {
+        return UiText.label(c, "Dynamic resolution") + ": " + (index == 0 ? UiText.label(c, "Off") + " (" + UiText.label(c, "Native") + ")" : Prefs.DRS_NAMES[index] + "–100%");
+    }
 
     /** A slider set to index; title(i) goes to setTitle at each step, onChange(index) at each step the user makes */
     static LinearLayout view(Context c, int index, Consumer<String> setTitle, IntConsumer onChange) {
         LinearLayout box = new LinearLayout(c);
         box.setOrientation(LinearLayout.VERTICAL);
-        setTitle.accept(title(index));
+        setTitle.accept(title(c, index));
         SeekBar sb = new SeekBar(c);
         sb.setMax(Prefs.DRS.length - 1);
         sb.setProgress(pos(index));
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override public void onProgressChanged(SeekBar b, int v, boolean user) { int i = pos(v); setTitle.accept(title(i)); if (user) onChange.accept(i); }
+            @Override public void onProgressChanged(SeekBar b, int v, boolean user) { int i = pos(v); setTitle.accept(title(c, i)); if (user) onChange.accept(i); }
             @Override public void onStartTrackingTouch(SeekBar b) {}
             @Override public void onStopTrackingTouch(SeekBar b) {}
         });
@@ -48,7 +50,7 @@ final class DrsSlider {
         AlertDialog[] dlg = new AlertDialog[1];
         LinearLayout slider = dev.peanuts.ui.Sheet.slider(c, null, steps, pos(index), null, null, v -> {
             cur[0] = pos(v);
-            if (dlg[0] != null) dev.peanuts.ui.Sheet.title(dlg[0], title(cur[0]) + suffix);
+            if (dlg[0] != null) dev.peanuts.ui.Sheet.title(dlg[0], title(c, cur[0]) + suffix);
         });
         CheckBox dflt = null;
         if (dfltLabel != null) {
@@ -61,7 +63,7 @@ final class DrsSlider {
         }
         box.group(slider);
         CheckBox d = dflt;
-        dlg[0] = new dev.peanuts.ui.Sheet(c).setTitle(title(index) + suffix).setView(box)
+        dlg[0] = new dev.peanuts.ui.Sheet(c).setTitle(title(c, index) + suffix).setView(box)
                 .setPositiveButton("OK", (x, w) -> { set.accept(d != null && d.isChecked() ? null : cur[0]); done.run(); })
                 .setNegativeButton("Cancel", null).show();
     }

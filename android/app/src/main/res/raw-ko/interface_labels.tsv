@@ -1,21 +1,36 @@
+%1$d min	%1$d분
+%1$d min ago	%1$d분 전
 %1$d switch on	%1$d개 켜짐
 %1$d switches on	%1$d개 켜짐
 %1$s (from Settings)	%1$s(전역 설정)
 %1$s is ready to play	%1$s 플레이 준비 완료
 %1$s peanut cracked	깐 땅콩 %1$s개
 %1$s peanuts cracked	깐 땅콩 %1$s개
+%1$s to 100%% of the window	창 크기의 %1$s~100%%
+%1$s will be recognized next time for any player.	다음부터 모든 플레이어에게 %1$s을(를) 자동 인식합니다.
++ and −	+ 및 −
 1 level	1단계
+16:9 (as shipped)	16:9(기본)
 2 levels	2단계
 3 levels	3단계
 3 seconds	3초
 3D scene	3D 장면
+60 fps plays the game with its speed fixed for 60 fps. Your pick applies at the next start.	60 FPS에 맞춰 속도를 고정합니다. 다음 실행부터 적용됩니다.
+A .dsmod.zip on this device. No internet needed.	기기의 .dsmod.zip에서 오프라인 설치
+A .nup made from your game files: Build and Rebuild use it as it is. Import again makes it anew.	빌드와 재빌드는 기존 .nup을 사용합니다. 다시 가져오면 새 사본을 만듭니다.
+A .zip (from Back up saves, or a zipped save folder)	백업 ZIP 또는 압축한 저장 폴더
 A .zip file	ZIP 파일
+A .zip file (made by Export pack…)	팩 내보내기로 만든 ZIP
 A .zip or a pack folder	ZIP 파일 또는 패키지 폴더
 A .zip or a save folder	ZIP 파일 또는 저장 데이터 폴더
+A backup will be made and checked first. You can restore it later. Existing backups will be kept.	현재 데이터를 먼저 백업하고 확인합니다. 나중에 복원할 수 있으며 기존 백업도 유지됩니다.
 A build with mods is running. The next build starts when it has finished.	모드 빌드가 끝나면 다음 빌드가 시작됩니다.
 A builder on a computer connected over adb can show on Home what it does for this device and the games it can bring. On, the app leaves what the computer writes unread until you turn it off again. Commands over adb still work.	PC가 보낸 빌드 상태를 무시합니다. ADB 명령은 유지됩니다.
 A button of your own that opens the quick menu in a game at once. Home (on the AYN Thor: Back) still opens the game menu, and held the quick menu.	빠른 메뉴 전용 버튼을 지정합니다. 홈 버튼(AYN Thor에서는 뒤로)의 기존 기능도 유지됩니다.
+A button the drawing does not have	그림에 없는 버튼
+A custom driver may improve performance or graphics in some games and cause problems in others.	사용자 드라이버는 일부 게임의 성능이나 그래픽을 개선하지만 다른 게임에서 문제를 일으킬 수 있습니다.
 A driver zip with its meta.json, from anywhere on the phone.	기기에서 meta.json이 포함된 드라이버 ZIP 파일을 선택하세요.
+A dump folder: the build uses it as it is.	덤프 폴더를 그대로 사용합니다.
 A folder	폴더
 A folder for frontends such as Cocoon. Each game ready to play gets a small file here, named after the game, that starts it. The app keeps the files current and changes only its own. Open it to turn it off.	실행 가능한 게임의 프런트엔드 바로가기를 만들고 앱이 만든 파일만 관리합니다.
 A folder the app looks in for your games: NSP, NSZ, XCI and XCZ files, .nup files and dump folders. Everything inside shows on Home. Open it to remove it from the list; its files stay where they are.	폴더의 게임을 홈에 표시합니다. 목록에서 제거해도 파일은 유지됩니다.
@@ -25,26 +40,40 @@ A game is running. The next build starts when you close it.	게임을 종료하�
 A game starts and plays without technical details: a peanut and the game's cover instead of log lines, and no notices about graphics work over the game. The parts show under it while it is on. The logs keep every detail.	표지를 표시하고 그래픽 알림을 숨깁니다. 전체 로그는 유지됩니다.
 A game's build kit holds its shader list and fixes. The app downloads it from its releases on GitHub to build the game, and keeps it. Ready ahead, a build starts at once and works without internet. Allow unsigned build kits, off unless you turn it on, also takes kit files no release names, each only after you say yes to it; the project has not checked them.	GitHub의 셰이더 목록과 수정 파일을 저장해 오프라인으로 사용합니다. 미서명 키트는 미검증 상태로 기본 비활성화되며 각각 승인이 필요합니다.
 A game's name	게임 이름
+A is at the bottom or on the right. Press the one that says A.	아래나 오른쪽에서 A 표시 버튼을 누르세요.
+A mod is being deleted. Add this one when the delete is done.	모드 삭제가 끝날 때까지 기다리세요.
 A mod kit converts a whole mod, such as CTGP Deluxe, for your version of the game. The app brings mod kits. With downloads on, it looks for newer ones in its releases on GitHub, and an installed mod changes only when you update it in the game's Mods & Cheats.	게임 버전에 맞게 모드를 변환합니다. 다운로드 허용 시 GitHub에서 키트를 찾습니다. 설치한 모드는 직접 업데이트합니다.
 A new build starts only while the phone charges	충전 중에만 새 빌드 시작
 A new build starts only while the phone charges. A build that runs goes on when the phone is unplugged; the next one waits for the charger.	충전 중에만 새 빌드를 시작합니다. 충전기를 분리해도 진행 중인 빌드는 계속됩니다.
+A pack folder (with pack.tsv and shaders/)	pack.tsv와 shaders/가 있는 폴더
 A row's name, a word of what it does or its value. Advanced's switches are found too.	이름, 기능 또는 값으로 검색하세요. 고급 옵션도 검색할 수 있습니다.
+A save folder	저장 폴더
 A short pop-in, not a stutter	잠시 늦게 표시하여 끊김 감소
+A to change it, then press the button you want.	A를 누른 뒤 원하는 버튼을 누르세요.
+A to change it, then press the button you want. The button it replaces takes the old one.	A를 누른 뒤 원하는 버튼을 누르면 할당이 바뀝니다.
 ADB control (debug)	ADB 제어(디버그)
+AVERAGE	평균
 About	정보
+About %1$d min left	약 %1$d분 남음
 Add	추가
+Add a DLC folder	DLC 폴더 추가
+Add a button	버튼 추가
 Add a driver	드라이버 추가
+Add a file…	파일 추가…
 Add a folder	폴더 추가
 Add a game folder first in Settings › Library	설정 › 라이브러리에서 게임 폴더를 추가하세요
 Add another	추가로 등록
 Add another update and DLC folder	업데이트 및 DLC 폴더 더 추가
+Add every folder you keep games in: the phone, an SD card, both. Open a folder's chip to remove it; its files stay.	기기 또는 SD 카드의 게임 폴더를 추가합니다. 폴더를 눌러 목록에서 제거해도 파일은 유지됩니다.
 Add folder	폴더 추가
 Add keys	키 추가
 Add to home screen	홈 화면에 추가
 Add to queue	대기열에 추가
 Add your firmware	펌웨어 추가
 Add your keys	키 추가
+Add your keys first: the firmware is read with them	펌웨어를 읽으려면 키를 먼저 추가하세요.
 Added	추가됨
+Added by you	직접 추가함
 Adds a folder with games, with updates and DLC, for builds, for your saves, with your frontend's pictures, or for a frontend: it asks what is in it, then opens the folder picker. Add several in a row, on the phone and on an SD card.	용도를 선택한 뒤 기기나 SD 카드에서 여러 폴더를 추가합니다.
 Adds frames between the game's own	원본 프레임 사이에 프레임 추가
 Advanced	고급
@@ -56,17 +85,28 @@ Advanced: window and 3D scene apart	고급 설정에서 창과 3D 장면 개별 
 All	전체
 All %1$d in Advanced	고급 옵션 %1$d개 모두 보기
 All games	모든 게임
+All games: reset this screen’s global layout and picture position. Individual layouts are kept.	모든 게임: 현재 화면의 전체 레이아웃과 화면 위치를 초기화합니다. 개별 설정은 유지됩니다.
 All grass and foliage	모든 풀과 나뭇잎 표시
 All set	설정 완료
+All set. Try it.	설정 완료. 테스트해 보세요.
+All the way, then let go.	끝까지 밀었다가 놓으세요.
+Allow	허용
 Allow access	접근 허용
+Allow alarms	알람 허용
 Allow file access	파일 접근 허용
 Allow file access first	먼저 파일 접근을 허용하세요
 Allow file access: the firmware is read then	펌웨어를 읽으려면 파일 접근을 허용하세요
 Allowed	허용됨
 Already built	이미 빌드됨
 Also offer a new version on its first day, before it is a full release	정식 출시 전 첫날부터 새 버전 제공
+Also on the bottom screen (the companion)	하단 화면에도 적용
+An NSP or XCI file is locked with your console's keys. The app reads it with them on this device and never sends them anywhere.	NSP와 XCI를 읽으려면 콘솔 키가 필요합니다. 키는 기기에서만 사용하고 전송하지 않습니다.
+An NSP or XCI: the build imports it into one .nup file first.	NSP 또는 XCI를 먼저 .nup 파일로 가져옵니다.
+Android has no Alarms & reminders page here	알람 및 리마인더 설정 페이지가 없습니다
+Android lets an app read folders outside its own only with this access. The app reads the folders you add, and nothing leaves this device.	다른 폴더를 읽으려면 Android 권한이 필요합니다. 추가한 폴더는 이 기기에서만 읽습니다.
 Android opens its page for this app: turn the switch on, then come back here.	Android 설정 화면에서 권한을 켠 다음 여기로 돌아오세요.
 Android places the threads	Android에서 스레드 배치
+Another mod is being installed. Add this one when it is done.	다른 모드 설치가 끝날 때까지 기다리세요.
 Answers to common questions, and what to try when something fails. Opens the browser.	브라우저에서 자주 묻는 질문과 해결 방법을 엽니다.
 Anything here can be changed later in Settings.	나중에 설정에서 변경할 수 있습니다.
 App	앱
@@ -74,16 +114,27 @@ App default	앱 기본값
 App update	앱 업데이트
 Appearance and feedback	화면 및 피드백
 Appearance, feedback, pop-ups and the in-game panel	화면, 피드백, 알림과 게임 패널
+Applies at the next start (the same setting as Game settings › Game resolution).	게임 해상도 설정으로 다음 실행부터 적용됩니다.
 Applies at the next start.	다음 시작 시 적용됩니다.
+Applies from the next frame, kept for this game (the same setting as Game settings › Upscaler).	다음 프레임부터 적용하고 이 게임에 저장합니다.
+Applies now: the game resizes its picture within a few frames. Kept for this game (the same setting as Game settings › Game resolution).	몇 프레임 내에 조정하고 이 게임에 저장합니다.
 Areas	카테고리
+Arena lighting fix	경기장 조명 수정
 Arrange screens	화면 배치
+As a .zip, to a place you pick	원하는 위치에 ZIP으로 저장
 As in Settings	전역 설정 따름
 As it comes	압축 해제 불필요
+As labelled	표시대로
+As the others	다른 버튼과 동일
+Asked again: in Handheld this game may take only one player.	다시 요청했습니다. 휴대 모드에서는 한 명만 지원할 수 있습니다.
 Aspect ratio	화면 비율
 Audio	오디오
 Auto	자동
 Automatic	자동
 Automatic: the game follows the phone's rotation, portrait too	세로 모드를 포함해 기기 방향에 따라 자동 회전
+Available	사용 가능
+BATTERY	배터리
+BETA	베타
 Back	뒤로
 Back from the background: paused until a tap	복귀 시 일시 정지하고 탭하면 재개
 Back from the background: runs at once	복귀 시 즉시 재개
@@ -95,14 +146,28 @@ Back up, restore and import	백업, 복원 및 가져오기
 Backed up first; the game starts from the beginning	먼저 백업한 후 게임을 처음부터 시작합니다
 Background pipelines	백그라운드 파이프라인
 Backing up	백업 중
+Backing up, then deleting	삭제 전 백업 중
+Backup	백업
+Backup not exported	백업 내보내기 실패
+Backups this session: %1$d	이번 백업 %1$d회
 Balanced	균형
 Base	기본 게임
 Base game	기본 게임
 Battery	절전
+Battery level	배터리 잔량
+Battery target	배터리 목표
+Battery target sets the frame rate cap, as Performance does, and keeps it for this game. With a time to play for, Peanuts moves the cap a step down or up every 30 seconds so the battery lasts, for this session.	게임별 FPS 제한을 저장합니다. 시간을 설정하면 이번 플레이 동안 30초마다 배터리에 맞춰 제한을 조정합니다.
 Battery temperature and level	배터리 온도 및 잔량
+Beta	베타
 Beta updates	베타 업데이트
+Bilinear	쌍선형
+Bilinear (fastest, softest)	쌍선형(가장 빠르고 부드러움)
+Bloom and water flash fix	블룸과 물 표면 깜빡임 수정
+Both found	모두 감지됨
 Both screens, the companion, a TV, rotation, keeping the screen on	듀얼 화면, 보조 기능, TV, 회전 및 화면 켜짐 유지
+Both skipped	모두 건너뜀
 Bottom	아래
+Bottom button	아래쪽 버튼
 Bottom screen	하단 화면
 Build	빌드
 Build all	모두 빌드
@@ -114,8 +179,14 @@ Build folder	빌드 폴더
 Build kits	빌드 키트
 Build log and title ID	빌드 로그 및 타이틀 ID
 Build needed	빌드 필요
+Build next	다음으로 빌드
 Build stopped	빌드 중지됨
 Build tag	빌드 태그
+Build the game first	게임을 먼저 빌드하세요
+Build the game first. Its companion is installed next to the build.	게임을 먼저 빌드하세요. 보조 화면 확장은 빌드 옆에 설치됩니다.
+Build with it	이 버전으로 빌드
+Build with mods	모드 포함 빌드
+Build with mods failed	모드 포함 빌드 실패
 Build with mods finished	모드 빌드 완료
 Building	빌드 중
 Building %1$s stopped	%1$s 빌드 중지됨
@@ -123,31 +194,43 @@ Building a game	게임 빌드 중
 Building games	게임 빌드
 Builds	빌드 목록
 Builds and plays uncompressed NSP and XCI files directly without creating a .nup copy. Saves gigabytes of storage, but the original files must stay where they are and your keys must stay in the app at every start. NSZ and XCZ files still import to .nup.	압축하지 않은 NSP와 XCI를 직접 읽어 공간을 절약합니다. 원본 위치를 유지하고 실행할 때마다 앱에 키가 있어야 합니다. NSZ와 XCZ는 .nup으로 가져옵니다.
+Builds made with this mod will also be deleted.	이 모드가 포함된 빌드도 삭제됩니다.
+Builds shows how far it is.	빌드 목록에서 진행 상황을 확인하세요.
 Builds start from 23:00 to 7:00	23시에서 다음 날 7시 사이에 빌드 시작
 Built	빌드 완료
 Busy threads off the small cores	부하가 높은 스레드는 저전력 코어 제외
 Button mapping	버튼 매핑
+Button mapping for every game	전체 게임 버튼 매핑
+Buttons	버튼
 Buttons, touch and controller	버튼, 터치 및 컨트롤러
 Buttons, touch controls and the controller	버튼, 터치 조작 및 컨트롤러
 By touch: swipe in from the left edge, or the right edge for the quick menu, or Back	왼쪽에서 밀거나 뒤로를 누르세요. 오른쪽에서 밀면 빠른 메뉴가 열립니다
 CPU clock caps	CPU 클럭 제한
+CRT (scanlines, mask, vignette)	CRT(주사선, 마스크, 비네팅)
 CRT filter	CRT 필터
 CRT filter on the bottom screen	하단 화면 CRT 필터
 Can this phone run your games?	이 기기에서 게임을 실행할 수 있나요?
 Cancel	취소
 Cancel all	모두 취소
+Capture	캡처
 Carousel	회전식
+Catalog not loaded. Check the connection.	목록을 불러오지 못했습니다. 연결을 확인하세요.
 Centre	가운데
 Change	변경
+Change order	순서 변경
 Changed	변경됨
+Changed settings: %1$d. Choose Recommended to restore them.	변경한 설정 %1$d개. 추천을 선택하면 복원됩니다.
 Changelog	변경 내역
+Changes now, as when a Switch leaves its dock, and is kept for this game. A game may take the new picture size only at its next scene, or at its next start.	즉시 적용하고 저장합니다. 화면 크기는 다음 장면이나 재시작 시 바뀔 수 있습니다.
 Charging	충전 중
 Cheat files	치트 파일
 Cheats	치트
 Cheats and mods in the quick menu	빠른 메뉴에 치트 및 모드 표시
 Cheats and mods you added from this device. A cheat works at once in the game, a mod from its next start.	기기에서 추가한 치트는 즉시 적용되고 모드는 다음 시작 시 적용됩니다.
+Check each release's supported GPUs.	버전별 지원 GPU를 확인하세요.
 Check for updates	업데이트 확인
 Checking	확인 중
+Checking the catalog…	목록 확인 중…
 Checking the game files	게임 파일 확인 중
 Checking the saved shaders	저장된 셰이더 확인 중
 Checking your games.	게임 확인 중입니다.
@@ -167,8 +250,13 @@ Choose prod.keys	prod.keys 선택
 Classic	클래식
 Classic render passes	기존 렌더 패스
 Clear	지우기
+Clearest	가장 선명함
 Clock	시계
 Close	닫기
+Code: needs a build with mods	코드: 모드 포함 빌드 필요
+Color	색상
+Colors	색상
+Colors for all games	전체 게임 색상
 Compact	간략히
 Companion	보조 기능
 Companion beside the game	게임 옆에 보조 화면 표시
@@ -177,9 +265,16 @@ Companion, TV and rotation	보조 기능, TV 및 회전
 Configure in %1$s	%1$s에서 설정
 Configured options: %1$s	설정한 옵션 %1$s개
 Configured options: %1$s (testing)	설정한 옵션 %1$s개(테스트용)
+Confirm in most games	대부분의 게임에서 확인
+Connect a controller by Bluetooth or USB, then press any button on it.	블루투스나 USB로 연결하고 아무 버튼이나 누르세요.
+Connect it again to go on where you were.	다시 연결하면 이어서 진행합니다.
+Connected, not playing	연결됨, 미배정
+Connected: %1$d	연결됨: %1$d개
 Console	본체
 Console mode	본체 모드
 Continue	계속
+Controller	컨트롤러
+Controller type	컨트롤러 유형
 Controller: hold − and +	컨트롤러에서 −와 + 길게 누르기
 Controller: in-game panel	게임 내 패널 버튼
 Controller: press Home	컨트롤러에서 Home 누르기
@@ -191,34 +286,64 @@ Copy	복사
 Copy details	세부 정보 복사
 Copy to another user	다른 사용자에게 복사
 Copying	복사 중
+Copying the firmware zip	펌웨어 ZIP 복사 중
+Counting its files…	파일 계산 중…
 Cover	표지
 Covers	표지 모음
 Covers and banners from ES-DE, Cocoon and the like	ES-DE, Cocoon 등의 표지와 배너
 Credits	제작진
+Cross	십자형
 Current version: %1$s	현재 버전: %1$s
+Curved CRT	곡면 CRT
+Curved CRT (as CRT, with a curved screen)	곡면 CRT(화면 곡률 효과)
 Custom	사용자 지정
+Custom (as the default)	사용자 지정(기본값과 동일)
 Custom setup	사용자 지정 설정
 Custom setup (window and 3D scene set apart)	사용자 지정(창과 3D 장면 별도 설정)
+Custom. Each controller's own buttons go over it	사용자 지정. 컨트롤러 설정 우선
+D-pad	방향 패드
+D-pad down	방향 패드 아래
+D-pad left	방향 패드 왼쪽
+D-pad right	방향 패드 오른쪽
+D-pad up	방향 패드 위
+DLC that goes in	가져올 DLC
+Dead zone	데드존
+Decal blinking fix	데칼 깜빡임 수정
 Default	기본값
 Default (System)	기본값(시스템)
+Default location	기본 위치
+Default. Each controller's own buttons go over it	기본값. 컨트롤러 설정 우선
 Delete	삭제
 Delete %1$s (%2$s)? %3$s will still use its built copy and saves. Future game updates require this file.	%1$s(%2$s) 파일을 삭제할까요? %3$s 게임은 사본과 저장 데이터를 계속 사용합니다. 향후 업데이트에는 이 파일이 필요합니다.
+Delete failed	삭제 실패
 Delete original dumps of games already built	빌드가 끝난 게임의 원본 덤프 삭제
 Delete save data	저장 데이터 삭제
 Delete the original dump?	원본 게임 파일을 삭제할까요?
+Delete this mod	모드 삭제
+Delete this mod?	모드를 삭제할까요?
 Deletes the original dump of a game that is built already. The game keeps playing from its build. Keep the original while a later update may come: an update needs it.	플레이 가능한 사본을 남기고 원본을 삭제합니다. 게임 업데이트를 하려면 원본을 보관하세요.
+Destination	저장 위치
 Details	세부 정보
 Details copied	세부 정보 복사됨
+Detected during setup	설정 중 감지됨
 Developer	개발자
 Developer view	개발자 보기
 Diagnostics	진단
+Did not load	불러오기 실패
 Direct NSP/XCI	NSP/XCI 직접 로드
+Direct NSP/XCI: the game reads your original NSP/XCI files, with no .nup copy. Keep them where they are.	.nup 사본 없이 NSP/XCI를 직접 읽습니다. 원본을 이동하지 마세요.
+Dismiss	닫기
 Display	디스플레이
 Docked	독 모드
 Docked draws as on a TV, up to 1080p. Handheld draws as on the Switch's own screen, up to 720p, which is lighter. Unset, each game uses its own mode.	독 모드는 최대 1080p, 부하가 낮은 휴대 모드는 최대 720p입니다. 미설정 시 게임 기본값을 따릅니다.
+Docked now.	독 모드로 전환됨
 Docked: the TV picture, up to 1080p	독 모드, TV 화면 최대 1080p
 Don't show this again	다시 표시하지 않기
 Done	완료
+Dot matrix	도트 매트릭스
+Dot matrix (a handheld LCD's dots)	도트 매트릭스(휴대용 LCD)
+Down	아래
+Drag a control to move it. Tap it for its size. Two fingers resize it.	끌어서 이동하고 누르거나 두 손가락으로 크기를 조절하세요.
 Draws a test picture for a few seconds, with no game, and says whether the GPU and its driver passed.	게임 없이 잠시 화면을 그려 GPU와 드라이버를 확인합니다.
 Draws every layer	모든 레이어 그리기
 Draws frames between the game's own, for smoother motion with a little more input delay. Needs Lossless.dll.	중간 프레임을 생성해 부드러워지지만 입력 지연이 조금 늘어납니다. Lossless.dll이 필요합니다.
@@ -241,24 +366,39 @@ Each game ready to play gets a small file here that frontends such as Cocoon lis
 Each game's own	게임별 설정
 Each game's own (most: Docked)	게임별 설정(대부분 독 모드)
 Each player and the controller on it: its button mapping, the set-up, sticks and rumble. Kept for each controller.	플레이어별로 컨트롤러를 지정하고 버튼, 스틱, 진동 설정을 각각 저장합니다.
+Each player presses L and R together.	각자 L과 R을 동시에 누르세요.
+Each step, the queue and what stopped.	단계, 대기열과 중지 이유를 확인합니다.
+Edit layout	레이아웃 편집
+Editing the layout for all games	전체 레이아웃 편집 중
+Editing this game's own layout	이 게임의 레이아웃 편집 중
+Empty	비어 있음
 Empty or Auto writes nothing.	비워 두거나 자동을 선택하면 값을 저장하지 않습니다.
 English (UK)	영어(영국)
 English (US)	영어(미국)
 Enter the value after %1$s=	%1$s= 뒤에 올 값 입력
 Error	오류
+Every control on this screen goes back to its default place and size. The picture goes back to its default place.	이 화면의 컨트롤 위치와 크기, 화면 위치를 초기화합니다.
 Every folder with NSP, NSZ, XCI, XCZ, .nup files or dump folders. Add each place you keep games.	NSP, NSZ, XCI, XCZ, .nup 파일이나 게임 덤프가 있는 폴더를 모두 추가하세요.
+Every press only lights up, also B, L and R	B, L, R도 표시등만 켜집니다
 Every row you set under Advanced goes back to Auto, for every game.	모든 게임의 고급 옵션을 자동으로 되돌립니다.
 Every switch starts at Auto: nothing is written and the app decides. A change applies at the next start; a line in env.txt or Extra environment wins.	기본값은 자동입니다. 값을 저장하지 않고 앱이 결정합니다. 변경 사항은 다음 시작 시 적용되며 env.txt 또는 추가 환경 변수가 우선합니다.
 Every switch the app's host has for this game, by area, with a search. Each starts at Auto.	게임 옵션을 분류별로 보거나 검색합니다. 기본값은 모두 자동입니다.
 Every switch the app's host offers, by area, with a search. Each starts at Auto, which writes nothing.	에뮬레이터의 모든 옵션을 분류별로 보거나 검색합니다. 기본값인 자동은 값을 저장하지 않습니다.
 Everything about playing this game over the internet: online play with Nextendo, who plays, and why it may be off.	Nextendo 온라인 플레이, 참가자 및 이용할 수 없는 이유입니다.
+Everything you press lights up. Hold B to finish.	누른 버튼이 켜집니다. B를 길게 눌러 완료하세요.
 Experimental	실험적 기능
+Experimental for this game. Changing the frame rate may change game speed or cause bugs.	실험 기능입니다. FPS 변경 시 게임 속도가 바뀌거나 오류가 발생할 수 있습니다.
 Export	내보내기
 Export pack	패키지 내보내기
+Export the session report	보고서 내보내기
 Extra environment	추가 환경 변수
 Extracting game code	게임 코드 추출 중
 Extras	추가 기능
+FSR 1 (sharp, fast)	FSR 1(선명하고 빠름)
+FSR 1 (sharp, fast; too bright on Qualcomm's driver in some games)	FSR 1(선명하고 빠름, Qualcomm 드라이버에서 일부 게임이 너무 밝음)
+FSR 3.1 (sharp, steady)	FSR 3.1(선명하고 안정적)
 FSR sharpness	FSR 선명도
+Face buttons	전면 버튼
 Failed	실패
 Faster	빠르게
 Feel	조작감
@@ -266,7 +406,13 @@ File access	파일 접근
 File access allowed	파일 접근 허용됨
 File gone	파일 없음
 Files	파일
+Files, cheats and code mods from this device	기기의 파일, 치트 및 코드 모드
 Fill	채우기
+Fill makes the game draw for this screen's shape, so nothing is stretched and there are no bars: from the next start.	다음 시작부터 늘어짐이나 검은 여백 없이 화면 비율에 맞춰 그립니다.
+Fill the screen	화면 채우기
+Fill the screen (the game draws for this screen's shape; from the next start)	화면 비율에 맞춰 채우기(다음 시작 시)
+Fill: not available for this game yet	이 게임은 채우기를 지원하지 않습니다
+Fill: not available for this version of the game yet	이 버전은 채우기를 지원하지 않습니다
 Find	찾기
 Find a game	게임 찾기
 Finding the shaders	셰이더 검색 중
@@ -277,45 +423,72 @@ Firmware	펌웨어
 Firmware added	펌웨어 추가됨
 Firmware added from %1$s	%1$s에서 펌웨어 추가됨
 Firmware and keys	펌웨어 및 키
+Firmware and keys should be the same version.	펌웨어와 키 버전이 같아야 합니다.
+Firmware is needed before building.	빌드 전에 펌웨어가 필요합니다.
 Firmware later: needed before your first build	첫 빌드 전에 펌웨어가 필요합니다
 Firmware needed	펌웨어 필요
 Firmware not added	펌웨어가 추가되지 않음
+Firmware not added: add your prod.keys first (Keys, above). The firmware is read then; choose it again if it is not.	키에서 prod.keys를 먼저 추가하세요. 펌웨어가 자동으로 로드되지 않으면 다시 선택하세요.
 Fit	화면에 맞춤
+Fit (keep aspect)	맞춤(비율 유지)
+Fit keeps the game's shape, Stretch fills the screen; below 100 % the picture is smaller, with black around it. Applies now, kept for this game.	맞춤은 비율을 유지하고 늘리기는 화면을 채웁니다. 100% 미만이면 검은 여백이 생깁니다. 즉시 적용하고 저장합니다.
+Fixed	고정
+Fixed docked resolution	독 모드 해상도 고정
+Floating	플로팅
 Folder	폴더
 Folders	폴더
 Folders, builds and space	폴더, 빌드 및 공간
+Follow the recommendation for this game or the app default.	게임 추천 또는 앱 기본 드라이버를 사용합니다.
 For %1$s only. Enter one KEY=VALUE per line. # starts a comment. These lines override env.txt.	%1$s에만 적용됩니다. 한 줄에 KEY=VALUE 하나씩 입력하세요. # 뒤는 주석입니다. 이 설정은 env.txt보다 우선합니다.
+For %1$s only. Restart to apply. Reset restores the global mapping.	%1$s 전용입니다. 재시작하면 적용되고 초기화하면 전체 매핑으로 돌아갑니다.
+For all games	모든 게임
+For every controller, and the phone without one. A game can turn it off for itself.	모든 컨트롤러와 미연결 시 휴대전화에 적용합니다. 게임별로 끌 수 있습니다.
+For every game without its own mapping, from its next start.	다음 실행부터 개별 매핑이 없는 게임에 적용됩니다.
 For every game. A game's own settings come first.	모든 게임에 적용됩니다. 개별 게임 설정이 우선합니다.
 For example Racing	예시 레이싱
 For testing and for adb. Leave these as they are unless you were asked to change one.	테스트 및 ADB용입니다. 안내를 받은 경우에만 변경하세요.
 For testing and troubleshooting.	테스트 및 문제 해결용입니다.
 For testing and troubleshooting. Each switch starts at Auto.	테스트 및 문제 해결용입니다. 모든 옵션의 기본값은 자동입니다.
 For testing. Every switch at Auto	테스트용. 모든 옵션 자동
+For this game only. Default follows Settings.	이 게임에만 적용됩니다. 기본값은 전체 설정을 따릅니다.
+For this game, at once and at its next starts. Off keeps the bottom screen black, which saves battery.	즉시 적용하고 저장합니다. 끄면 절전을 위해 하단 화면이 검게 유지됩니다.
+For this game. Settings › Controls › On-screen controller sets them for every game.	이 게임 전용입니다. 전체 설정은 설정 › 조작 › 화면 컨트롤러에 있습니다.
+Forget the job or delete its files	작업 기록 또는 파일 삭제
+Found	감지됨
+Four steps, about a minute. Everything can be changed later in Settings.	약 1분이면 네 단계가 완료됩니다. 나중에 설정에서 변경할 수 있습니다.
 Frame generation	프레임 생성
+Frame generation (LSFG)	프레임 생성(LSFG)
+Frame generation (Lossless Scaling, your own Lossless.dll)	프레임 생성(Lossless Scaling, Lossless.dll 필요)
 Frame generation floor	프레임 생성 최소 FPS
 Frame rate	프레임 속도
 Frame rate and frame time	프레임 속도 및 시간
 Frame rate cap	프레임 속도 제한
 Frame time graph and 1% low	프레임 시간 그래프 및 하위 1%
+Frames per game frame	게임 프레임당 출력 프레임 수
 Free up space	공간 확보
 French	프랑스어
 French (Canada)	프랑스어(캐나다)
 From a backup; the current save is backed up first	현재 저장 데이터를 먼저 백업한 후 복원
 From a file	파일에서 가져오기
+From the controller	컨트롤러 사용
+From this device	이 기기 사용
 Frontend	프런트엔드
 Frontend folder	프런트엔드 폴더
 Frontend pictures	프런트엔드 이미지
 Full	전체
 Full game speed	정상 게임 속도
 Full game speed at low frame rates	낮은 프레임 속도에서도 정상 속도 유지
+Full size	전체 크기
 Full vegetation	모든 식생 표시
 GPU driver	GPU 드라이버
 GPU driver, picture and speed	GPU 드라이버, 영상 및 속도
 GPU load, clock and time a frame	GPU 사용률, 클럭 및 프레임 시간
 GPU timing	GPU 타이밍
+GSR 2 (smooth images)	GSR 2(부드러운 화면)
 Game	게임
 Game code extracted (direct)	게임 코드 추출 완료(직접 로드)
 Game default	게임 기본값
+Game default (its own dynamic resolution)	게임 기본값(자체 동적 해상도)
 Game files	게임 파일
 Game files imported	게임 파일 가져오기 완료
 Game files imported earlier	이미 가져온 게임 파일
@@ -335,9 +508,12 @@ Games	게임 목록
 Games found	찾은 게임
 Games found: %1$d	찾은 게임 %1$d개
 Games take their fonts from it, Miis their parts. The same version as your keys.	게임 글꼴과 Mii 구성 요소를 제공합니다. 키와 같은 버전을 사용하세요.
+Games take their fonts from your console's firmware, and Miis their parts. Without the fonts some games stop at their start.	펌웨어에서 글꼴과 Mii 부품을 가져옵니다. 글꼴이 없으면 일부 게임이 시작되지 않습니다.
+Games that ask for players open the Players window at their start. What it decides there counts for that game.	시작할 때 플레이어를 선택하면 해당 게임에만 적용됩니다.
 Games without a companion	보조 기능이 없는 게임
 General	일반
 German	독일어
+Get mods	모드 받기
 Getting the build kit	빌드 키트 받는 중
 Go on anyway	그래도 계속
 Go to keys	키 설정으로 이동
@@ -346,17 +522,22 @@ Graphics driver notice	그래픽 드라이버 알림
 Graphics self-test	그래픽 자체 검사
 Grid	격자
 Handheld	휴대 모드
+Handheld, the console's own controls	휴대 모드, 내장 버튼
 Handheld: up to 720p, lighter on the GPU	휴대 모드, 최대 720p, GPU 부하 감소
 Haptics	햅틱 반응
+Held at 30 fps while the phone is hot; the chosen rate comes back 30 s after it has cooled.	과열 시 30 FPS로 제한하고 식은 후 30초가 지나면 복원합니다.
 Help	도움말
+Hidden	숨김
 Hidden layers off	숨은 레이어 끄기
 Hidden: a game with Resolution choices shows just those	테스트 옵션을 숨기고 게임에서 지원하는 해상도만 표시
 Hide	숨기기
 Hide Advanced	고급 설정 숨기기
 Hide details	세부 정보 숨기기
 Hide notes	참고 사항 숨기기
+History	기록
 Hold 60 fps	60fps 유지
 Hold 60 fps: never drop to 30, no frame holds	30fps로 떨어지거나 프레임을 반복하지 않고 60fps 유지
+Hold B for two seconds to stop.	B를 2초간 누르면 중지됩니다.
 Hold − and + only (half a second)	−와 +를 0.5초간 누르기만 허용
 Home	홈
 Home button only	Home 버튼만
@@ -370,34 +551,50 @@ How far the phone's gyro turns the aim; from the next start	다음 시작부터 
 How long a pop-up stays before it goes. A warning stays half as long again. With TalkBack on, as long as Android's accessibility timeout asks.	경고는 1.5배 오래 표시됩니다. TalkBack 사용 시 시스템 설정을 따릅니다.
 How many pop-ups show at the same time. The others wait their turn.	동시 알림 수를 제한하고 나머지는 순서대로 표시합니다.
 How strongly FSR sharpens the picture. Higher is crisper and can show hard edges.	FSR 강도를 높이면 선명해지지만 윤곽이 과하게 강조될 수 있습니다.
+How strongly this controller rumbles in games. Pick one to feel it.	강도를 선택하면 진동을 시험합니다.
 How the app looks and feels, its pop-ups, its in-game panel, and its updates.	외관, 조작감, 팝업, 게임 내 패널 및 업데이트를 설정합니다.
 How the app looks: its background and its colours, on both screens. Games never change.	두 화면의 배경과 색상을 변경하며 게임 화면에는 영향을 주지 않습니다.
 How the game is drawn and how fast it runs. What is not set here follows Settings.	그래픽과 게임 속도를 설정합니다. 지정하지 않은 항목은 전역 설정을 따릅니다.
 How the game's picture is scaled up to the screen. FSR and SGSR also sharpen it, the plain filters only scale.	FSR과 SGSR은 확대와 선명화에 사용됩니다. 기본 필터는 확대만 합니다.
 Ignore PCs	PC 무시
 Import	가져오기
+Import %1$s first	먼저 %1$s 가져오기
+Import again with DLC	DLC 포함 다시 가져오기
 Import pack	패키지 가져오기
 Import pack is working on the next game. Its build starts when the import has finished.	다음 게임의 패키지를 가져오는 중입니다. 완료되면 빌드가 시작됩니다.
 Import pack, home screen shortcut	패키지 가져오기, 홈 화면 바로가기
 Import save	저장 데이터 가져오기
+Import save… (a .zip or a folder)	저장 데이터 가져오기…(ZIP 또는 폴더)
 Importing the game	게임 가져오는 중
 Importing the game files	게임 파일 가져오는 중
 Imports the game files again first	게임 파일을 먼저 다시 가져옵니다
 In game	게임 중
+In games, A is	게임의 A 버튼
 In the app's driver folder.	앱의 드라이버 폴더에 있습니다.
 In the game's .nup	게임의 .nup 파일에 포함됨
 In-game panel	게임 내 패널
 Included with the game	게임에 포함됨
+Includes device save	기기 공용 저장 데이터 포함
 Input	입력
 Install	설치
+Install again	다시 설치
 Install from file	파일에서 설치
+Install mod	모드 설치
+Install the companion	보조 화면 확장 설치
 Installed	설치됨
+Installed from this file	이 파일에서 설치됨
 Installing	설치 중
+Installing a mod	모드 설치 중
 Installing the companion	보조 기능 설치 중
 Instanced draws	인스턴스 드로잉
+It has symbols, no letters	문자 없이 기호만 있음
+It installs after the build when this is on.	켜면 빌드 후 설치됩니다.
+It is installed.	설치되었습니다.
+It rumbles now.	진동 중입니다.
 Italian	이탈리아어
 Items	표시 항목
 Its NCA files, unpacked	압축을 푼 NCA 파일
+Its shaders need DLC that was not imported.	셰이더에 아직 가져오지 않은 DLC가 필요합니다.
 Japanese	일본어
 Join	참가
 Join with code or address	코드 또는 주소로 참가
@@ -415,23 +612,38 @@ Keeps the game's busiest threads off the small cores. Faster, and a little warme
 Keeps the screen on while Home shows a game being prepared. Some phones stop a job once the screen goes off.	준비 중 작업이 중단되지 않도록 화면을 켜 둡니다.
 Keys	키
 Keys and firmware	키 및 펌웨어
+Keys and firmware are needed before building.	빌드 전에 키와 펌웨어가 필요합니다.
+Keys are needed before building.	빌드 전에 키가 필요합니다.
 Keys later: needed before your first build	첫 빌드 전에 키가 필요합니다
+Keys loaded	키 불러오기 완료
 Keys, firmware and folders stay on this device.	키, 펌웨어 및 폴더는 이 기기에 보관됩니다.
 Keys, firmware and the clock	키, 펌웨어 및 시계
 Korean	한국어
+L stick click	왼쪽 스틱 클릭
+LCD3x (an LCD's RGB subpixels)	LCD3x(RGB 서브픽셀)
 Landscape	가로
 Landscape (fixed)	가로 고정
 Landscape (fixed): the game window keeps one landscape side and never flips	가로 방향을 고정하고 화면을 뒤집지 않음
 Landscape: the game window stays horizontal on a phone	가로. 게임 화면이 가로로 유지됩니다
+Large	크게
+Last backup failed	최근 백업 실패
 Last played	최근 플레이
 Later	나중에
 Layout	레이아웃
+Layout not known yet	배열 미확인
+Layout to edit	편집할 레이아웃
 Layout, when it shows, size, opacity and vibration	레이아웃, 표시 조건, 크기, 불투명도 및 진동
 Learn shaders while playing	플레이 중 셰이더 기록
 Left	왼쪽
+Left button	왼쪽 버튼
+Left found, right skipped	왼쪽 감지, 오른쪽 건너뜀
+Left out by you	직접 제외함
+Left stick	왼쪽 스틱
+Left stick press	왼쪽 스틱 클릭
 Less CPU a pass on Qualcomm's driver	Qualcomm 드라이버의 패스당 CPU 부하 감소
 Less grass and foliage, less GPU work	식생을 줄여 GPU 부하 감소
 Less than a minute	1분 미만
+Less than a minute left	1분 미만 남음
 Lets a game draw smaller while a scene is heavy, so its frame rate holds.	복잡한 장면에서 해상도를 낮춰 프레임 속도를 유지합니다.
 Lets adb commands add games, start Prepare and install GPU drivers. Off: only you, in the app	ADB로 게임 추가, 준비 및 GPU 드라이버 설치를 허용합니다. 끄면 앱에서만 가능합니다
 Lets adb commands add games, start Prepare and install GPU drivers. Turn it on only while you use adb.	ADB로 게임 추가, 준비 시작 및 GPU 드라이버 설치를 허용합니다. ADB 사용 중에만 켜세요.
@@ -448,6 +660,7 @@ Look	외관
 Look, feel and updates	외관, 조작감 및 업데이트
 Looking for your games	게임 검색 중
 Looking up the dual-screen companion	듀얼 화면 보조 기능 검색 중
+Made from your game files before	게임 파일에서 이미 가져옴
 Made when first drawn: may stutter	처음 그릴 때 생성하므로 끊길 수 있음
 Make Miis of your own. Games that ask for a Mii list them as the console's.	지원 게임에서 사용할 Mii를 만듭니다.
 Make a Games folder	Games 폴더 만들기
@@ -468,11 +681,16 @@ Menu settings	메뉴 설정
 Menu sounds	메뉴 효과음
 Menu: swipe in from the right edge, or press Back	오른쪽 가장자리에서 안쪽으로 밀거나 뒤로 버튼을 눌러 메뉴 열기
 Menus and text follow the window. Sizes marked about are estimates. The 3D pictures are made from your game files when the game is prepared.	메뉴와 텍스트는 창에 맞춰집니다. ‘약’이 표시된 크기는 추정치입니다. 게임 준비 중 파일에서 3D 화면을 생성합니다.
+Mesa PanVK builds for supported Mali and Immortalis GPUs with Arm's kbase kernel driver.	Arm kbase를 쓰는 지원 Mali 및 Immortalis용 Mesa PanVK입니다.
 Mesh prepass workaround	메시 사전 패스 보정
 Miis	Mii
 Minimal	최소
 Missing	없음
+Missing shaders: %1$,d / %2$,d	누락된 셰이더: %1$,d / %2$,d
+Mod kit	모드 키트
 Mod kits	모드 키트
+Mode	모드
+Mode: performance.	모드: 성능.
 Mods	모드
 Mods & Cheats	모드 및 치트
 Mods tab	모드 탭
@@ -481,30 +699,60 @@ Most hours first	플레이 시간 긴 순
 Most recent first	최근 플레이한 순
 Motion	애니메이션
 Motion clarity	모션 선명도
+Motion controls	모션 컨트롤
+Motion estimation resolution (lower is faster)	움직임 추정 해상도(낮을수록 빠름)
 Motion sensitivity	모션 감도
+Move down	아래로 이동
+Move the stick, not a button.	스틱을 움직이세요.
+Move up	위로 이동
+NSP or XCI, read directly	NSP 또는 XCI 직접 읽기
 NSP, NSZ, XCI, XCZ, .nup files and dump folders	NSP, NSZ, XCI, XCZ, .nup 파일 및 덤프 폴더
 Name	이름
 Name A–Z	이름 A–Z
 Name, short name or title ID	이름, 약칭 또는 타이틀 ID
+Native	네이티브
+Native (sharpest, slowest)	네이티브(가장 선명하고 느림)
+Nearest neighbor	최근접 이웃
+Nearest neighbor (fastest, blocky)	최근접 이웃(가장 빠름, 픽셀 강조)
+Needed	필수
 Needed for	필요한 작업
 Needed once, before the first build	첫 빌드 전에 한 번만 필요합니다
 Needs Bottom screen on.	하단 화면을 먼저 켜세요.
+Needs Prepare again: makes this 3D scene size from your game files (Storage › Prepare again)	저장 공간에서 다시 준비해 3D 해상도를 생성하세요
+Needs Prepare again: patches the game's code (Storage › Prepare again)	저장 공간에서 다시 준비해 게임 코드를 패치하세요
+Needs a build	빌드 필요
 Needs no game	게임 파일 불필요
 Never drops to 30; less even under 60	30fps로 낮추지 않지만 60fps 미만에서 불안정할 수 있음
 New builds start only from 23:00 to 7:00. A build that runs at 7:00 goes on; the next one waits for the night. On Android 14 and newer it asks once for Alarms & reminders, so the builds start on time.	23시부터 다음 날 7시까지만 시작하며 진행 중인 작업은 계속됩니다. Android 14 이상은 알람 및 리마인더 권한이 필요합니다.
 Newest in the library first	최근 추가한 순
 Next	다음
 Next start	다음 시작 시
+Nintendo layout	Nintendo 배열
+Nintendo: A on the right	Nintendo: 오른쪽 A
 No	아니요
+No app on this device takes it.	지원하는 앱이 없습니다.
+No backup made	백업 생성 실패
+No backups yet	백업 없음
 No base game found	기본 게임을 찾을 수 없음
+No base game found. Only an update or DLC is in the folder.	폴더에 업데이트나 DLC만 있고 기본 게임이 없습니다.
+No builds yet	아직 빌드 기록 없음
 No complete version was found. Check the game files and the update.	완전한 버전을 찾지 못했습니다. 게임 파일과 업데이트를 확인하세요.
+No controller	컨트롤러 없음
+No controller connected. Buttons, set-up, sticks and rumble for each one	컨트롤러를 연결해 버튼, 스틱, 진동을 설정하세요.
+No controller. Connect one, then press any button on it.	컨트롤러를 연결하고 아무 버튼이나 누르세요.
 No dual-screen companion chosen	듀얼 화면 보조 기능을 선택하지 않음
+No dual-screen companion for this game yet	이 게임에는 아직 보조 화면 확장이 없습니다
+No goal	목표 없음
 No log of this game yet.	이 게임의 로그가 아직 없습니다.
+No longer where it was found	원래 위치에 파일이 없음
+No mods installed	설치된 모드 없음
 No rumble	진동 없음
+No rumble: the AYN Thor's mapping service passes this controller on without it.	AYN Thor 매핑 서비스가 진동을 전달하지 않습니다.
 No save yet	저장 데이터 없음
 No space left	저장 공간 부족
 No update	업데이트 없음
 None	없음
+None connected	연결된 컨트롤러 없음
 None found	찾지 못함
 Normal	표준
 Normal speed when the frame rate drops	프레임 속도가 낮아져도 정상 속도 유지
@@ -514,15 +762,27 @@ Not added yet	아직 추가되지 않음
 Not allowed yet	아직 허용되지 않음
 Not backed up	백업 안 됨
 Not built yet	아직 빌드되지 않음
+Not designed for %1$s	%1$s용이 아님
 Not enough space. What it made so far is kept.	공간이 부족합니다. 현재까지 진행한 내용은 유지됩니다.
+Not imported	가져오기 실패
 Not in a local room	로컬 방에 참가하지 않음
+Not in this version of the app.	현재 버전에서 사용할 수 없습니다.
 Not installed	설치 안 됨
+Not known yet. Set up finds it.	설정하면 감지됩니다.
+Not made for this version of the game	이 게임 버전용이 아님
 Not now	지금은 안 함
+Not on this controller	이 컨트롤러에서 지원하지 않음
 Not played	플레이 기록 없음
+Not read	읽지 못함
 Not read. Pick your own console's firmware, the same version as your keys	읽을 수 없습니다. 키와 버전이 일치하는 본체 펌웨어를 선택하세요
+Not restored	복원 실패
 Not set	미설정
+Not set up yet	설정 전
+Not set up yet. Press each button once, about a minute	미설정 상태입니다. 버튼을 한 번씩 누르세요. 약 1분 걸립니다.
 Not supported yet	아직 지원되지 않음
+Not while the AYN Thor's mapping service passes it on	AYN Thor 매핑 서비스 사용 시 진동 불가
 Notes	참고 사항
+Nothing builds now	진행 중인 빌드 없음
 Nothing matches.	검색 결과가 없습니다.
 Nothing matches. Try another word, or a word of what the setting does.	일치하는 항목이 없습니다. 다른 단어나 기능 이름으로 검색하세요.
 Nothing matches. Turn on Developer to search every switch.	검색 결과가 없습니다. 개발자를 켜면 모든 옵션을 검색할 수 있습니다.
@@ -530,9 +790,20 @@ Nothing to free: no built game still has its original game files in your folders
 Nothing to set here.	설정 가능한 항목이 없습니다.
 Nothing to set here. Experimental shows the rest.	사용 가능한 옵션이 없습니다. 실험적 기능을 켜면 더 볼 수 있습니다.
 Now	현재
+Now: adding frames.	프레임 생성 중입니다.
+Now: could not start. Share log has the details.	시작 실패. 로그 공유에서 확인하세요.
+Now: needs your Lossless.dll. Pick it in Settings › Graphics › Frame generation.	설정 › 그래픽 › 프레임 생성에서 Lossless.dll을 선택하세요.
+Now: not in this version of the app.	현재 버전에서 지원하지 않습니다.
+Now: not running yet.	아직 실행되지 않았습니다.
+Now: off.	현재 꺼짐.
+Now: this phone's GPU cannot run it.	이 GPU는 프레임 생성을 지원하지 않습니다.
+Now: waiting for a steady frame rate.	프레임 속도가 안정되기를 기다리는 중입니다.
+Now: your Lossless.dll could not be read. Pick it again in Settings.	Lossless.dll을 읽을 수 없습니다. 설정에서 다시 선택하세요.
 OK	확인
+Object flicker fix	물체 깜빡임 수정
 Off	꺼짐
 Off, starting a game pauses music or a video, as most games do. On, they keep playing beside the game, a video in picture-in-picture too, and a phone call still pauses the game's sound. From the next game start.	다음 실행부터 음악과 동영상을 함께 재생합니다. 통화 중에는 게임 소리가 중단됩니다.
+Off. Keeps the newest 10 of its own backups. They come back with Restore saves on the game's page.	꺼짐. 최근 자동 백업 10개를 보관하며 게임 페이지에서 복원할 수 있습니다.
 Off. Tap for soft sounds on each step, choice and Play, here and in the in-game menus.	꺼짐. 탭하면 앱과 게임 내 메뉴에서 이동, 선택 및 실행 효과음을 켭니다.
 Off. Tap to follow the system's touch feedback setting again.	꺼짐. 탭하면 시스템 터치 반응 설정을 따릅니다.
 Off: a second screen shows Android's own launcher while you are here. Tap to turn it on.	두 번째 화면에 Android 홈이 표시됩니다. 탭하면 활성화됩니다.
@@ -540,22 +811,27 @@ Off: games start on this screen, the companion is on the other one. Tap to swap,
 Off: imports into a .nup copy	꺼짐. .nup 복사본으로 가져옴
 Off: no messages for testers, and the in-game menu in plain words. The log keeps them. Tap to show them.	테스트 메시지를 숨기고 메뉴에 쉬운 용어를 사용합니다. 로그에 기록이 남습니다. 탭하면 표시합니다.
 Off: starting a game pauses music or a video.	꺼짐. 게임 시작 시 음악이나 동영상 재생이 일시 정지됩니다.
+Off: the companion does not load	꺼짐: 보조 화면 확장 로드 안 함
 Off: the companion stays on this device.	보조 화면을 이 기기에 유지합니다.
 Off: the game keeps the whole screen; Companion in the in-game menu opens the companion over it.	게임이 전체 화면을 사용합니다. 게임 메뉴의 보조 기능을 열면 위에 겹쳐 표시됩니다.
 On	켜짐
 On a device with a second screen: the game you are on, with Play and its page, while you are in the app. Off leaves that screen to Android.	보조 화면에 게임과 실행 버튼을 표시합니다. 끄면 Android가 관리합니다.
 On a device with one screen, while a controller is connected, the game and its companion share the screen: the game at the left or on top, the companion beside it. Arrange screens in the in-game menu moves and resizes them. Without a controller the touch controls need the whole screen, so the game keeps it.	컨트롤러 연결 시 화면을 나누고 메뉴에서 배치를 조정합니다. 터치 사용 시 게임이 전체 화면을 차지합니다.
+On or off is kept for this game. The other choices count for every game.	켜기와 끄기만 게임별로 적용되고 다른 설정은 공통입니다.
 On this device	이 기기에서
 On this phone	이 기기
 On with Qualcomm's driver when its mesh shaders are on, else off	Qualcomm 드라이버에서 메시 셰이더가 켜진 경우에만 활성화
 On-screen controller	화면 컨트롤러
 On-screen controls	화면 조작
+On. Nothing backed up yet: the game has not saved since.	켜짐. 아직 게임을 저장하지 않아 백업이 없습니다.
+On: Companion in the in-game menu opens it	켜짐: 게임 메뉴에서 열기
 On: a second screen shows the game you are on, with Play and its page. Tap to leave that screen to Android.	두 번째 화면에 게임 정보와 플레이 버튼이 표시됩니다. 탭하면 Android 화면으로 돌아갑니다.
 On: games start on the other screen, the companion is on this one. Tap to swap back. Takes effect at the next game start.	게임은 다른 화면에, 보조 기능은 여기에 표시합니다. 탭하면 다음 시작 시 원래대로 돌아갑니다.
 On: messages for testers and the in-game menu's tool words show. Tap to turn them off.	테스트 메시지와 기술 용어를 표시합니다. 탭하면 숨깁니다.
 On: music or a video keeps playing beside the game.	켜짐. 게임 중 음악이나 동영상 재생을 유지합니다.
 On: no .nup copy for NSP and XCI	켜짐. NSP 및 XCI의 .nup 복사본을 만들지 않음
 On: soft sounds for each step, choice and Play. Silent when Android's touch sounds are off or the phone is on silent.	이동, 선택 및 실행 시 작은 효과음이 납니다. 무음 모드이거나 터치음이 꺼져 있으면 소리가 나지 않습니다.
+On: the companion shows on the second screen	켜짐: 보조 화면에 표시
 On: the texture cache shrinks when Android stalls on memory	켜짐. Android가 메모리 부족으로 멈칫하면 텍스처 캐시 축소
 On: while you play on this device, a connected TV or monitor shows the companion.	이 기기로 플레이할 때 TV 또는 모니터에 보조 화면을 표시합니다.
 On: with a controller connected, the game shares this screen with its companion. Arrange screens in the in-game menu moves them.	컨트롤러를 연결하면 게임과 보조 화면이 나란히 표시됩니다. 게임 메뉴의 화면 배치에서 이동하세요.
@@ -567,35 +843,52 @@ One menu at the right	오른쪽 메뉴 하나
 Only while charging	충전 중에만
 Only while charging is on	충전 중에만 활성화됨
 Only while charging is on. The next build starts when the phone charges.	‘충전 중에만’이 켜져 있습니다. 충전을 시작하면 다음 빌드가 시작됩니다.
+Opacity	불투명도
 Open	열기
 Open Builds	빌드 목록 열기
 Open settings	설정 열기
 Open the game page	게임 정보 열기
 Open the in-game panel with a controller	컨트롤러로 게임 내 패널 열기
+Opened directly from the file picker	파일 선택기에서 직접 열림
+Opens the game menu	게임 메뉴 열기
 Optional	선택 사항
 Optional update	선택적 업데이트
+Order of the mods	모드 순서
 Overlay	오버레이
 Overnight	야간 빌드
 Overnight is on. The next build starts at 23:00.	야간 빌드가 켜져 있습니다. 다음 빌드는 23시에 시작됩니다.
 Overrides global settings for %1$s only. Auto writes nothing. Changes apply at the next start.	%1$s에서만 전역 설정보다 우선합니다. 자동은 값을 저장하지 않습니다. 변경 사항은 다음 시작 시 적용됩니다.
 Overview	개요
+PEAK	최고
+POWER	소비 전력
 Pack	게임 패키지
+Pack exported	팩 내보내기 완료
+Pack imported	팩 가져오기 완료
+Pack not imported	팩 가져오기 실패
 Pack, folders and shortcut	패키지, 폴더 및 바로가기
 Packing	패키징
+PanVK builds for Mali-G57, G77, G610 and G710. From v1.1.5 with placed memory maps on G57 and G77.	Mali-G57, G77, G610, G710용 PanVK입니다. 1.1.5부터 G57과 G77에서 지정 주소 메모리 매핑을 지원합니다.
 Panel	패널
 Part of Smooth Experience: no notice when the graphics driver left out parts of the picture.	드라이버의 화면 누락 알림을 숨깁니다.
 Part of Smooth Experience: no notice while a game makes graphics in the background. On a first run parts of the picture may be missing for a moment.	그래픽 준비 알림을 숨깁니다. 첫 실행 때 일부 화면이 잠시 누락될 수 있습니다.
 Part of Smooth Experience: the game's cover and a peanut instead of log lines, until the game shows.	시작할 때 표지와 땅콩을 표시합니다.
+Partly found	일부 감지됨
 Pause	일시 정지
 Pause on return	복귀 시 일시 정지
 Pause the game	게임 일시 정지
 Pause when the game comes back from the background	백그라운드에서 돌아올 때 일시 정지
 Paused	일시 정지됨
+Paused: the phone is too hot	기기 과열로 일시 중지됨
+Peanuts cannot use this button yet. Pick another.	지원하지 않는 버튼입니다. 다른 버튼을 선택하세요.
+Peanuts cannot use this button yet. Skip it.	지원하지 않는 버튼입니다. 건너뛰세요.
+Peanuts session report	Peanuts 플레이 보고서
 Per segment	구간별
 Per segment: the game's timestamps see the real GPU time, so its dynamic resolution can adapt. Per submission: one time for the whole submission (the older behaviour). A DM_NVN_GPU_TS line in env.txt wins.	구간별 측정은 실제 GPU 처리 시간에 따라 해상도를 조정합니다. 제출별 측정은 기존처럼 한 번의 제출에 한 시각만 기록합니다. env.txt의 DM_NVN_GPU_TS가 우선합니다.
 Per submission	제출별
 Performance	성능
+Phone	내부 저장소
 Phone's language	기기 언어
+Pick a DLC (.nsp, .nsz, .xci or .xcz)	DLC 선택(.nsp, .nsz, .xci, .xcz)
 Pick a build folder	빌드 폴더 선택
 Pick a file…	파일 선택…
 Pick a folder with updates or DLC	업데이트 또는 DLC 폴더 선택
@@ -604,25 +897,43 @@ Pick a folder your frontend lists games from	프런트엔드가 검색하는 폴
 Pick a zip file	ZIP 파일 선택
 Pick another	다른 폴더 선택
 Pick the file again first	파일을 다시 선택하세요
+Pick the folder for the pack's .zip	팩 ZIP 폴더 선택
 Pick the folder for your saves	저장 폴더 선택
+Pick the pack folder (the one with pack.tsv and shaders/)	pack.tsv와 shaders/가 있는 폴더 선택
+Pick the pack's .zip file	팩 ZIP 선택
+Pick the save folder (the one that holds the save's files)	저장 파일이 있는 폴더 선택
+Pick the update (.nsp, .nsz, .xci or .xcz)	업데이트 선택(.nsp, .nsz, .xci, .xcz)
+Pick where the backup goes (a .zip)	백업 ZIP 위치 선택
 Pick your firmware folder	펌웨어 폴더 선택
 Pick your firmware zip	펌웨어 ZIP 선택
 Pick your frontend's downloaded_media folder	프런트엔드의 downloaded_media 폴더 선택
 Pick your prod.keys	prod.keys 파일 선택
+Picked by you	직접 선택함
 Picture	영상
+Picture: drag it into the black bars	화면을 검은 여백으로 끌기
 Pill	캡슐
 Place in games	게임 내 위치
 Play	플레이
 Play anyway	그래도 플레이
+Play for	목표 플레이 시간
+Play now	지금 플레이
 Play on the TV is on: the game goes to the TV, its companion stays on this device.	게임은 TV에, 보조 화면은 이 기기에 표시합니다.
 Play on the TV: a game starts full screen on a TV or monitor. Tap to follow the system.	TV 또는 모니터에서 전체 화면으로 시작합니다. 탭하면 시스템 설정을 따릅니다.
+Play starts the Switch 2 Edition (its own pack). Same save as the Switch game.	전용 팩으로 Switch 2 버전을 실행하고 Switch 버전과 저장 데이터를 공유합니다.
+Play starts the Switch game. Turn on for the Switch 2 Edition; the save is shared.	Switch 버전으로 실행합니다. 켜면 Switch 2 버전이 실행되며 저장 데이터는 공유됩니다.
 Play time	플레이 시간
+Play time reached	목표 시간 도달
 Play with other apps' sound	다른 앱의 오디오 허용
+Play with touch	터치로 플레이
+PlayStation layout	PlayStation 배열
+PlayStation: symbols	PlayStation: 기호
 Played	플레이한 시간
 Played today	오늘 플레이함
 Played yesterday	어제 플레이함
+Player	플레이어
 Player 1	플레이어 1
 Players	플레이어
+Players still needed: %1$d	추가 플레이어 %1$d명 필요
 Playing	플레이 중
 Playing for	플레이 시간
 Plays your own Switch games natively on this device.	이 기기에서 보유한 Switch 게임을 네이티브로 실행합니다.
@@ -636,73 +947,175 @@ Portrait	세로
 Portuguese	포르투갈어
 Portuguese (Brazil)	포르투갈어(브라질)
 Position	위치
+Position (this screen)	위치(이 화면)
 Power draw (W)	소비 전력(W)
 Prepare	준비
 Prepare again	다시 준비
+Prepare learned shaders before the next start to reduce stutter.	다음 실행 전에 학습한 셰이더를 준비해 끊김을 줄입니다.
 Preparing	준비 중
 Preparing graphics notice	그래픽 준비 알림
 Preparing graphics. Pipelines left: %1$d. Parts of the picture may be missing on first run.	그래픽 준비 중입니다. 남은 파이프라인은 %1$d개입니다. 첫 실행 시 화면 일부가 잠시 보이지 않을 수 있습니다.
+Present without CPU wait	CPU 대기 없이 표시
 Preset	프리셋
+Press A	A 누르기
+Press L + R	L + R 누르기
+Press L and R together on the controller you want to play with.	사용할 컨트롤러에서 L과 R을 동시에 누르세요.
+Press a button for %1$s to swap assignments. Tap the row again to cancel.	%1$s에 할당할 버튼을 눌러 바꾸세요. 행을 다시 누르면 취소됩니다.
+Press a button, not a stick.	버튼을 누르세요.
+Press anything to test it. What you press lights up.	버튼을 누르면 해당 위치가 켜집니다.
+Press anything.	아무 버튼이나 누르세요.
+Press each button once	각 버튼을 한 번씩 누르세요
+Press one of the four buttons on the right.	오른쪽 버튼 네 개 중 하나를 누르세요.
+Press right on the D-pad	방향 패드 오른쪽 누르기
+Press the bottom button	아래쪽 버튼 누르기
+Press the button with the letter A	A 표시 버튼 누르기
+Press the button you want	원하는 버튼을 누르세요
+Press the controller button for Switch %1$s.	Switch %1$s에 할당할 버튼을 누르세요.
+Press the controls to try them. Tap Try again to move them.	버튼을 시험한 뒤 테스트를 다시 눌러 이동하세요.
+Press the left button	왼쪽 버튼 누르기
+Press the left menu button (− or Select)	왼쪽 메뉴 버튼(− 또는 Select) 누르기
+Press the left shoulder button	왼쪽 범퍼 누르기
+Press the left stick in	왼쪽 스틱 누르기
+Press the left trigger	왼쪽 트리거 누르기
+Press the right button	오른쪽 버튼 누르기
+Press the right menu button (+ or Start)	오른쪽 메뉴 버튼(+ 또는 Start) 누르기
+Press the right shoulder button	오른쪽 범퍼 누르기
+Press the right stick in	오른쪽 스틱 누르기
+Press the right trigger	오른쪽 트리거 누르기
+Press the top button	위쪽 버튼 누르기
+Press up on the D-pad	방향 패드 위 누르기
+Presses	누를 때
+Pro Controller	Pro 컨트롤러
+Pro Controller. One Joy-Con alone has half the buttons: skip the others in the set-up.	Pro 컨트롤러. Joy-Con 하나만 사용하면 없는 버튼은 건너뛰세요.
+Push it down.	아래로 미세요.
+Push it to the right.	오른쪽으로 미세요.
+Push the left stick down	왼쪽 스틱을 아래로 밀기
+Push the left stick to the right	왼쪽 스틱을 오른쪽으로 밀기
+Push the right stick down	오른쪽 스틱을 아래로 밀기
+Push the right stick to the right	오른쪽 스틱을 오른쪽으로 밀기
+Pushed.	기울어진 상태
 Put the missing NSP/XCI file back first	NSP/XCI를 원래 위치에 복원하세요
+Qualcomm's drivers from GameHub, for Adreno 8xx (Snapdragon 8 Elite).	GameHub의 Adreno 8xx(Snapdragon 8 Elite)용 Qualcomm 드라이버입니다.
+Quality	화질 우선
 Questions and answers	자주 묻는 질문
 Questions and logs	질문 및 로그
 Queued	대기열에 추가됨
 Quick menu	빠른 메뉴
 Quick menu button	빠른 메뉴 버튼
+R stick click	오른쪽 스틱 클릭
 RAM saver	RAM 절약
+Range	입력 범위
 Range: %1$s–%2$s	범위 %1$s~%2$s
 Readiness check	실행 환경 확인
 Readiness check, self-test, log and answers	실행 환경 확인, 자체 검사, 로그 및 답변
 Reading	읽는 중
 Reading the firmware	펌웨어 읽는 중
+Reading the firmware…	펌웨어 읽는 중…
 Reading the game files	게임 파일 읽는 중
+Reading the save…	저장 데이터 읽는 중…
 Reading the update you picked	선택한 업데이트 읽는 중
+Reading your games	게임 읽기
+Reading…	읽는 중…
 Reads the folders again	폴더 다시 읽기
 Reads the folders again, for games you added or removed while the app was open.	폴더를 다시 검색해 추가하거나 삭제한 게임을 반영합니다.
 Reads your NSP/XCI files directly, no .nup copy	.nup 사본 없이 NSP/XCI 직접 읽기
+Reads your original NSP/XCI files	원본 NSP/XCI 파일 읽기
 Ready	준비 완료
+Ready for next start: %1$d	다음 실행 준비 완료 %1$d개
+Ready, without its companion	보조 화면 확장 없이 준비됨
 Rebuild	다시 빌드
+Rebuild with mods	모드 포함 재빌드
 Rebuild, import again	다시 빌드 또는 가져오기
 Recently added	최근 추가
 Recommended	권장
 Recommended for this phone	이 기기의 권장 설정
+Recommended for this phone.	이 기기에 권장합니다.
 Reduced: fades and progress only. Tap to follow the system's animation setting again.	페이드 및 진행 애니메이션만 사용합니다. 탭하면 시스템 설정으로 돌아갑니다.
 Refresh	새로고침
+Reimport to include this update	다시 가져와 이 업데이트 포함
+Reimport to remove this update	다시 가져와 이 업데이트 제외
+Remakes what does not fit	맞지 않는 부분 다시 빌드
+Remapped buttons: %1$d	변경된 버튼 %1$d개
 Remove	제거
+Remove %1$s from the queue? The files will stay intact. You can add it again later.	%1$s을(를) 대기열에서 제거할까요? 파일은 유지되며 나중에 다시 추가할 수 있습니다.
+Remove all waiting games (%1$d) from the queue? Build progress will be kept.	대기 중인 게임 %1$d개를 모두 제거할까요? 빌드 진행 상황은 유지됩니다.
 Remove driver	드라이버 제거
 Remove from queue	대기열에서 제거
+Remove from the queue?	대기열에서 제거할까요?
 Remove leftovers and old files; never saves	저장 데이터를 유지하고 오래된 파일과 잔여 파일 삭제
+Remove the companion?	보조 화면 확장을 제거할까요?
+Removed	제거됨
+Removing the companion…	보조 화면 확장 제거 중…
 Render passes as before dynamic rendering: less work on the CPU with Qualcomm's driver. For testing.	기존 렌더 패스를 사용해 Qualcomm 드라이버의 CPU 부하를 줄입니다. 테스트용입니다.
 Repeated meshes drawn as one	반복 메시를 한 번에 그리기
+Replace the current save with %1$s?	현재 저장 데이터를 %1$s(으)로 교체할까요?
 Rescan	다시 검색
 Reset	초기화
 Reset all	모두 초기화
 Reset all advanced options for %1$s to Auto?	%1$s의 고급 옵션을 모두 자동으로 되돌릴까요?
+Reset the layout?	레이아웃을 초기화할까요?
+Reset to default	기본값 복원
 Reset to defaults	기본값 복원
 Resolution	해상도
 Resolution scale	해상도 배율
+Restart the game to apply %1$s.	다시 시작해 %1$s을(를) 적용하세요.
+Restart the game to apply Fill.	다시 시작해 채우기를 적용하세요.
+Restart the game to leave Fill.	다시 시작해 채우기를 해제하세요.
+Restore	복원
 Restore saves	저장 데이터 복원
+Restoring	복원 중
+Rests a little off centre: caught by the dead zone.	중앙에서 조금 벗어났지만 데드존 안입니다.
+Rests in the centre.	중앙에 있음
 Resume	재개
 Retry	다시 시도
 Reverse	반대 방향
 Reverse landscape (fixed)	역방향 가로 고정
 Reverse landscape (fixed): the game window keeps the other landscape side and never flips	역방향 가로로 고정하고 화면을 뒤집지 않음
 Right	오른쪽
+Right button	오른쪽 버튼
+Right found, left skipped	오른쪽 감지, 왼쪽 건너뜀
+Right stick	오른쪽 스틱
+Right stick press	오른쪽 스틱 클릭
+Road markings fix	도로 표시 수정
+Road tiles fix	도로 타일 수정
 Room code or address	방 코드 또는 주소
+Round	원형
 Row	가로 행
 Rumble	진동
 Rumble (the game's vibration)	게임 진동
+Rumble and motion	진동 및 모션
+Rumble in games	게임 내 진동
+Rumble no	진동 미지원
 Rumble off	진동 꺼짐
 Rumble on	진동 켜짐
+Rumble to find	진동으로 찾기
+Rumble yes	진동 지원
 Rumble, buttons and motion for this game. What is not set here follows Settings.	진동, 버튼 및 모션을 설정합니다. 지정하지 않은 항목은 전역 설정을 따릅니다.
 Russian	러시아어
+SD card	SD 카드
+SD card files	SD 카드 파일
+SGSR 1 (sharp, fast, one pass)	SGSR 1(선명하고 빠름, 단일 패스)
+SOC	칩 온도
 Save	저장
+Save as…	다른 이름으로 저장…
+Save data deleted	저장 데이터 삭제됨
 Save guard	저장 데이터 보호
+Save not deleted	저장 데이터 삭제 안 됨
+Save owner: %1$s. Other users’ saves will not change.	%1$s의 저장 데이터입니다. 다른 사용자의 데이터는 유지됩니다.
+Save this game's layout as	게임 레이아웃을 다른 이름으로 저장
+Saved for this game.	이 게임에 저장됩니다.
 Saves	저장 데이터
+Saves backed up	저장 데이터 백업 완료
 Saves folder	저장 데이터 폴더
 Saving the shaders	셰이더 저장 중
+Scanlines	주사선
+Screen limit: %1$s fps	화면 제한: %1$s FPS
 Screen rotation	화면 회전
+Screen shape	화면 비율
+Screen shape (the picture fills the window; applies at the next start)	화면 비율(다음 실행부터 창 채우기)
 Screens	화면
+Screens off	화면 끄기
+Screens off while a build runs	빌드 중 화면 끄기
 Search	검색
 Search a name, a symptom or DM_...	이름, 증상 또는 DM_ 검색
 Search all amiibo	모든 amiibo 검색
@@ -711,26 +1124,34 @@ Search every switch; each starts at Auto	모든 옵션 검색, 기본값은 자�
 Search finds more switches.	검색으로 더 많은 옵션을 찾을 수 있습니다.
 Search settings	설정 검색
 Second screen	두 번째 화면
+Selected: %1$d / %2$d	선택됨: %1$d / %2$d
 Sends the newest log of a game run or of a build, for a bug report.	오류 보고용으로 최근 실행 또는 빌드 로그를 공유합니다.
 Session report	세션 보고서
 Set the window and 3D scene separately	창과 3D 장면의 해상도를 따로 설정
 Set up	설정하기
+Set up again	다시 설정
 Setting up Peanuts Native	Peanuts Native 설정 중
 Settings	설정
 Shader update	셰이더 업데이트
 Shader update available	셰이더 업데이트 사용 가능
+Shaders	셰이더
+Shaders learned: %1$d	학습한 셰이더 %1$d개
 Share	공유
 Share build log	빌드 로그 공유
 Share log	로그 공유
 Share log sends what happened, so it can be looked into.	문제를 조사할 수 있도록 ‘로그 공유’로 기록을 보내세요.
 Share log, title ID and folders	로그 공유, 타이틀 ID 및 폴더
+Share the session report	보고서 공유
+Sharper	더 선명하게
 Sharpness	선명도
 Short messages over the game and in the app, like when the second screen hides or comes back. Off shows none.	앱과 게임에서 짧은 알림을 표시합니다.
 Show	표시
 Show %1$d	%1$d개 표시
 Show Advanced	고급 설정 표시
+Show all	모두 표시
 Show details	세부 정보 표시
 Show older releases	이전 버전 보기
+Show the log over the game	게임 위에 로그 표시
 Show the overlay over the game	게임 위에 오버레이 표시
 Showing the rows made for testing: Advanced resolution, Upscaler and Dynamic resolution	고급 해상도, 업스케일러 및 동적 해상도 테스트 옵션 표시
 Shows the frame rate and other values over the game. Tap the row to pick what it shows.	눌러서 게임 위에 표시할 FPS 등의 항목을 선택합니다.
@@ -738,14 +1159,20 @@ Shows the messages only testers need, such as an unknown switch or an ignored ad
 Shows the rows made for testing in a game's settings: advanced resolution, Upscaler and Dynamic resolution.	게임 설정에 고급 해상도, 업스케일러, 동적 해상도 등 테스트 항목을 표시합니다.
 Size	크기
 Skip	건너뛰기
+Skipped	건너뜀
 Skips layers drawn over later	나중에 가려질 레이어 건너뛰기
 Slower	느리게
 Slows down with the frame rate	프레임 속도에 따라 게임도 느려짐
+Small	작게
 Smooth Experience	부드러운 실행
+Smoother next start	다음 실행 시 더 부드럽게
+So Peanuts knows where your controller has its A.	A 버튼 위치를 확인합니다.
 SoC temperature (hottest CPU / GPU zone)	SoC 온도(CPU / GPU 최고 온도)
+Soft	부드럽게
 Soft sounds for each step, choice and Play, in the app and in the in-game menus. Silent when Android's touch sounds are off or the phone is on silent.	메뉴에서 부드러운 효과음을 냅니다. 무음이거나 터치 소리가 꺼져 있으면 재생하지 않습니다.
 Soft texture levels	생략할 텍스처 단계
 Soft textures	텍스처 세부 수준 낮추기
+Softer	더 부드럽게
 Sort	정렬
 Sounds	효과음
 Space	저장 공간
@@ -758,29 +1185,61 @@ Start screen	시작 화면
 Starting	시작 중
 Starts games on the other screen and the companion on this one, for a clip-on top screen. From the next game start.	다음 실행부터 게임과 보조 화면을 맞바꿉니다.
 Stats	통계
+Steadiest	가장 안정적
+Steady	안정적
+Step %1$d	%1$d단계
 Step %1$d of %2$d	%2$d단계 중 %1$d단계
+Steps	단계
+Stick presses	스틱 클릭
+Sticks	스틱
 Stop	중지
+Stop all	모두 중지
+Stop building %1$s? You can resume from this point later.	%1$s 빌드를 중지할까요? 나중에 여기서 이어서 진행할 수 있습니다.
+Stop the build queue?	대기열을 중지할까요?
+Stop the build?	빌드를 중지할까요?
 Stop the game	게임 종료
 Stop the game?	게임을 종료할까요?
 Stopped	중지됨
 Stopped by you	직접 중지함
+Stopped by you. What it made so far is kept.	빌드를 직접 중지했습니다. 진행 상황은 유지됩니다.
+Stopped: a game file is damaged	게임 파일 손상으로 중지됨
+Stopped: a game file is gone	게임 파일 누락으로 중지됨
+Stopped: it made no progress	진행이 없어 중지됨
+Stopped: it needs another game version	다른 게임 버전이 필요해 중지됨
+Stopped: its shaders need the DLC	셰이더에 DLC가 필요해 중지됨
+Stopped: not enough space	저장 공간 부족으로 중지됨
+Stopped: the game files cannot be used	게임 파일을 사용할 수 없어 중지됨
 Stopped: untested game version	빌드 중지: 테스트하지 않은 게임 버전
 Storage	저장소
 Stretch	늘이기
+Stretch to screen	화면에 맞게 늘리기
+Strong	강함
+Stutters this session: %1$d	이번 끊김 %1$d회
+Stutters: %1$d	끊김 %1$d회
 Style	스타일
 Supported	지원됨
 Supported, slower first build	지원됨, 첫 빌드에 시간이 더 걸림
 Swap screens	화면 맞바꾸기
+Swipe	스와이프
 Switch 2 Edition	Switch 2 에디션
+Switch to Docked	독 모드로 전환
+Switching to or from Game owned applies on the next start.	게임 자체 FPS 제어 전환은 다음 실행부터 적용됩니다.
 System	시스템
 System driver	시스템 드라이버
 System: a TV or monitor shows what Android sends it. Tap to start games on the TV instead.	Android가 외부 화면을 제어합니다. 탭하면 TV에서 게임을 시작합니다.
 System: follows Android's animation setting. Tap for reduced motion (fades and progress only).	Android 설정을 따릅니다. 탭하면 페이드 및 진행 애니메이션만 사용합니다.
 System: follows Android's touch feedback setting. Tap to turn the app's own haptics off.	Android 터치 반응 설정을 따릅니다. 탭하면 앱 진동을 끕니다.
+THIS SESSION	이번 플레이
 TV and monitors	TV 및 모니터
 Table	표
+Tap a Switch button, then press the controller button for it.	Switch 버튼을 누른 뒤 대응하는 컨트롤러 버튼을 누르세요.
+Tap the arrow or hold %1$s together to finish testing.	화살표를 누르거나 %1$s을(를) 함께 길게 눌러 종료하세요.
 Tap to continue  (A or Start on a gamepad)	화면을 탭하거나 컨트롤러의 A 또는 Start를 눌러 계속
+Target frame rate	목표 FPS
+Target time left: %1$d min	목표까지 %1$d분
+Target: %1$s fps. Actual: %2$s fps at full game speed.	목표 %1$s FPS, 정상 속도에서 실제 %2$s FPS입니다.
 Temporal sharpness	시간축 선명도
+Test every button	모든 버튼 테스트
 Tested builds	테스트한 빌드
 Tested versions: %1$s	테스트한 버전: %1$s
 Tester settings	테스트 설정
@@ -792,6 +1251,12 @@ Texture data in compressed RAM	압축 RAM에 텍스처 저장
 Textures look slightly softer. Not measured on every game.	텍스처가 조금 흐려집니다. 모든 게임에서 효과를 측정한 것은 아닙니다.
 Textures look softer with more levels.	단계를 늘릴수록 텍스처가 흐려집니다.
 Thai	태국어
+That is the left stick. Move the right one.	오른쪽 스틱을 움직이세요.
+That is the right stick. Move the left one.	왼쪽 스틱을 움직이세요.
+That one is already set. Press another, or Skip.	이미 설정했습니다. 다른 버튼을 누르거나 건너뛰세요.
+The 3D scene as a scale of the window's upscaler output, before the upscaler takes it to the window: lower is faster and softer. Menus and text stay sharp. Made from your game files when the game is prepared; applies at the next start. A DM_ROMFS_OVERLAY line in env.txt wins.	확대 전 3D 비율을 낮추면 더 빠르고 화면이 부드러워집니다. 메뉴와 글자는 선명합니다. 준비할 때 생성되고 다음 실행부터 적용됩니다. env.txt의 DM_ROMFS_OVERLAY가 우선합니다.
+The 3D scene as a share of the picture, set through the game's own settings: higher is sharper and slower, menus and text stay sharp. Sizes are the most the game draws; under load its dynamic resolution lowers them. Applies at the next start. A DM_GAME_ARGS_ADD line in env.txt wins.	3D 비율을 높이면 선명도와 부하가 증가합니다. 메뉴와 글자는 선명하게 유지됩니다. 표시값은 최대이며 부하에 따라 낮아집니다. 다음 시작 시 env.txt의 DM_GAME_ARGS_ADD가 우선합니다.
+The Games folder could not be made. Add a folder instead.	Games 폴더를 만들 수 없습니다. 기존 폴더를 추가하세요.
 The Legend of Zelda: Tears of the Kingdom	젤다의 전설 티어스 오브 더 킹덤
 The Vulkan driver games run on: the phone's own, or one you installed. A game can have its own.	시스템 또는 설치한 Vulkan 드라이버를 게임별로 선택할 수 있습니다.
 The app needs All files access to read the games in these folders	게임을 읽으려면 모든 파일 접근 권한이 필요합니다.
@@ -801,23 +1266,36 @@ The app's touch feedback. System follows Android's setting, Off turns the app's 
 The app, credits and licenses	앱, 제작진 및 라이선스
 The app, its games, credits, licenses and Peanuts cracked	앱, 게임, 제작진, 라이선스 및 깐 땅콩 수
 The app, the games in it and the people who made it.	앱, 지원 게임 및 개발자 정보입니다.
+The backup did not finish. The save was only read, never changed.	백업을 완료하지 못했습니다. 원본 저장 데이터는 변경되지 않았습니다.
 The battery is low. The next build starts when the phone charges.	배터리가 부족합니다. 충전을 시작하면 다음 빌드가 시작됩니다.
+The bottom one	아래쪽 버튼
+The build goes on if you leave the app.	앱을 떠나도 빌드가 계속됩니다.
 The build queue has finished	빌드 대기열 완료
-The build queue is paused	빌드 대기열 일시 정지됨
+The build queue is paused	빌드 대기열 일시 중지됨
 The build queue was stopped	빌드 대기열 중지됨
 The build stopped.	빌드가 중지되었습니다.
+The build stopped. Builds says why and what helps.	빌드가 중지되었습니다. 빌드 목록에서 원인과 해결 방법을 확인하세요.
+The button labelled A	A 표시 버튼
 The clock a game sees from its next start.	다음 실행부터 게임에 적용할 시각입니다.
 The companion beside the game, a TV, rotation, keeping the screen on	게임 옆 보조 화면, TV, 회전 및 화면 켜짐 유지
+The companion did not install	보조 화면 확장 설치 실패
 The companion's screen follows the main screen's brightness	보조 화면의 밝기를 주 화면과 동기화
 The console's users, each with saves of their own, and the one games start with.	시작 사용자를 선택합니다. 사용자별로 저장 데이터가 분리됩니다.
+The controller went away	컨트롤러 연결 끊김
 The controller, or the phone without one	컨트롤러가 없으면 휴대전화 진동 사용
+The dot is your stick right now. Let go of it: the yellow circle should just hold the dot. A bigger circle stops drift, a smaller one reacts sooner. Range: a stick that never reaches its edge gets full tilt sooner with less.	놓았을 때 노란 원이 점을 딱 감싸야 합니다. 원을 키우면 쏠림이 줄고 줄이면 더 빨리 반응합니다. 끝까지 닿지 않으면 범위를 줄이세요.
+The dual-screen companion is deleted from this device. The catalog can install it again.	기기에서 제거됩니다. 목록에서 다시 설치할 수 있습니다.
 The folder where your frontend, such as ES-DE or Cocoon, keeps the covers and pictures it scraped. Each game takes its cover and banner from there, and Game options › Pictures can still choose others. The app only reads the folder.	프런트엔드의 표지와 배너를 읽기 전용으로 가져옵니다. 게임별로 변경할 수 있습니다.
+The game ends; unsaved progress is lost. The log stays for Share log.	저장하지 않은 진행 상황은 사라집니다. 로그는 계속 공유할 수 있습니다.
 The game is not ready.	게임이 아직 준비되지 않았습니다.
 The game is ready to play.	게임이 준비되었습니다.
+The game kept saving while it was copied. Try again in a moment.	백업 중에 게임이 데이터를 저장했습니다. 잠시 후 다시 시도하세요.
 The game may not start, may crash or display incorrectly. The first build scans every shader and may take longer. Your game files and saves will not change.	게임이 시작되지 않거나 갑자기 종료되거나 화면이 제대로 표시되지 않을 수 있습니다. 첫 빌드에서는 모든 셰이더를 검사하므로 시간이 더 걸릴 수 있습니다. 게임 파일과 저장 데이터는 변경되지 않습니다.
+The game runs on behind this panel; every change applies now and is kept, except those marked for the next start.	게임은 계속 실행됩니다. 다음 실행으로 표시된 항목 외에는 바로 적용하고 저장합니다.
 The game stopped	게임이 중지되었습니다
 The game stopped while starting	게임이 시작 중에 중지되었습니다
 The game will follow global settings. Extra environment lines are kept.	전역 설정을 따릅니다. 추가 환경 변수는 유지됩니다.
+The game will start from the beginning.	게임이 처음부터 시작됩니다.
 The game's build is up to date, nothing to do	게임 빌드가 최신 상태입니다
 The game's files, its pack, its folders and its shortcut.	게임 파일, 패키지, 폴더 및 바로가기입니다.
 The game's own	게임 기본값
@@ -826,15 +1304,31 @@ The game's own switches and its language. Most apply from the next start.	게임
 The game's profile decides	게임 프로필에 따라 결정
 The game's saves: back one up, bring one back, or give it to another user.	저장 데이터를 백업하거나 복원하고 다른 사용자에게 복사합니다.
 The highest frame rate games run at. A lower cap saves battery and keeps the device cooler.	최대 프레임 속도를 낮추면 배터리 사용량과 발열이 줄어듭니다.
+The in-game panel changes the frame rate cap, Hold 60 fps, Full game speed and frame generation while the game runs.	게임 내 패널에서 FPS 제한, 60 FPS 유지, 최대 속도와 프레임 생성을 조정할 수 있습니다.
+The in-game panel changes the upscaler and the window while the game runs; the rest applies at the next start.	게임 내 패널에서 업스케일러와 창을 즉시 조정할 수 있습니다. 나머지는 다음 실행부터 적용됩니다.
+The larger sizes run the game as on a docked console.	높은 해상도는 독 모드를 사용합니다.
+The last build stopped	이전 빌드 중단
+The last build was stopped	이전 빌드가 중지되었습니다
 The menus' soft open sound when a pop-up comes. Only while Sounds is on.	소리가 켜진 경우 알림음을 재생합니다.
+The mod and its files will be deleted. Game files and saves will stay intact.	모드와 관련 파일을 삭제합니다. 게임과 저장 데이터는 유지됩니다.
+The new order applies from the game's next start.	새 순서는 다음 실행부터 적용됩니다.
+The newest found	발견된 최신 버전
 The newest log	최신 로그
+The one that lights up. Any letter is fine.	글자와 관계없이 켜진 버튼을 누르세요.
+The other one connected shares these settings.	다른 컨트롤러도 이 설정을 사용합니다.
+The others connected share these settings.	다른 컨트롤러도 이 설정을 사용합니다.
 The phone is hot. The next build starts when it has cooled down.	기기가 뜨겁습니다. 온도가 내려가면 다음 빌드가 시작됩니다.
 The phone's clock	기기 시간
 The phone's own driver.	기기 기본 드라이버입니다.
 The prod.keys of your own console. The app opens NSP and XCI files with them; they never leave this device.	이 기기에서 본체의 prod.keys를 사용해 NSP 및 XCI 파일을 엽니다.
 The quick menu's Cheats and Mods tabs: the game's cheats and mods while it runs, each tab when the game has some. A game's own Mods & Cheats page can hide them for that game.	사용 가능한 치트와 모드 탭을 빠른 메뉴에 표시합니다. 게임별로 숨길 수 있습니다.
+The report could not be written. Try again in a moment.	보고서를 저장하지 못했습니다. 잠시 후 다시 시도하세요.
+The right one, like a Switch	오른쪽 버튼(Switch와 동일)
 The same look on a game's companion screen	보조 화면에 같은 효과 적용
+The save could not be backed up. It was only read, never changed.	백업하지 못했습니다. 원본은 변경되지 않았습니다.
 The second screen's page made for this game, and what that screen shows while it runs.	이 게임용 보조 화면과 플레이 중 표시할 내용을 설정합니다.
+The settings you changed for this game that have a recommendation for this phone take it again. Your other settings stay.	이 게임에서 기기 추천값이 있는 설정만 추천값으로 복원합니다.
+The shared device save will not change.	기기 공용 저장 데이터는 유지됩니다.
 The size games with a choice of their own draw at.	지원 게임의 렌더링 해상도를 설정합니다.
 The size of a pop-up's text, and with it the pop-up.	알림과 글자 크기를 조정합니다.
 The size of the game's 3D scene inside its window. Menus and text stay sharp. From the next start.	창 안의 3D 장면 해상도를 조절합니다. 메뉴와 텍스트는 선명하게 유지되며 다음 시작 시 적용됩니다.
@@ -843,26 +1337,46 @@ The time you played every game in this app, counted only while a game runs. Each
 The touch controls over the game: their layout, when they show, their size and opacity, and vibration.	터치 컨트롤의 배치, 표시 조건, 크기, 불투명도와 진동을 설정합니다.
 Theme	테마
 Then the firmware, then Build	펌웨어를 추가한 후 빌드하세요
+These apply at the next start.	다음 실행부터 적용됩니다.
 These games are built, so they play and rebuild without their original dump. Keep the original if you will add a later game update: an update can only be applied to the original.	사본으로 플레이와 재빌드가 가능합니다. 나중에 게임을 업데이트하려면 원본을 보관하세요.
+They stay on this device. Nothing is uploaded.	기기에 보관되며 업로드되지 않습니다.
 This GPU has no mesh shading. %1$d%% of draws were skipped. Some models are missing. Changing drivers may not help.	GPU가 메시 셰이딩을 지원하지 않아 그리기 작업의 %1$d%%를 건너뛰었습니다. 일부 모델이 누락되며 드라이버를 바꿔도 해결되지 않을 수 있습니다.
 This app version does not include this game. Install an app version that includes it.	현재 앱 버전은 이 게임을 지원하지 않습니다. 지원하는 버전을 설치하세요.
+This build has no frame rate cap.	이 빌드에는 FPS 제한이 없습니다.
+This controller cannot rumble.	진동을 지원하지 않습니다.
+This device	이 기기
+This device has no browser.	기기에 브라우저가 없습니다.
+This driver targets %1$s. Your GPU is %2$s. Games may fail to start. You can switch back to the system driver.	이 드라이버는 %1$s용이고 현재 GPU는 %2$s입니다. 게임이 시작되지 않을 수 있습니다. 시스템 드라이버로 돌아갈 수 있습니다.
 This folder is not there now (an SD card that is out, say). Its games come back when it is.	폴더에 접근할 수 없습니다. 저장 장치를 다시 연결하면 게임이 표시됩니다.
 This game	현재 게임
+This game changes its frame rate only at its next start, so there is nothing to move now.	다음 실행 시에만 프레임 속도가 변경됩니다.
+This game has a Button mapping of its own. Here you change the controller's buttons for every game; in this game they go over the game's.	여기서 설정한 버튼은 모든 게임에 적용되며 게임별 매핑보다 우선합니다.
 This game has no save yet.	이 게임에는 아직 저장 데이터가 없습니다.
+This game picks its own frame rate.	게임이 프레임 속도를 결정합니다.
+This game runs only at its own frame rate, so there is nothing to move.	이 게임의 프레임 속도는 고정입니다.
 This game stops at startup with Android's fonts. Add your firmware first (Settings › Console › Firmware), then play.	Android 글꼴을 사용하면 시작 중에 게임이 멈춥니다. 설정 › 본체 › 펌웨어에서 펌웨어를 먼저 추가하세요.
 This game version is untested.	테스트하지 않은 게임 버전입니다.
 This game's newest run or build	이 게임의 최근 실행 또는 빌드 로그
+This game: use the global layout on this screen.	이 게임: 현재 화면에서 전체 레이아웃을 사용합니다.
 This goes on without the check that stopped it. The game may not start, may crash, or may draw parts wrongly or not at all. It has not been tested this way. Your game files and saves are not changed.	계속하면 실패한 검사를 건너뜁니다. 이 방식으로는 테스트하지 않았습니다. 게임이 시작되지 않거나 갑자기 종료될 수 있으며, 화면 일부가 잘못 표시되거나 보이지 않을 수 있습니다. 게임 파일과 저장 데이터는 변경되지 않습니다.
+This save belongs to %1$s.	%1$s의 저장 데이터입니다.
+This source has no driver zips in its releases.	이 출처에는 드라이버 ZIP이 없습니다.
 This step finishes automatically.	이 단계는 자동으로 완료됩니다.
+This version of the app has no frame rate cap.	현재 버전은 FPS 제한을 지원하지 않습니다.
 Throttle dot (green / yellow / red)	성능 제한 표시(초록 / 노랑 / 빨강)
+Time	시간
 Time of day	현재 시각
 Title ID	타이틀 ID
+Today	오늘
 Too high a limit lets Android kill the game.	한도가 너무 높으면 Android에서 게임을 종료할 수 있습니다.
 Top	위
+Top button	위쪽 버튼
 Top center	상단 중앙
 Touch	터치
+Try	테스트
 Try again	다시 시도
 Try anyway	그래도 시도
+Try anyway?	그래도 시도할까요?
 Try this if generated frames look bad when the game runs slowly (raise it); 0 always generates.	낮은 FPS에서 생성된 프레임이 깨지면 값을 높이세요. 0이면 항상 생성합니다.
 Try this if textures reload and stutter although the phone has free memory (Off gives the older behaviour).	메모리가 충분한데도 텍스처를 다시 불러오며 끊기면 이 옵션을 꺼서 이전 방식으로 되돌리세요.
 Try this if the game is killed for memory (lower it) or textures keep reloading (raise it).	메모리 부족으로 게임이 종료되면 한도를 낮추고 텍스처를 계속 다시 불러오면 높이세요.
@@ -874,14 +1388,27 @@ Turn ADB control on?	ADB 제어를 켤까요?
 Turn off	끄기
 Turn on	켜기
 Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it, while amiibo is on, and keeps it on this device. Off, the app downloads nothing for amiibo and shows its own card.	표시할 때 GitHub의 AmiiboAPI에서 그림을 받아 저장합니다. 끄면 로컬 카드만 표시합니다.
+Turnip builds and Qualcomm's own drivers, most of them for Adreno 8xx.	주로 Adreno 8xx용 Turnip 및 Qualcomm 순정 드라이버입니다.
+Turnip builds for Adreno, including an edition tuned for Snapdragon 8 Gen 2.	Snapdragon 8 Gen 2 최적화판을 포함한 Adreno용 Turnip입니다.
+Turnip builds, and Qualcomm's own drivers taken from other devices.	Turnip 및 다른 기기의 Qualcomm 순정 드라이버입니다.
+Turnip built from Mesa every two weeks, with builds for some phones' quirks.	격주로 빌드하는 Mesa Turnip이며 기기별 버전도 있습니다.
+Turnip test builds aimed at Adreno 8xx. Its author calls them unstable.	제작자가 불안정하다고 표시한 Adreno 8xx용 Turnip 시험판입니다.
+Turnip, the open Mesa driver, in one build for Adreno 6xx, 7xx and 8xx.	Adreno 6xx, 7xx, 8xx용 Mesa Turnip입니다.
 Two menus	메뉴 두 개
+Unavailable for this game	이 게임에서 지원하지 않음
+Undo	실행 취소
 Unknown	알 수 없음
+Unknown until the first run	첫 실행 후 확인 가능
 Unpacking	압축 해제 중
 Unsaved progress is lost. The log stays for Share log.	저장하지 않은 진행 상황은 사라집니다. 로그는 나중에 공유할 수 있습니다.
 Untested	테스트하지 않음
 Untested game version	테스트되지 않은 게임 버전
 Untested game version, building it anyway	테스트하지 않은 게임 버전 빌드 중
+Untested on this game: it may look wrong or not start; pick Fit to go back.	미검증 상태입니다. 표시 또는 시작 문제가 있으면 맞춤으로 돌아가세요.
 Untested: it may not start or may crash. Play asks first.	테스트하지 않은 버전입니다. 게임이 시작되지 않거나 갑자기 종료될 수 있습니다. 실행 전에 확인 메시지가 표시됩니다.
+Unverified	미확인
+Up next	다음 작업
+Up to date	최신 버전
 Up to four	최대 4개
 Update	업데이트
 Update %1$s	업데이트 %1$s
@@ -896,27 +1423,42 @@ Use Download	다운로드 폴더 사용
 Use fast cores	고성능 코어 사용
 Use recommended	권장 설정 사용
 Use the Games folder	Games 폴더 사용
+Used as it is	그대로 사용
 Used by games and companions. Missing characters in Android's fonts can prevent a game from starting.	게임과 보조 기능에서 사용합니다. Android 글꼴에 필요한 문자가 없으면 게임이 시작되지 않을 수 있습니다.
 Users	사용자
 Users, Miis and amiibo	사용자, Mii 및 amiibo
 Version	버전
+Versions	버전
+Versions…	버전…
 Vibrate on each step	이동할 때마다 진동
 View	보기
+Waiting	대기 중
 Waiting for another game's build to finish	다른 게임의 빌드가 끝나기를 기다리는 중
 Waiting for file access	파일 접근 권한 대기 중
+Waiting for file access: allow All files access for the app, and the firmware is read.	모든 파일 접근을 허용하면 펌웨어를 읽습니다.
+Waiting for the charger	충전기 연결 대기 중
+Waiting for the night	야간 빌드 시간 대기 중
 Waiting to build	빌드 대기 중
+Waiting: a game is running	게임 종료 대기 중
+Waiting: the battery is low	배터리 부족으로 대기 중
+Waiting: the phone is hot	기기 온도가 내려가길 기다리는 중
+Weak	약함
 Website	웹사이트
 Welcome	환영합니다
+What Peanuts keeps for this controller	저장된 설정
 What a connected TV or monitor shows. System leaves it to Android and the device, as for any app. Play on the TV starts a game full screen there, and the screen it left goes black.	Android에 맡기거나 기기 화면을 검게 하고 TV에서 전체 화면으로 플레이합니다.
 What each screen shows, where the companion goes, and when the screen stays on.	각 화면의 내용, 보조 화면 위치 및 화면 켜짐 유지 조건을 설정합니다.
 What games find on a console of their own: its keys, its firmware and its clock.	가상 본체의 키, 펌웨어 및 시계를 설정합니다.
+What helps	해결 방법
 What is in the folder?	폴더에 무엇이 있나요?
 What is new in %1$s	%1$s 버전의 새로운 기능
 What the game's GPU timestamps measure. Per segment lets its dynamic resolution see the real GPU time.	GPU 시간 측정 방법입니다. 구간별 측정 시 실제 GPU 처리 시간에 맞춰 해상도를 조절합니다.
 What the game's GPU timestamps measure: per segment lets its dynamic resolution see the real GPU time	구간별로 측정하면 실제 GPU 처리 시간에 따라 동적 해상도를 조정할 수 있습니다
 What the second screen shows while you play a game that has no companion: Android's own screen, the game's live stats, or its cover. The stats page's gear picks what it shows and its OLED guards.	보조 페이지가 없으면 Android, 통계 또는 표지를 표시합니다. 톱니바퀴로 통계와 OLED 보호를 설정합니다.
 What's new	새로운 기능
+When two mods that are on have the same file, the one higher in the list wins.	같은 파일이 있으면 목록 위쪽의 모드가 우선합니다.
 When you come back to the game from another app, it waits paused until a tap.	다른 앱에서 돌아오면 화면을 탭할 때까지 게임이 일시 정지됩니다.
+Where and how	위치와 방식
 Where are your games?	게임이 어디에 있나요?
 Where every game's save goes, for a sync app such as Syncthing	Syncthing 등으로 동기화할 저장 데이터 폴더
 Where new builds are written, on the phone or on an SD card. The first folder is the default, and a game page can pick another.	기기 또는 SD 카드에 빌드를 저장합니다. 첫 폴더가 기본이며 게임별로 변경할 수 있습니다.
@@ -934,14 +1476,23 @@ Window and 3D picture together; lower is faster and softer. In a running game th
 With bottom stats	하단 통계 표시 시
 Working	처리 중
 Wrong version	버전 불일치
+Xbox layout	Xbox 배열
+Xbox: A at the bottom	Xbox: 아래쪽 A
 Yes	예
+Yesterday	어제
+You can keep playing without updating. Rebuilding shaders with the new translator may take a long time. Keep the device charging.	업데이트 없이 플레이할 수 있습니다. 셰이더 재생성에 시간이 걸릴 수 있으니 충전을 유지하세요.
 Your amiibo and every one this game uses: what each does here, the game's data on it, and Import.	보유한 amiibo와 호환되는 amiibo의 기능, 게임 데이터 및 가져오기입니다.
+Your choice applies to games using the app default.	앱 기본 드라이버를 사용하는 게임에 적용됩니다.
+Your choice applies to this game on its next start.	이 게임의 다음 실행부터 적용됩니다.
 Your console's firmware, from a folder or a .zip. The app takes its fonts and Mii parts from it. Use the same version as your keys.	폴더나 ZIP의 펌웨어에서 글꼴과 Mii 부품을 가져옵니다. 키와 버전을 맞추세요.
 Your console's prod.keys. The app needs them to read inside NSP and XCI files and to build a game. They stay inside the app.	NSP와 XCI를 읽고 게임을 빌드하는 데 필요한 prod.keys를 앱에 보관합니다.
+Your game files and saves do not change.	게임 파일과 저장 데이터는 변경되지 않습니다.
 Your games	내 게임
 Your games are ready to play	모든 게임 준비 완료
 Your games are set up	게임 설정 완료
+Your games show on Home now. Anything here can be changed later in Settings.	홈에 게임이 표시됩니다. 나중에 설정에서 변경할 수 있습니다.
 Your own Switch games, built for this device. Four short steps: file access, your keys, your firmware, your games.	이 기기에서 Switch 게임을 실행하려면 파일 접근, 키, 펌웨어, 게임을 차례로 설정하세요.
+Your own values stay: change any setting below.	현재 값을 유지합니다. 아래에서 변경할 수 있습니다.
 Your play time, the newest log for a bug report, and the game's details.	플레이 시간, 오류 보고용 최신 로그 및 게임 정보입니다.
 Zip file	ZIP 파일
 [PEANUTS] `=<r>` or `=<l>,<r>` (Android, default 0) radial anti-deadzone applied past `DM_PAD_DEADZONE`, mapping `(m - dz) / (1 - dz)` into `[anti_dz, 1]` (`input_map.c`)	DM_PAD_DEADZONE 밖에서 출력을 지정한 최솟값부터 1까지로 조정합니다. 공통값 하나 또는 왼쪽,오른쪽 순으로 입력하세요. 기본값은 0입니다.
@@ -955,7 +1506,11 @@ Zip file	ZIP 파일
 amiibo pictures	amiibo 이미지
 buttons as in Settings	기본 버튼 설정
 in progress	진행 중
+motion no	모션 미지원
+motion yes	모션 지원
+no buttons moved	변경 없음
 not a console language, so English (US)	지원하지 않는 언어라 영어(미국) 사용
+nothing	미할당
 own buttons	사용자 지정 버튼
 prod.keys added	prod.keys 추가됨
 prod.keys is in the app (%1$d bytes)	prod.keys 가져옴(%1$d바이트)

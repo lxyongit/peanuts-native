@@ -1,21 +1,36 @@
+%1$d min	%1$d min
+%1$d min ago	Hace %1$d min
 %1$d switch on	%1$d opción activada
 %1$d switches on	%1$d opciones activadas
 %1$s (from Settings)	%1$s (ajustes generales)
 %1$s is ready to play	%1$s listo para jugar
 %1$s peanut cracked	%1$s cacahuete abierto
 %1$s peanuts cracked	%1$s cacahuetes abiertos
+%1$s to 100%% of the window	Del %1$s al 100%% de la ventana
+%1$s will be recognized next time for any player.	%1$s se reconocerá para cualquier jugador.
++ and −	+ y −
 1 level	1 nivel
+16:9 (as shipped)	16:9 (original)
 2 levels	2 niveles
 3 levels	3 niveles
 3 seconds	3 segundos
 3D scene	Escena 3D
+60 fps plays the game with its speed fixed for 60 fps. Your pick applies at the next start.	A 60 FPS la velocidad se fija para esa tasa. Se aplica al reiniciar.
+A .dsmod.zip on this device. No internet needed.	Instala un .dsmod.zip local sin conexión
+A .nup made from your game files: Build and Rebuild use it as it is. Import again makes it anew.	Se usa el .nup existente para compilar. Reimportar crea otra copia.
+A .zip (from Back up saves, or a zipped save folder)	ZIP de una copia o carpeta de partida
 A .zip file	Un archivo ZIP
+A .zip file (made by Export pack…)	ZIP creado al exportar el paquete
 A .zip or a pack folder	Un ZIP o carpeta del paquete
 A .zip or a save folder	Archivo ZIP o carpeta de partidas
+A backup will be made and checked first. You can restore it later. Existing backups will be kept.	Primero se crea y comprueba una copia que podrás restaurar. Se conservan las copias anteriores.
 A build with mods is running. The next build starts when it has finished.	Hay una compilación con mods en curso. La siguiente comenzará al terminar.
 A builder on a computer connected over adb can show on Home what it does for this device and the games it can bring. On, the app leaves what the computer writes unread until you turn it off again. Commands over adb still work.	Oculta el estado enviado por el PC. Los comandos ADB siguen activos.
 A button of your own that opens the quick menu in a game at once. Home (on the AYN Thor: Back) still opens the game menu, and held the quick menu.	Asigna un botón al menú rápido. Inicio (Atrás en AYN Thor) conserva ambas acciones.
+A button the drawing does not have	Botón no representado
+A custom driver may improve performance or graphics in some games and cause problems in others.	Un controlador personalizado puede mejorar algunos juegos y causar problemas en otros.
 A driver zip with its meta.json, from anywhere on the phone.	Selecciona un ZIP del controlador con meta.json desde el dispositivo.
+A dump folder: the build uses it as it is.	Se usa directamente la carpeta de volcado.
 A folder	Una carpeta
 A folder for frontends such as Cocoon. Each game ready to play gets a small file here, named after the game, that starts it. The app keeps the files current and changes only its own. Open it to turn it off.	Crea accesos para el frontend de los juegos listos. Solo cambia sus propios archivos.
 A folder the app looks in for your games: NSP, NSZ, XCI and XCZ files, .nup files and dump folders. Everything inside shows on Home. Open it to remove it from the list; its files stay where they are.	Muestra en Inicio los juegos de esta carpeta. Quitarla no borra archivos.
@@ -25,26 +40,40 @@ A game is running. The next build starts when you close it.	Hay un juego en ejec
 A game starts and plays without technical details: a peanut and the game's cover instead of log lines, and no notices about graphics work over the game. The parts show under it while it is on. The logs keep every detail.	Muestra la portada y oculta avisos gráficos. Los registros completos se conservan.
 A game's build kit holds its shader list and fixes. The app downloads it from its releases on GitHub to build the game, and keeps it. Ready ahead, a build starts at once and works without internet. Allow unsigned build kits, off unless you turn it on, also takes kit files no release names, each only after you say yes to it; the project has not checked them.	Guarda shaders y correcciones de GitHub para compilar sin conexión. Los kits sin firma no están revisados, vienen desactivados y requieren confirmación individual.
 A game's name	Nombre del juego
+A is at the bottom or on the right. Press the one that says A.	Pulsa A, abajo o a la derecha.
+A mod is being deleted. Add this one when the delete is done.	Espera a que se elimine el mod.
 A mod kit converts a whole mod, such as CTGP Deluxe, for your version of the game. The app brings mod kits. With downloads on, it looks for newer ones in its releases on GitHub, and an installed mod changes only when you update it in the game's Mods & Cheats.	Convierte mods para tu versión. Busca kits en GitHub si permites descargas. Los mods instalados se actualizan manualmente.
 A new build starts only while the phone charges	Iniciar compilaciones solo al cargar
 A new build starts only while the phone charges. A build that runs goes on when the phone is unplugged; the next one waits for the charger.	Inicia compilaciones solo durante la carga. Desenchufar no interrumpe la actual.
+A pack folder (with pack.tsv and shaders/)	Carpeta con pack.tsv y shaders/
 A row's name, a word of what it does or its value. Advanced's switches are found too.	Busca por nombre, función o valor. También se incluyen las opciones avanzadas.
+A save folder	Carpeta de partida
 A short pop-in, not a stutter	Los objetos tardan un instante en aparecer para evitar tirones
+A to change it, then press the button you want.	Pulsa A y luego el botón deseado.
+A to change it, then press the button you want. The button it replaces takes the old one.	Pulsa A y luego el botón deseado para intercambiarlos.
 ADB control (debug)	Control ADB (depuración)
+AVERAGE	MEDIA
 About	Acerca de
+About %1$d min left	Quedan unos %1$d min
 Add	Añadir
+Add a DLC folder	Añadir carpeta de DLC
+Add a button	Añadir botón
 Add a driver	Añadir controlador
+Add a file…	Añadir archivo…
 Add a folder	Añadir carpeta
 Add a game folder first in Settings › Library	Añade una carpeta en Ajustes › Biblioteca
 Add another	Añadir otra
 Add another update and DLC folder	Añadir otra carpeta de actualizaciones y DLC
+Add every folder you keep games in: the phone, an SD card, both. Open a folder's chip to remove it; its files stay.	Añade carpetas del dispositivo o la SD. Toca una para quitarla sin borrar los archivos.
 Add folder	Añadir carpeta
 Add keys	Añadir claves
 Add to home screen	Añadir a inicio
 Add to queue	Añadir a la cola
 Add your firmware	Añade tu firmware
 Add your keys	Añade tus claves
+Add your keys first: the firmware is read with them	Añade las claves para leer el firmware.
 Added	Añadido
+Added by you	Añadido manualmente
 Adds a folder with games, with updates and DLC, for builds, for your saves, with your frontend's pictures, or for a frontend: it asks what is in it, then opens the folder picker. Add several in a row, on the phone and on an SD card.	Elige el uso y añade una o varias carpetas del dispositivo o la SD.
 Adds frames between the game's own	Inserta fotogramas entre los originales
 Advanced	Avanzado
@@ -56,17 +85,28 @@ Advanced: window and 3D scene apart	Avanzado, ventana y escena 3D por separado
 All	Todos
 All %1$d in Advanced	Ver las %1$d opciones avanzadas
 All games	Todos los juegos
+All games: reset this screen’s global layout and picture position. Individual layouts are kept.	Todos: restablecer el diseño y posición globales de esta pantalla. Se conservan los diseños individuales.
 All grass and foliage	Toda la vegetación
 All set	Todo listo
+All set. Try it.	Listo. Pruébalo.
+All the way, then let go.	Hasta el tope y suelta.
+Allow	Permitir
 Allow access	Permitir acceso
+Allow alarms	Permitir alarmas
 Allow file access	Permitir acceso a archivos
 Allow file access first	Primero permite el acceso a archivos
 Allow file access: the firmware is read then	Permite el acceso a archivos para leer el firmware
 Allowed	Permitido
 Already built	Ya compilado
 Also offer a new version on its first day, before it is a full release	Ofrecer versiones nuevas desde el primer día, antes del lanzamiento estable
+Also on the bottom screen (the companion)	Aplicar también a la pantalla inferior
+An NSP or XCI file is locked with your console's keys. The app reads it with them on this device and never sends them anywhere.	Las claves de la consola permiten leer NSP y XCI en este dispositivo. No se envían.
+An NSP or XCI: the build imports it into one .nup file first.	Primero se importa el NSP o XCI a un archivo .nup.
+Android has no Alarms & reminders page here	Android no ofrece la página de alarmas y recordatorios
+Android lets an app read folders outside its own only with this access. The app reads the folders you add, and nothing leaves this device.	Android exige este permiso para leer otras carpetas. Su contenido se lee solo en este dispositivo.
 Android opens its page for this app: turn the switch on, then come back here.	Activa el permiso en la página que abre Android y vuelve aquí.
 Android places the threads	Android distribuye los hilos
+Another mod is being installed. Add this one when it is done.	Espera a que se instale el otro mod.
 Answers to common questions, and what to try when something fails. Opens the browser.	Abre preguntas frecuentes y soluciones en el navegador.
 Anything here can be changed later in Settings.	Puedes cambiar todo esto después en Ajustes.
 App	Aplicación
@@ -74,16 +114,27 @@ App default	Valor predeterminado
 App update	Actualizar aplicación
 Appearance and feedback	Aspecto y respuesta
 Appearance, feedback, pop-ups and the in-game panel	Aspecto, respuesta, avisos y panel del juego
+Applies at the next start (the same setting as Game settings › Game resolution).	Se aplica al reiniciar con la resolución del juego.
 Applies at the next start.	Se aplicará en el próximo inicio.
+Applies from the next frame, kept for this game (the same setting as Game settings › Upscaler).	Se aplica al siguiente fotograma y se guarda para este juego.
+Applies now: the game resizes its picture within a few frames. Kept for this game (the same setting as Game settings › Game resolution).	Se ajusta en unos fotogramas y se guarda para este juego.
 Areas	Categorías
+Arena lighting fix	Corregir iluminación de la arena
 Arrange screens	Organizar pantallas
+As a .zip, to a place you pick	Guardar como ZIP donde elijas
 As in Settings	Según ajustes generales
 As it comes	Sin descomprimir
+As labelled	Según la etiqueta
+As the others	Como los demás
+Asked again: in Handheld this game may take only one player.	El juego vuelve a preguntar. En portátil puede admitir solo un jugador.
 Aspect ratio	Relación de aspecto
 Audio	Audio
 Auto	Automático
 Automatic	Automático
 Automatic: the game follows the phone's rotation, portrait too	Giro automático, incluido el modo vertical
+Available	Disponible
+BATTERY	BATERÍA
+BETA	BETA
 Back	Atrás
 Back from the background: paused until a tap	Al volver, toca para reanudar
 Back from the background: runs at once	Se reanuda al volver
@@ -95,14 +146,28 @@ Back up, restore and import	Respaldar, restaurar e importar
 Backed up first; the game starts from the beginning	Se hará una copia antes de reiniciar el juego desde cero
 Background pipelines	Pipelines en segundo plano
 Backing up	Creando copia
+Backing up, then deleting	Creando copia antes de borrar
+Backup	Copia de seguridad
+Backup not exported	Copia no exportada
+Backups this session: %1$d	Copias de esta sesión: %1$d
 Balanced	Equilibrado
 Base	Juego base
 Base game	Juego base
 Battery	Ahorro de energía
+Battery level	Nivel de batería
+Battery target	Objetivo de batería
+Battery target sets the frame rate cap, as Performance does, and keeps it for this game. With a time to play for, Peanuts moves the cap a step down or up every 30 seconds so the battery lasts, for this session.	El límite de FPS se guarda para este juego. Si fijas una duración, se ajusta cada 30 segundos durante esta sesión para ahorrar batería.
 Battery temperature and level	Temperatura y nivel de batería
+Beta	Beta
 Beta updates	Actualizaciones beta
+Bilinear	Bilineal
+Bilinear (fastest, softest)	Bilineal (rápido y suave)
+Bloom and water flash fix	Corregir destellos de brillo y agua
+Both found	Ambas detectadas
 Both screens, the companion, a TV, rotation, keeping the screen on	Dos pantallas, complemento, TV, rotación y pantalla activa
+Both skipped	Ambas omitidas
 Bottom	Abajo
+Bottom button	Botón inferior
 Bottom screen	Pantalla inferior
 Build	Compilar
 Build all	Compilar todo
@@ -114,8 +179,14 @@ Build folder	Carpeta de compilación
 Build kits	Kits de compilación
 Build log and title ID	Registro de compilación e ID del título
 Build needed	Requiere compilación
+Build next	Compilar a continuación
 Build stopped	Compilación detenida
 Build tag	Etiqueta de compilación
+Build the game first	Compila el juego primero
+Build the game first. Its companion is installed next to the build.	Compila primero. El complemento se instala junto al juego.
+Build with it	Compilar con esta versión
+Build with mods	Compilar con mods
+Build with mods failed	Error al compilar con mods
 Build with mods finished	Compilación con mods completada
 Building	Compilando
 Building %1$s stopped	Se detuvo la compilación de %1$s
@@ -123,31 +194,43 @@ Building a game	Compilando juego
 Building games	Compilación de juegos
 Builds	Compilaciones
 Builds and plays uncompressed NSP and XCI files directly without creating a .nup copy. Saves gigabytes of storage, but the original files must stay where they are and your keys must stay in the app at every start. NSZ and XCZ files still import to .nup.	Lee NSP y XCI sin comprimir para ahorrar espacio. Conserva los originales en su sitio y las claves en la app. NSZ y XCZ se importan a .nup.
+Builds made with this mod will also be deleted.	También se eliminarán las compilaciones con este mod.
+Builds shows how far it is.	Consulta el progreso en Compilaciones.
 Builds start from 23:00 to 7:00	Las compilaciones comienzan entre las 23:00 y las 7:00
 Built	Compilado
 Busy threads off the small cores	Evita núcleos pequeños para hilos exigentes
 Button mapping	Asignación de botones
+Button mapping for every game	Asignación para todos los juegos
+Buttons	Botones
 Buttons, touch and controller	Botones, controles táctiles y mando
 Buttons, touch controls and the controller	Botones, controles táctiles y mando
 By touch: swipe in from the left edge, or the right edge for the quick menu, or Back	Desliza desde la izquierda o pulsa Atrás. Desde la derecha se abre el menú rápido
 CPU clock caps	Límites de frecuencia de CPU
+CRT (scanlines, mask, vignette)	CRT (líneas, máscara, viñeta)
 CRT filter	Filtro CRT
 CRT filter on the bottom screen	Filtro CRT en la pantalla inferior
 Can this phone run your games?	¿Puede este dispositivo ejecutar tus juegos?
 Cancel	Cancelar
 Cancel all	Cancelar todo
+Capture	Captura
 Carousel	Carrusel
+Catalog not loaded. Check the connection.	No se cargó el catálogo. Comprueba la conexión.
 Centre	Centro
 Change	Cambiar
+Change order	Cambiar orden
 Changed	Modificado
+Changed settings: %1$d. Choose Recommended to restore them.	Ajustes modificados: %1$d. Elige Recomendado para restaurarlos.
 Changelog	Historial de cambios
+Changes now, as when a Switch leaves its dock, and is kept for this game. A game may take the new picture size only at its next scene, or at its next start.	Se guarda y aplica ahora. El tamaño puede cambiar al pasar de escena o reiniciar.
 Charging	Cargando batería
 Cheat files	Archivos de trucos
 Cheats	Trucos
 Cheats and mods in the quick menu	Trucos y mods en el menú rápido
 Cheats and mods you added from this device. A cheat works at once in the game, a mod from its next start.	Trucos y mods de este dispositivo. Los trucos se aplican al instante y los mods en el próximo inicio.
+Check each release's supported GPUs.	Comprueba las GPU compatibles de cada versión.
 Check for updates	Buscar actualizaciones
 Checking	Comprobando
+Checking the catalog…	Consultando catálogo…
 Checking the game files	Comprobando archivos del juego
 Checking the saved shaders	Comprobando sombreadores guardados
 Checking your games.	Comprobando juegos.
@@ -167,8 +250,13 @@ Choose prod.keys	Elegir prod.keys
 Classic	Clásico
 Classic render passes	Pases de renderizado clásicos
 Clear	Borrar
+Clearest	Más nítido
 Clock	Reloj
 Close	Cerrar
+Code: needs a build with mods	Código: compila con mods
+Color	Color
+Colors	Colores
+Colors for all games	Colores para todos los juegos
 Compact	Compacto
 Companion	Complemento
 Companion beside the game	Complemento junto al juego
@@ -177,9 +265,16 @@ Companion, TV and rotation	Complemento, TV y rotación
 Configure in %1$s	Configurar en %1$s
 Configured options: %1$s	Opciones configuradas: %1$s
 Configured options: %1$s (testing)	Opciones configuradas: %1$s (pruebas)
+Confirm in most games	Confirmar en la mayoría de juegos
+Connect a controller by Bluetooth or USB, then press any button on it.	Conecta un mando por Bluetooth o USB y pulsa un botón.
+Connect it again to go on where you were.	Reconéctalo para continuar.
+Connected, not playing	Conectados sin asignar
+Connected: %1$d	Mandos conectados: %1$d
 Console	Consola
 Console mode	Modo de consola
 Continue	Continuar
+Controller	Mando
+Controller type	Tipo de mando
 Controller: hold − and +	En el mando, mantén pulsados − y +
 Controller: in-game panel	Mando para el panel del juego
 Controller: press Home	En el mando, pulsa Home
@@ -191,34 +286,64 @@ Copy	Copiar
 Copy details	Copiar detalles
 Copy to another user	Copiar a otro usuario
 Copying	Copiando
+Copying the firmware zip	Copiando ZIP del firmware
+Counting its files…	Contando archivos…
 Cover	Portada
 Covers	Portadas
 Covers and banners from ES-DE, Cocoon and the like	Portadas y banners de ES-DE, Cocoon y similares
 Credits	Créditos
+Cross	Cruz
 Current version: %1$s	Versión actual: %1$s
+Curved CRT	CRT curvo
+Curved CRT (as CRT, with a curved screen)	CRT curvo (pantalla curva)
 Custom	Personalizado
+Custom (as the default)	Personalizado (igual al predeterminado)
 Custom setup	Configuración personalizada
 Custom setup (window and 3D scene set apart)	Personalizado (ventana y escena 3D por separado)
+Custom. Each controller's own buttons go over it	Personalizado. Prioridad del mando
+D-pad	Cruceta
+D-pad down	Cruceta abajo
+D-pad left	Cruceta izquierda
+D-pad right	Cruceta derecha
+D-pad up	Cruceta arriba
+DLC that goes in	DLC para importar
+Dead zone	Zona muerta
+Decal blinking fix	Corregir parpadeo de calcomanías
 Default	Predeterminado
 Default (System)	Predeterminado (sistema)
+Default location	Ubicación predeterminada
+Default. Each controller's own buttons go over it	Predeterminado. Prioridad del mando
 Delete	Eliminar
 Delete %1$s (%2$s)? %3$s will still use its built copy and saves. Future game updates require this file.	¿Eliminar %1$s (%2$s)? %3$s seguirá usando su copia y sus partidas. Las futuras actualizaciones requieren este archivo.
+Delete failed	Error al eliminar
 Delete original dumps of games already built	Eliminar volcados originales de juegos ya compilados
 Delete save data	Borrar datos guardados
 Delete the original dump?	¿Eliminar el original?
+Delete this mod	Eliminar mod
+Delete this mod?	¿Eliminar este mod?
 Deletes the original dump of a game that is built already. The game keeps playing from its build. Keep the original while a later update may come: an update needs it.	Borra el original y conserva la copia jugable. Guarda el original si vas a actualizar el juego.
+Destination	Destino
 Details	Detalles
 Details copied	Detalles copiados
+Detected during setup	Detectado al configurar
 Developer	Desarrollador
 Developer view	Vista de desarrollador
 Diagnostics	Diagnóstico
+Did not load	Error al cargar
 Direct NSP/XCI	NSP/XCI directo
+Direct NSP/XCI: the game reads your original NSP/XCI files, with no .nup copy. Keep them where they are.	Lee NSP/XCI directamente sin copia .nup. No muevas los originales.
+Dismiss	Descartar
 Display	Pantalla
 Docked	En base
 Docked draws as on a TV, up to 1080p. Handheld draws as on the Switch's own screen, up to 720p, which is lighter. Unset, each game uses its own mode.	TV hasta 1080p, portátil hasta 720p con menor carga. Sin elegir se usa el modo del juego.
+Docked now.	Modo TV activado.
 Docked: the TV picture, up to 1080p	En base, imagen de TV hasta 1080p
 Don't show this again	No volver a mostrar
 Done	Listo
+Dot matrix	Matriz de puntos
+Dot matrix (a handheld LCD's dots)	Matriz de puntos (LCD portátil)
+Down	Abajo
+Drag a control to move it. Tap it for its size. Two fingers resize it.	Arrastra para mover. Toca o pellizca para cambiar el tamaño.
 Draws a test picture for a few seconds, with no game, and says whether the GPU and its driver passed.	Prueba la GPU y el controlador unos segundos sin juego.
 Draws every layer	Dibuja todas las capas
 Draws frames between the game's own, for smoother motion with a little more input delay. Needs Lossless.dll.	Interpola fotogramas para más fluidez con algo más de latencia. Requiere Lossless.dll.
@@ -241,24 +366,39 @@ Each game ready to play gets a small file here that frontends such as Cocoon lis
 Each game's own	Según el juego
 Each game's own (most: Docked)	Según el juego (normalmente en base)
 Each player and the controller on it: its button mapping, the set-up, sticks and rumble. Kept for each controller.	Asigna mandos y guarda botones, palancas y vibración por mando.
+Each player presses L and R together.	Cada jugador pulsa L y R a la vez.
+Each step, the queue and what stopped.	Pasos, cola y motivos de interrupción.
+Edit layout	Editar diseño
+Editing the layout for all games	Editando el diseño global
+Editing this game's own layout	Editando el diseño de este juego
+Empty	Vacío
 Empty or Auto writes nothing.	En blanco o en automático no se guarda ningún valor.
 English (UK)	Inglés (Reino Unido)
 English (US)	Inglés (EE. UU.)
 Enter the value after %1$s=	Introduce el valor que sigue a %1$s=
 Error	Error
+Every control on this screen goes back to its default place and size. The picture goes back to its default place.	Se restablecerán posición y tamaño de los controles y posición de la imagen.
 Every folder with NSP, NSZ, XCI, XCZ, .nup files or dump folders. Add each place you keep games.	Añade todas las carpetas con archivos NSP, NSZ, XCI, XCZ, .nup o volcados de juegos.
+Every press only lights up, also B, L and R	Los botones solo se iluminan, incluidos B, L y R
 Every row you set under Advanced goes back to Auto, for every game.	Todas las opciones avanzadas volverán al modo automático en todos los juegos.
 Every switch starts at Auto: nothing is written and the app decides. A change applies at the next start; a line in env.txt or Extra environment wins.	En modo automático la aplicación decide sin guardar un valor. Los cambios se aplican en el próximo inicio. Tienen prioridad env.txt y las variables de entorno adicionales.
 Every switch the app's host has for this game, by area, with a search. Each starts at Auto.	Explora por categoría o busca las opciones de este juego. Todas empiezan en automático.
 Every switch the app's host offers, by area, with a search. Each starts at Auto, which writes nothing.	Explora o busca las opciones del emulador por categoría. El modo automático predeterminado no guarda valores.
 Everything about playing this game over the internet: online play with Nextendo, who plays, and why it may be off.	Juego en línea con Nextendo, jugadores y motivos de desconexión.
+Everything you press lights up. Hold B to finish.	Los botones se iluminan. Mantén B para terminar.
 Experimental	Experimental
+Experimental for this game. Changing the frame rate may change game speed or cause bugs.	Experimental. Cambiar los FPS puede afectar la velocidad o causar errores.
 Export	Exportar
 Export pack	Exportar paquete
+Export the session report	Exportar informe
 Extra environment	Variables de entorno adicionales
 Extracting game code	Extrayendo código del juego
 Extras	Extras
+FSR 1 (sharp, fast)	FSR 1 (nítido y rápido)
+FSR 1 (sharp, fast; too bright on Qualcomm's driver in some games)	FSR 1 (nítido y rápido, demasiado brillante en algunos juegos con Qualcomm)
+FSR 3.1 (sharp, steady)	FSR 3.1 (nítido y estable)
 FSR sharpness	Nitidez de FSR
+Face buttons	Botones frontales
 Failed	Error
 Faster	Más rápido
 Feel	Interacción
@@ -266,7 +406,13 @@ File access	Acceso a archivos
 File access allowed	Acceso a archivos permitido
 File gone	Falta el archivo
 Files	Archivos
+Files, cheats and code mods from this device	Archivos, trucos y mods de código locales
 Fill	Rellenar
+Fill makes the game draw for this screen's shape, so nothing is stretched and there are no bars: from the next start.	Rellena según la proporción de la pantalla sin estirar ni dejar bandas. Al reiniciar.
+Fill the screen	Llenar pantalla
+Fill the screen (the game draws for this screen's shape; from the next start)	Rellenar según la pantalla al reiniciar
+Fill: not available for this game yet	Este juego no admite rellenar la pantalla
+Fill: not available for this version of the game yet	Esta versión no admite rellenar la pantalla
 Find	Buscar
 Find a game	Buscar juego
 Finding the shaders	Buscando sombreadores
@@ -277,45 +423,72 @@ Firmware	Firmware
 Firmware added	Firmware añadido
 Firmware added from %1$s	Firmware añadido desde %1$s
 Firmware and keys	Firmware y claves
+Firmware and keys should be the same version.	El firmware y las claves deben tener la misma versión.
+Firmware is needed before building.	Se requiere firmware para compilar.
 Firmware later: needed before your first build	Se necesita firmware antes de la primera compilación
 Firmware needed	Se necesita firmware
 Firmware not added	Firmware no añadido
+Firmware not added: add your prod.keys first (Keys, above). The firmware is read then; choose it again if it is not.	Añade prod.keys en Claves. Si el firmware no se lee automáticamente, vuelve a elegirlo.
 Fit	Ajustar
+Fit (keep aspect)	Ajustar (mantener proporción)
+Fit keeps the game's shape, Stretch fills the screen; below 100 % the picture is smaller, with black around it. Applies now, kept for this game.	Ajustar conserva la proporción. Estirar ocupa la pantalla. Por debajo del 100% hay bordes negros. Se guarda al instante.
+Fixed	Fijo
+Fixed docked resolution	Resolución fija en modo TV
+Floating	Flotante
 Folder	Carpeta
 Folders	Carpetas
 Folders, builds and space	Carpetas, compilaciones y espacio
+Follow the recommendation for this game or the app default.	Usa el recomendado para este juego o el predeterminado.
 For %1$s only. Enter one KEY=VALUE per line. # starts a comment. These lines override env.txt.	Solo para %1$s. Escribe una entrada KEY=VALUE por línea. # inicia un comentario. Estas entradas tienen prioridad sobre env.txt.
+For %1$s only. Restart to apply. Reset restores the global mapping.	Solo para %1$s al reiniciar. Restablecer recupera la asignación global.
+For all games	Todos los juegos
+For every controller, and the phone without one. A game can turn it off for itself.	Se aplica a todos los mandos y al móvil sin mando. Se puede desactivar por juego.
+For every game without its own mapping, from its next start.	Se aplica al reiniciar a los juegos sin asignación propia.
 For every game. A game's own settings come first.	Se aplica a todos los juegos. Los ajustes de cada juego tienen prioridad.
 For example Racing	Por ejemplo, carreras
 For testing and for adb. Leave these as they are unless you were asked to change one.	Para pruebas y ADB. No cambies estos ajustes salvo que te lo indiquen.
 For testing and troubleshooting.	Para pruebas y diagnóstico.
 For testing and troubleshooting. Each switch starts at Auto.	Para pruebas y diagnóstico. Todo empieza en automático.
 For testing. Every switch at Auto	Para pruebas. Todo en automático
+For this game only. Default follows Settings.	Solo para este juego. Por defecto usa los ajustes generales.
+For this game, at once and at its next starts. Off keeps the bottom screen black, which saves battery.	Se guarda al instante. Apagar deja la pantalla inferior en negro para ahorrar energía.
+For this game. Settings › Controls › On-screen controller sets them for every game.	Solo este juego. Para todos, ve a Ajustes › Controles › Mando en pantalla.
+Forget the job or delete its files	Olvidar tarea o borrar sus archivos
+Found	Detectado
+Four steps, about a minute. Everything can be changed later in Settings.	Cuatro pasos en un minuto. Podrás cambiarlo todo en Ajustes.
 Frame generation	Generación de fotogramas
+Frame generation (LSFG)	Generación de fotogramas (LSFG)
+Frame generation (Lossless Scaling, your own Lossless.dll)	Generación de fotogramas (Lossless Scaling, requiere tu Lossless.dll)
 Frame generation floor	FPS mínimos para generar fotogramas
 Frame rate	Fotogramas por segundo
 Frame rate and frame time	FPS y tiempo por fotograma
 Frame rate cap	Límite de FPS
 Frame time graph and 1% low	Gráfico de tiempos y 1 % bajo
+Frames per game frame	Fotogramas por fotograma del juego
 Free up space	Liberar espacio
 French	Francés
 French (Canada)	Francés (Canadá)
 From a backup; the current save is backed up first	Se respalda la partida actual antes de restaurar
 From a file	Desde un archivo
+From the controller	Desde el mando
+From this device	Desde el dispositivo
 Frontend	Interfaz externa
 Frontend folder	Carpeta del lanzador
 Frontend pictures	Imágenes del lanzador
 Full	Completo
 Full game speed	Velocidad completa
 Full game speed at low frame rates	Velocidad normal con pocos FPS
+Full size	Tamaño completo
 Full vegetation	Vegetación completa
 GPU driver	Controlador de GPU
 GPU driver, picture and speed	Controlador de GPU, imagen y velocidad
 GPU load, clock and time a frame	Carga, frecuencia y tiempo por fotograma de GPU
 GPU timing	Temporización de GPU
+GSR 2 (smooth images)	GSR 2 (imagen suave)
 Game	Juego
 Game code extracted (direct)	Código extraído (carga directa)
 Game default	Predeterminado del juego
+Game default (its own dynamic resolution)	Predeterminado del juego (resolución dinámica propia)
 Game files	Archivos del juego
 Game files imported	Archivos del juego importados
 Game files imported earlier	Archivos ya importados
@@ -335,9 +508,12 @@ Games	Juegos
 Games found	Juegos encontrados
 Games found: %1$d	Juegos encontrados: %1$d
 Games take their fonts from it, Miis their parts. The same version as your keys.	El firmware aporta fuentes y componentes de Mii. Usa la misma versión que las claves.
+Games take their fonts from your console's firmware, and Miis their parts. Without the fonts some games stop at their start.	El firmware incluye fuentes y piezas Mii. Sin las fuentes algunos juegos no se inician.
+Games that ask for players open the Players window at their start. What it decides there counts for that game.	Algunos juegos piden elegir jugadores al iniciar. La selección solo se aplica a ese juego.
 Games without a companion	Juegos sin complemento
 General	General
 German	Alemán
+Get mods	Obtener mods
 Getting the build kit	Descargando el kit de compilación
 Go on anyway	Continuar de todos modos
 Go to keys	Ir a claves
@@ -346,17 +522,22 @@ Graphics driver notice	Aviso del controlador gráfico
 Graphics self-test	Autodiagnóstico gráfico
 Grid	Cuadrícula
 Handheld	Portátil
+Handheld, the console's own controls	Portátil, controles integrados
 Handheld: up to 720p, lighter on the GPU	Portátil, hasta 720p y menor carga de GPU
 Haptics	Respuesta háptica
+Held at 30 fps while the phone is hot; the chosen rate comes back 30 s after it has cooled.	Con calor se limita a 30 FPS hasta 30 s después de enfriarse.
 Help	Ayuda
+Hidden	Oculto
 Hidden layers off	Desactivar capas ocultas
 Hidden: a game with Resolution choices shows just those	Solo se muestran las resoluciones disponibles para el juego
 Hide	Ocultar
 Hide Advanced	Ocultar ajustes avanzados
 Hide details	Ocultar detalles
 Hide notes	Ocultar notas
+History	Historial
 Hold 60 fps	Mantener 60 FPS
 Hold 60 fps: never drop to 30, no frame holds	Mantener 60 FPS, sin bajar a 30 ni repetir fotogramas
+Hold B for two seconds to stop.	Mantén B dos segundos para salir.
 Hold − and + only (half a second)	Solo mantener − y + medio segundo
 Home	Inicio
 Home button only	Solo Home
@@ -370,34 +551,50 @@ How far the phone's gyro turns the aim; from the next start	Sensibilidad de apun
 How long a pop-up stays before it goes. A warning stays half as long again. With TalkBack on, as long as Android's accessibility timeout asks.	Las advertencias duran un 50 % más. TalkBack usa el tiempo del sistema.
 How many pop-ups show at the same time. The others wait their turn.	Limita los avisos simultáneos. Los demás esperan.
 How strongly FSR sharpens the picture. Higher is crisper and can show hard edges.	Más nitidez FSR puede acentuar demasiado los bordes.
+How strongly this controller rumbles in games. Pick one to feel it.	Elige una intensidad para probar la vibración.
 How the app looks and feels, its pop-ups, its in-game panel, and its updates.	Aspecto, interacción, avisos, panel del juego y actualizaciones.
 How the app looks: its background and its colours, on both screens. Games never change.	Cambia el fondo y los colores de ambas pantallas sin alterar el juego.
 How the game is drawn and how fast it runs. What is not set here follows Settings.	Imagen y velocidad del juego. Las opciones sin configurar usan los ajustes generales.
 How the game's picture is scaled up to the screen. FSR and SGSR also sharpen it, the plain filters only scale.	FSR y SGSR amplían y enfocan la imagen. Los filtros básicos solo amplían.
 Ignore PCs	Ignorar PC
 Import	Importar
+Import %1$s first	Importar %1$s primero
+Import again with DLC	Reimportar con DLC
 Import pack	Importar paquete
 Import pack is working on the next game. Its build starts when the import has finished.	Se está importando el paquete del próximo juego. La compilación comenzará al terminar.
 Import pack, home screen shortcut	Importar paquete y acceso de inicio
 Import save	Importar partida
+Import save… (a .zip or a folder)	Importar partida… (ZIP o carpeta)
 Importing the game	Importando el juego
 Importing the game files	Importando archivos del juego
 Imports the game files again first	Vuelve a importar los archivos primero
 In game	En el juego
+In games, A is	Botón A en el juego
 In the app's driver folder.	En la carpeta de controladores de la aplicación.
 In the game's .nup	En el archivo .nup del juego
 In-game panel	Panel del juego
 Included with the game	Incluida con el juego
+Includes device save	Incluye partida del dispositivo
 Input	Entrada
 Install	Instalar
+Install again	Reinstalar
 Install from file	Instalar desde archivo
+Install mod	Instalar mod
+Install the companion	Instalar complemento
 Installed	Instalado
+Installed from this file	Instalado desde este archivo
 Installing	Instalando
+Installing a mod	Instalando mod
 Installing the companion	Instalando complemento
 Instanced draws	Dibujo por instancias
+It has symbols, no letters	Solo símbolos, sin letras
+It installs after the build when this is on.	Se instala tras compilar si está activado.
+It is installed.	Instalado.
+It rumbles now.	El mando está vibrando.
 Italian	Italiano
 Items	Elementos
 Its NCA files, unpacked	Archivos NCA descomprimidos
+Its shaders need DLC that was not imported.	Los sombreadores necesitan DLC sin importar.
 Japanese	Japonés
 Join	Unirse
 Join with code or address	Unirse con código o dirección
@@ -415,23 +612,38 @@ Keeps the game's busiest threads off the small cores. Faster, and a little warme
 Keeps the screen on while Home shows a game being prepared. Some phones stop a job once the screen goes off.	Mantiene la pantalla encendida durante la preparación para evitar interrupciones.
 Keys	Claves
 Keys and firmware	Claves y firmware
+Keys and firmware are needed before building.	Se requieren claves y firmware antes de compilar.
+Keys are needed before building.	Se requieren claves para compilar.
 Keys later: needed before your first build	Se necesitan claves antes de la primera compilación
+Keys loaded	Claves cargadas
 Keys, firmware and folders stay on this device.	Las claves, el firmware y las carpetas se quedan en este dispositivo.
 Keys, firmware and the clock	Claves, firmware y reloj
 Korean	Coreano
+L stick click	Clic palanca izq.
+LCD3x (an LCD's RGB subpixels)	LCD3x (subpíxeles RGB)
 Landscape	Horizontal
 Landscape (fixed)	Horizontal fija
 Landscape (fixed): the game window keeps one landscape side and never flips	Horizontal fija sin giro de pantalla
 Landscape: the game window stays horizontal on a phone	Horizontal. El juego se mantiene en horizontal
+Large	Grande
+Last backup failed	Error en la última copia
 Last played	Última partida
 Later	Más tarde
 Layout	Distribución
+Layout not known yet	Diseño desconocido
+Layout to edit	Diseño para editar
 Layout, when it shows, size, opacity and vibration	Distribución, visibilidad, tamaño, opacidad y vibración
 Learn shaders while playing	Registrar sombreadores al jugar
 Left	Izquierda
+Left button	Botón izquierdo
+Left found, right skipped	Izquierda detectada, derecha omitida
+Left out by you	Excluido manualmente
+Left stick	Palanca izquierda
+Left stick press	Clic izquierdo
 Less CPU a pass on Qualcomm's driver	Menos uso de CPU por pase con Qualcomm
 Less grass and foliage, less GPU work	Menos vegetación y carga de GPU
 Less than a minute	Menos de un minuto
+Less than a minute left	Queda menos de un minuto
 Lets a game draw smaller while a scene is heavy, so its frame rate holds.	Reduce la resolución en escenas exigentes para estabilizar los FPS.
 Lets adb commands add games, start Prepare and install GPU drivers. Off: only you, in the app	Permite añadir juegos, prepararlos e instalar controladores de GPU con ADB. Al desactivarlo, solo desde la aplicación
 Lets adb commands add games, start Prepare and install GPU drivers. Turn it on only while you use adb.	Permite añadir juegos, iniciar la preparación e instalar controladores de GPU mediante ADB. Actívalo solo al usar ADB.
@@ -448,6 +660,7 @@ Look	Aspecto
 Look, feel and updates	Aspecto, interacción y actualizaciones
 Looking for your games	Buscando tus juegos
 Looking up the dual-screen companion	Buscando complemento de doble pantalla
+Made from your game files before	Importado antes desde tus archivos
 Made when first drawn: may stutter	Se crea al dibujar por primera vez y puede causar tirones
 Make Miis of your own. Games that ask for a Mii list them as the console's.	Crea tus Mii para juegos compatibles.
 Make a Games folder	Crear carpeta Games
@@ -468,11 +681,16 @@ Menu settings	Ajustes del menú
 Menu sounds	Sonidos del menú
 Menu: swipe in from the right edge, or press Back	Desliza desde el borde derecho o pulsa Atrás para abrir el menú
 Menus and text follow the window. Sizes marked about are estimates. The 3D pictures are made from your game files when the game is prepared.	Los menús y el texto siguen el tamaño de la ventana. Los tamaños aproximados son estimaciones. Las imágenes 3D se generan al preparar el juego.
+Mesa PanVK builds for supported Mali and Immortalis GPUs with Arm's kbase kernel driver.	Mesa PanVK para Mali e Immortalis compatibles con Arm kbase.
 Mesh prepass workaround	Corrección de pasada previa de mallas
 Miis	Mii
 Minimal	Mínimo
 Missing	Falta
+Missing shaders: %1$,d / %2$,d	Sombreadores ausentes: %1$,d / %2$,d
+Mod kit	Kit de mods
 Mod kits	Kits de mods
+Mode	Modo
+Mode: performance.	Modo: rendimiento.
 Mods	Mods
 Mods & Cheats	Mods y trucos
 Mods tab	Pestaña de mods
@@ -481,30 +699,60 @@ Most hours first	Mayor tiempo de juego primero
 Most recent first	Más recientes primero
 Motion	Animaciones
 Motion clarity	Claridad en movimiento
+Motion controls	Control por movimiento
+Motion estimation resolution (lower is faster)	Resolución de movimiento (menor es más rápido)
 Motion sensitivity	Sensibilidad de movimiento
+Move down	Bajar
+Move the stick, not a button.	Mueve la palanca.
+Move up	Subir
+NSP or XCI, read directly	Lectura directa de NSP o XCI
 NSP, NSZ, XCI, XCZ, .nup files and dump folders	Archivos NSP, NSZ, XCI, XCZ, .nup y carpetas de volcado
 Name	Nombre
 Name A–Z	Nombre A–Z
 Name, short name or title ID	Nombre, nombre corto o ID del título
+Native	Nativo
+Native (sharpest, slowest)	Nativo (más nítido y lento)
+Nearest neighbor	Vecino más cercano
+Nearest neighbor (fastest, blocky)	Vecino más cercano (rápido, pixelado)
+Needed	Necesario
 Needed for	Necesario para
 Needed once, before the first build	Solo antes de la primera compilación
 Needs Bottom screen on.	Activa primero la pantalla inferior.
+Needs Prepare again: makes this 3D scene size from your game files (Storage › Prepare again)	Vuelve a preparar en Almacenamiento para generar esta resolución 3D
+Needs Prepare again: patches the game's code (Storage › Prepare again)	Vuelve a preparar para parchear el código desde Almacenamiento
+Needs a build	Requiere compilación
 Needs no game	No requiere juegos
 Never drops to 30; less even under 60	No baja a 30, pero es menos fluido por debajo de 60
 New builds start only from 23:00 to 7:00. A build that runs at 7:00 goes on; the next one waits for the night. On Android 14 and newer it asks once for Alarms & reminders, so the builds start on time.	Inicia de 23:00 a 7:00 sin interrumpir tareas activas. Android 14 o posterior requiere alarmas y recordatorios.
 Newest in the library first	Últimas incorporaciones primero
 Next	Siguiente
 Next start	En el próximo inicio
+Nintendo layout	Diseño Nintendo
+Nintendo: A on the right	Nintendo: A a la derecha
 No	No
+No app on this device takes it.	No hay una aplicación compatible.
+No backup made	No se creó la copia
+No backups yet	Sin copias aún
 No base game found	No se encontró el juego base
+No base game found. Only an update or DLC is in the folder.	Solo hay actualizaciones o DLC. Falta el juego base.
+No builds yet	Sin compilaciones aún
 No complete version was found. Check the game files and the update.	No se encontró ninguna versión completa. Comprueba los archivos del juego y la actualización.
+No controller	Sin mando
+No controller connected. Buttons, set-up, sticks and rumble for each one	Sin mando. Conecta uno para ajustar botones, palancas y vibración.
+No controller. Connect one, then press any button on it.	Conecta un mando y pulsa un botón.
 No dual-screen companion chosen	Sin complemento de doble pantalla
+No dual-screen companion for this game yet	Este juego aún no tiene complemento
+No goal	Sin objetivo
 No log of this game yet.	Este juego aún no tiene registro.
+No longer where it was found	Ya no está en su ubicación
+No mods installed	Sin mods instalados
 No rumble	Sin vibración
+No rumble: the AYN Thor's mapping service passes this controller on without it.	El servicio de mapeo de AYN Thor no transmite la vibración.
 No save yet	Sin partida guardada
 No space left	Sin espacio disponible
 No update	Sin actualización
 None	Ninguno
+None connected	Ningún mando conectado
 None found	No se encontró nada
 Normal	Normal
 Normal speed when the frame rate drops	Velocidad normal cuando bajan los FPS
@@ -514,15 +762,27 @@ Not added yet	Sin añadir
 Not allowed yet	Sin permiso
 Not backed up	Sin copia
 Not built yet	Sin compilar
+Not designed for %1$s	No diseñado para %1$s
 Not enough space. What it made so far is kept.	Espacio insuficiente. Se conserva el progreso.
+Not imported	Error al importar
 Not in a local room	Fuera de una sala local
+Not in this version of the app.	No disponible en esta versión.
 Not installed	Sin instalar
+Not known yet. Set up finds it.	Configura el mando para detectarlo.
+Not made for this version of the game	No compatible con esta versión
 Not now	Ahora no
+Not on this controller	No disponible en este mando
 Not played	Sin jugar
+Not read	No leído
 Not read. Pick your own console's firmware, the same version as your keys	No se pudo leer. Elige el firmware de tu consola que coincida con las claves
+Not restored	No se restauró
 Not set	Sin configurar
+Not set up yet	Sin configurar
+Not set up yet. Press each button once, about a minute	Sin configurar. Pulsa cada botón una vez. Tarda un minuto.
 Not supported yet	Aún no es compatible
+Not while the AYN Thor's mapping service passes it on	Sin vibración al usar el servicio de mapeo de AYN Thor
 Notes	Notas
+Nothing builds now	No hay compilaciones activas
 Nothing matches.	Sin resultados.
 Nothing matches. Try another word, or a word of what the setting does.	Sin coincidencias. Prueba otra palabra o describe la función.
 Nothing matches. Turn on Developer to search every switch.	Sin resultados. Activa Desarrollador para buscar en todas las opciones.
@@ -530,9 +790,20 @@ Nothing to free: no built game still has its original game files in your folders
 Nothing to set here.	No hay opciones disponibles.
 Nothing to set here. Experimental shows the rest.	No hay opciones visibles. Activa Experimental para ver más.
 Now	Ahora
+Now: adding frames.	Generando fotogramas.
+Now: could not start. Share log has the details.	Error al iniciar. Consulta Compartir registro.
+Now: needs your Lossless.dll. Pick it in Settings › Graphics › Frame generation.	Selecciona Lossless.dll en Ajustes › Gráficos › Generación de fotogramas.
+Now: not in this version of the app.	No disponible en esta versión.
+Now: not running yet.	Aún no se ejecuta.
+Now: off.	Desactivado.
+Now: this phone's GPU cannot run it.	GPU incompatible con la generación de fotogramas.
+Now: waiting for a steady frame rate.	Esperando FPS estables.
+Now: your Lossless.dll could not be read. Pick it again in Settings.	No se pudo leer Lossless.dll. Vuelve a elegirlo en Ajustes.
 OK	Aceptar
+Object flicker fix	Corregir parpadeo de objetos
 Off	Desactivado
 Off, starting a game pauses music or a video, as most games do. On, they keep playing beside the game, a video in picture-in-picture too, and a phone call still pauses the game's sound. From the next game start.	Desde el próximo inicio permite música y vídeo en paralelo. Las llamadas pausan el audio del juego.
+Off. Keeps the newest 10 of its own backups. They come back with Restore saves on the game's page.	Desactivado. Conserva las últimas 10 copias automáticas. Restáuralas desde la página del juego.
 Off. Tap for soft sounds on each step, choice and Play, here and in the in-game menus.	Desactivado. Toca para activar sonidos suaves al navegar, elegir y jugar en ambos menús.
 Off. Tap to follow the system's touch feedback setting again.	Desactivado. Toca para seguir la respuesta táctil del sistema.
 Off: a second screen shows Android's own launcher while you are here. Tap to turn it on.	La segunda pantalla muestra el inicio de Android. Toca para activarla.
@@ -540,22 +811,27 @@ Off: games start on this screen, the companion is on the other one. Tap to swap,
 Off: imports into a .nup copy	Desactivado. Se importa una copia .nup
 Off: no messages for testers, and the in-game menu in plain words. The log keeps them. Tap to show them.	Oculta avisos de prueba y simplifica el menú. El registro conserva los detalles. Toca para mostrarlos.
 Off: starting a game pauses music or a video.	Desactivado. Iniciar un juego pausa la música o el vídeo.
+Off: the companion does not load	Desactivado, no se carga el complemento
 Off: the companion stays on this device.	El complemento permanece en este dispositivo.
 Off: the game keeps the whole screen; Companion in the in-game menu opens the companion over it.	El juego ocupa toda la pantalla. Abre Complemento en el menú para superponerlo.
 On	Activado
 On a device with a second screen: the game you are on, with Play and its page, while you are in the app. Off leaves that screen to Android.	Muestra el juego y sus controles en la segunda pantalla. Al apagarlo, la controla Android.
 On a device with one screen, while a controller is connected, the game and its companion share the screen: the game at the left or on top, the companion beside it. Arrange screens in the in-game menu moves and resizes them. Without a controller the touch controls need the whole screen, so the game keeps it.	Con mando comparte la pantalla y ajusta el diseño en el menú. Con controles táctiles el juego ocupa toda la pantalla.
+On or off is kept for this game. The other choices count for every game.	Solo el interruptor es por juego. Las demás opciones son globales.
 On this device	En este dispositivo
 On this phone	En este dispositivo
 On with Qualcomm's driver when its mesh shaders are on, else off	Solo activo con los sombreadores de malla del controlador Qualcomm
 On-screen controller	Mando en pantalla
 On-screen controls	Controles en pantalla
+On. Nothing backed up yet: the game has not saved since.	Activado. El juego aún no ha guardado datos.
+On: Companion in the in-game menu opens it	Activo, ábrelo desde el menú del juego
 On: a second screen shows the game you are on, with Play and its page. Tap to leave that screen to Android.	La segunda pantalla muestra el juego, su página y Jugar. Toca para dejarla a Android.
 On: games start on the other screen, the companion is on this one. Tap to swap back. Takes effect at the next game start.	Juego en la otra pantalla y complemento aquí. Toca para invertir al próximo inicio.
 On: messages for testers and the in-game menu's tool words show. Tap to turn them off.	Muestra mensajes de prueba y términos técnicos del menú. Toca para ocultarlos.
 On: music or a video keeps playing beside the game.	Activado. La música o el vídeo sigue durante el juego.
 On: no .nup copy for NSP and XCI	Activado. No se crea copia .nup para NSP ni XCI
 On: soft sounds for each step, choice and Play. Silent when Android's touch sounds are off or the phone is on silent.	Sonidos suaves al navegar, elegir y jugar. Se silencian si Android está en silencio o sin sonidos táctiles.
+On: the companion shows on the second screen	Activo en la segunda pantalla
 On: the texture cache shrinks when Android stalls on memory	Activado. Reduce la caché si Android se bloquea por falta de memoria
 On: while you play on this device, a connected TV or monitor shows the companion.	Juega en este dispositivo y usa la TV o el monitor para el complemento.
 On: with a controller connected, the game shares this screen with its companion. Arrange screens in the in-game menu moves them.	Con un mando, el juego y el complemento comparten pantalla. Usa Organizar pantallas en el menú del juego.
@@ -567,35 +843,52 @@ One menu at the right	Un menú a la derecha
 Only while charging	Solo al cargar
 Only while charging is on	Solo al cargar activado
 Only while charging is on. The next build starts when the phone charges.	Está activado «Solo al cargar». La próxima compilación comenzará al cargar el dispositivo.
+Opacity	Opacidad
 Open	Abrir
 Open Builds	Ver compilaciones
 Open settings	Abrir ajustes
 Open the game page	Abrir página del juego
 Open the in-game panel with a controller	Abrir el panel del juego con el mando
+Opened directly from the file picker	Abierto directamente desde el selector
+Opens the game menu	Abre el menú del juego
 Optional	Opcional
 Optional update	Actualización opcional
+Order of the mods	Orden de los mods
 Overlay	Superposición
 Overnight	Por la noche
 Overnight is on. The next build starts at 23:00.	Modo nocturno activo. La próxima compilación comenzará a las 23:00.
 Overrides global settings for %1$s only. Auto writes nothing. Changes apply at the next start.	Solo para %1$s. Tiene prioridad sobre los ajustes generales. Automático no guarda valores. Los cambios se aplican al reiniciar el juego.
 Overview	Resumen
+PEAK	PICO
+POWER	CONSUMO
 Pack	Paquete
+Pack exported	Paquete exportado
+Pack imported	Paquete importado
+Pack not imported	Error al importar el paquete
 Pack, folders and shortcut	Paquete, carpetas y acceso directo
 Packing	Empaquetado
+PanVK builds for Mali-G57, G77, G610 and G710. From v1.1.5 with placed memory maps on G57 and G77.	PanVK para Mali-G57, G77, G610 y G710. Desde 1.1.5, mapeo de memoria ubicado en G57 y G77.
 Panel	Panel
 Part of Smooth Experience: no notice when the graphics driver left out parts of the picture.	Oculta avisos de gráficos omitidos por el controlador.
 Part of Smooth Experience: no notice while a game makes graphics in the background. On a first run parts of the picture may be missing for a moment.	Oculta el aviso gráfico. Al principio pueden faltar elementos brevemente.
 Part of Smooth Experience: the game's cover and a peanut instead of log lines, until the game shows.	Muestra la portada y el cacahuete durante el inicio.
+Partly found	Detección parcial
 Pause	Pausar
 Pause on return	Pausar al volver
 Pause the game	Pausar el juego
 Pause when the game comes back from the background	Pausar al volver al juego
 Paused	En pausa
+Paused: the phone is too hot	En pausa por sobrecalentamiento
+Peanuts cannot use this button yet. Pick another.	Botón no compatible. Elige otro.
+Peanuts cannot use this button yet. Skip it.	Botón no compatible. Omítelo.
+Peanuts session report	Informe de sesión de Peanuts
 Per segment	Por segmento
 Per segment: the game's timestamps see the real GPU time, so its dynamic resolution can adapt. Per submission: one time for the whole submission (the older behaviour). A DM_NVN_GPU_TS line in env.txt wins.	Por segmento permite ajustar la resolución al tiempo real de la GPU. Por envío usa un único tiempo por envío, como antes. DM_NVN_GPU_TS en env.txt tiene prioridad.
 Per submission	Por envío
 Performance	Rendimiento
+Phone	Almacenamiento interno
 Phone's language	Idioma del dispositivo
+Pick a DLC (.nsp, .nsz, .xci or .xcz)	Elige un DLC (.nsp, .nsz, .xci o .xcz)
 Pick a build folder	Elige la carpeta de compilación
 Pick a file…	Elegir un archivo…
 Pick a folder with updates or DLC	Elige la carpeta de actualizaciones o DLC
@@ -604,25 +897,43 @@ Pick a folder your frontend lists games from	Elige la carpeta que lee la interfa
 Pick a zip file	Elegir archivo ZIP
 Pick another	Elegir otra
 Pick the file again first	Vuelve a elegir el archivo
+Pick the folder for the pack's .zip	Elige la carpeta para el ZIP
 Pick the folder for your saves	Elige la carpeta de partidas
+Pick the pack folder (the one with pack.tsv and shaders/)	Elige la carpeta con pack.tsv y shaders/
+Pick the pack's .zip file	Elige el ZIP del paquete
+Pick the save folder (the one that holds the save's files)	Elige la carpeta con la partida
+Pick the update (.nsp, .nsz, .xci or .xcz)	Elige la actualización (.nsp, .nsz, .xci o .xcz)
+Pick where the backup goes (a .zip)	Elige dónde guardar el ZIP
 Pick your firmware folder	Elige la carpeta del firmware
 Pick your firmware zip	Elige el ZIP del firmware
 Pick your frontend's downloaded_media folder	Elige la carpeta downloaded_media de la interfaz
 Pick your prod.keys	Selecciona tu archivo prod.keys
+Picked by you	Elegido manualmente
 Picture	Imagen
+Picture: drag it into the black bars	Arrastra la imagen hacia las bandas negras
 Pill	Cápsula
 Place in games	Posición en el juego
 Play	Jugar
 Play anyway	Jugar de todos modos
+Play for	Tiempo de juego deseado
+Play now	Jugar ahora
 Play on the TV is on: the game goes to the TV, its companion stays on this device.	Juego en la TV y complemento en este dispositivo.
 Play on the TV: a game starts full screen on a TV or monitor. Tap to follow the system.	El juego se abre a pantalla completa en la TV o el monitor. Toca para seguir al sistema.
+Play starts the Switch 2 Edition (its own pack). Same save as the Switch game.	Inicia la edición Switch 2 con su propio paquete y la misma partida de Switch.
+Play starts the Switch game. Turn on for the Switch 2 Edition; the save is shared.	Inicia la versión Switch. Activa para Switch 2. La partida se comparte.
 Play time	Tiempo de juego
+Play time reached	Tiempo alcanzado
 Play with other apps' sound	Permitir audio de otras aplicaciones
+Play with touch	Jugar con controles táctiles
+PlayStation layout	Diseño PlayStation
+PlayStation: symbols	PlayStation: símbolos
 Played	Tiempo jugado
 Played today	Jugado hoy
 Played yesterday	Jugado ayer
+Player	Jugador
 Player 1	Jugador 1
 Players	Jugadores
+Players still needed: %1$d	Faltan %1$d jugadores
 Playing	En juego
 Playing for	Tiempo de juego
 Plays your own Switch games natively on this device.	Ejecuta tus juegos de Switch de forma nativa en este dispositivo.
@@ -636,73 +947,175 @@ Portrait	Vertical
 Portuguese	Portugués
 Portuguese (Brazil)	Portugués (Brasil)
 Position	Posición
+Position (this screen)	Posición (esta pantalla)
 Power draw (W)	Consumo (W)
 Prepare	Preparar
 Prepare again	Volver a preparar
+Prepare learned shaders before the next start to reduce stutter.	Prepara los sombreadores aprendidos antes del próximo inicio para reducir tirones.
 Preparing	Preparando
 Preparing graphics notice	Aviso de preparación gráfica
 Preparing graphics. Pipelines left: %1$d. Parts of the picture may be missing on first run.	Preparando gráficos. Quedan %1$d procesos. En el primer inicio pueden faltar partes de la imagen.
+Present without CPU wait	Presentar sin esperar a la CPU
 Preset	Preajuste
+Press A	Pulsa A
+Press L + R	Pulsa L + R
+Press L and R together on the controller you want to play with.	Pulsa L y R a la vez en el mando elegido.
+Press a button for %1$s to swap assignments. Tap the row again to cancel.	Pulsa el botón para %1$s para intercambiar las asignaciones. Toca la fila para cancelar.
+Press a button, not a stick.	Pulsa un botón.
+Press anything to test it. What you press lights up.	Pulsa un botón para verlo iluminado.
+Press anything.	Pulsa un botón.
+Press each button once	Pulsa cada botón una vez
+Press one of the four buttons on the right.	Pulsa uno de los cuatro botones derechos.
+Press right on the D-pad	Pulsa derecha en la cruceta
+Press the bottom button	Pulsa el botón inferior
+Press the button with the letter A	Pulsa el botón marcado A
+Press the button you want	Pulsa el botón deseado
+Press the controller button for Switch %1$s.	Pulsa el botón del mando para %1$s de Switch.
+Press the controls to try them. Tap Try again to move them.	Prueba los botones. Pulsa Probar para volver a moverlos.
+Press the left button	Pulsa el botón izquierdo
+Press the left menu button (− or Select)	Pulsa el menú izquierdo (− o Select)
+Press the left shoulder button	Pulsa el botón superior izquierdo
+Press the left stick in	Presiona la palanca izquierda
+Press the left trigger	Pulsa el gatillo izquierdo
+Press the right button	Pulsa el botón derecho
+Press the right menu button (+ or Start)	Pulsa el menú derecho (+ o Start)
+Press the right shoulder button	Pulsa el botón superior derecho
+Press the right stick in	Presiona la palanca derecha
+Press the right trigger	Pulsa el gatillo derecho
+Press the top button	Pulsa el botón superior
+Press up on the D-pad	Pulsa arriba en la cruceta
+Presses	Activa
+Pro Controller	Mando Pro
+Pro Controller. One Joy-Con alone has half the buttons: skip the others in the set-up.	Mando Pro. Con un Joy-Con omite los botones que faltan.
+Push it down.	Mueve hacia abajo.
+Push it to the right.	Mueve a la derecha.
+Push the left stick down	Mueve la palanca izquierda hacia abajo
+Push the left stick to the right	Mueve la palanca izquierda a la derecha
+Push the right stick down	Mueve la palanca derecha hacia abajo
+Push the right stick to the right	Mueve la palanca derecha a la derecha
+Pushed.	En movimiento.
 Put the missing NSP/XCI file back first	Devuelve el NSP/XCI a su ubicación
+Qualcomm's drivers from GameHub, for Adreno 8xx (Snapdragon 8 Elite).	Qualcomm de GameHub para Adreno 8xx (Snapdragon 8 Elite).
+Quality	Calidad
 Questions and answers	Preguntas frecuentes
 Questions and logs	Preguntas y registros
 Queued	En cola
 Quick menu	Menú rápido
 Quick menu button	Botón del menú rápido
+R stick click	Clic palanca der.
 RAM saver	Ahorro de RAM
+Range	Recorrido
 Range: %1$s–%2$s	Intervalo de %1$s a %2$s
 Readiness check	Comprobar requisitos
 Readiness check, self-test, log and answers	Requisitos, autodiagnóstico, registro y respuestas
 Reading	Leyendo
 Reading the firmware	Leyendo firmware
+Reading the firmware…	Leyendo el firmware…
 Reading the game files	Leyendo archivos del juego
+Reading the save…	Leyendo la partida…
 Reading the update you picked	Leyendo la actualización elegida
+Reading your games	Leer tus juegos
+Reading…	Leyendo…
 Reads the folders again	Volver a leer las carpetas
 Reads the folders again, for games you added or removed while the app was open.	Vuelve a buscar juegos añadidos o eliminados.
 Reads your NSP/XCI files directly, no .nup copy	Lee NSP/XCI sin copia .nup
+Reads your original NSP/XCI files	Lee los NSP/XCI originales
 Ready	Listo
+Ready for next start: %1$d	Listos para el próximo inicio: %1$d
+Ready, without its companion	Listo sin complemento
 Rebuild	Recompilar
+Rebuild with mods	Recompilar con mods
 Rebuild, import again	Recompilar o volver a importar
 Recently added	Añadidos recientemente
 Recommended	Recomendado
 Recommended for this phone	Recomendado para este dispositivo
+Recommended for this phone.	Recomendado para este dispositivo.
 Reduced: fades and progress only. Tap to follow the system's animation setting again.	Solo fundidos y progreso. Toca para volver a las animaciones del sistema.
 Refresh	Actualizar
+Reimport to include this update	Vuelve a importar para incluir esta actualización
+Reimport to remove this update	Vuelve a importar para quitar esta actualización
+Remakes what does not fit	Rehace los elementos incompatibles
+Remapped buttons: %1$d	Botones reasignados: %1$d
 Remove	Quitar
+Remove %1$s from the queue? The files will stay intact. You can add it again later.	¿Quitar %1$s de la cola? Se conservan los archivos y podrás volver a añadirlo.
+Remove all waiting games (%1$d) from the queue? Build progress will be kept.	¿Quitar todos los juegos en espera (%1$d)? Se guardará el progreso.
 Remove driver	Quitar controlador
 Remove from queue	Quitar de la cola
+Remove from the queue?	¿Quitar de la cola?
 Remove leftovers and old files; never saves	Elimina archivos antiguos y residuales sin borrar partidas
+Remove the companion?	¿Quitar complemento?
+Removed	Eliminado
+Removing the companion…	Quitando complemento…
 Render passes as before dynamic rendering: less work on the CPU with Qualcomm's driver. For testing.	Usa pases clásicos anteriores al renderizado dinámico para reducir el uso de CPU con Qualcomm. Para pruebas.
 Repeated meshes drawn as one	Dibuja juntas las mallas repetidas
+Replace the current save with %1$s?	¿Reemplazar la partida actual con %1$s?
 Rescan	Volver a buscar
 Reset	Restablecer
 Reset all	Restablecer todo
 Reset all advanced options for %1$s to Auto?	¿Restablecer todas las opciones avanzadas de %1$s al modo automático?
+Reset the layout?	¿Restablecer diseño?
+Reset to default	Restablecer
 Reset to defaults	Restablecer valores predeterminados
 Resolution	Resolución
 Resolution scale	Escala de resolución
+Restart the game to apply %1$s.	Reinicia para aplicar %1$s.
+Restart the game to apply Fill.	Reinicia para rellenar la pantalla.
+Restart the game to leave Fill.	Reinicia para dejar de rellenar la pantalla.
+Restore	Restaurar
 Restore saves	Restaurar partidas
+Restoring	Restaurando
+Rests a little off centre: caught by the dead zone.	Algo desviada, dentro de la zona muerta.
+Rests in the centre.	Centrada.
 Resume	Reanudar
 Retry	Reintentar
 Reverse	Invertida
 Reverse landscape (fixed)	Horizontal invertida fija
 Reverse landscape (fixed): the game window keeps the other landscape side and never flips	Horizontal invertida fija sin giro
 Right	Derecha
+Right button	Botón derecho
+Right found, left skipped	Derecha detectada, izquierda omitida
+Right stick	Palanca derecha
+Right stick press	Clic derecho
+Road markings fix	Corregir marcas viales
+Road tiles fix	Corregir mosaicos de carretera
 Room code or address	Código o dirección de sala
+Round	Redondo
 Row	Fila
 Rumble	Vibración
 Rumble (the game's vibration)	Vibración del juego
+Rumble and motion	Vibración y movimiento
+Rumble in games	Vibración en juegos
+Rumble no	Sin vibración
 Rumble off	Vibración desactivada
 Rumble on	Vibración activada
+Rumble to find	Localizar por vibración
+Rumble yes	Con vibración
 Rumble, buttons and motion for this game. What is not set here follows Settings.	Vibración, botones y movimiento. El resto sigue los ajustes generales.
 Russian	Ruso
+SD card	Tarjeta SD
+SD card files	Archivos de tarjeta SD
+SGSR 1 (sharp, fast, one pass)	SGSR 1 (nítido y rápido, una pasada)
+SOC	SOC
 Save	Guardar
+Save as…	Guardar como…
+Save data deleted	Partida eliminada
 Save guard	Protección de partidas
+Save not deleted	Partida no eliminada
+Save owner: %1$s. Other users’ saves will not change.	Partida de %1$s. Las demás no se modificarán.
+Save this game's layout as	Guardar diseño del juego como
+Saved for this game.	Guardado para este juego.
 Saves	Partidas guardadas
+Saves backed up	Partidas respaldadas
 Saves folder	Carpeta de partidas
 Saving the shaders	Guardando sombreadores
+Scanlines	Líneas de barrido
+Screen limit: %1$s fps	Límite de pantalla: %1$s FPS
 Screen rotation	Rotación de pantalla
+Screen shape	Formato de pantalla
+Screen shape (the picture fills the window; applies at the next start)	Formato de pantalla completa al reiniciar
 Screens	Pantallas
+Screens off	Apagar pantallas
+Screens off while a build runs	Apagar pantallas durante la compilación
 Search	Buscar
 Search a name, a symptom or DM_...	Buscar nombre, síntoma o DM_…
 Search all amiibo	Buscar en todos los amiibo
@@ -711,26 +1124,34 @@ Search every switch; each starts at Auto	Buscar opciones, todas en automático p
 Search finds more switches.	Busca para encontrar más opciones.
 Search settings	Buscar ajustes
 Second screen	Segunda pantalla
+Selected: %1$d / %2$d	Selección: %1$d / %2$d
 Sends the newest log of a game run or of a build, for a bug report.	Comparte el último registro de juego o compilación para informar de errores.
 Session report	Informe de sesión
 Set the window and 3D scene separately	Ajustar por separado la ventana y la escena 3D
 Set up	Configurar
+Set up again	Volver a configurar
 Setting up Peanuts Native	Configurando Peanuts Native
 Settings	Ajustes
 Shader update	Actualización de sombreadores
 Shader update available	Actualización de sombreadores disponible
+Shaders	Sombreadores
+Shaders learned: %1$d	Sombreadores aprendidos: %1$d
 Share	Compartir
 Share build log	Compartir registro de compilación
 Share log	Compartir registro
 Share log sends what happened, so it can be looked into.	Usa «Compartir registro» para ayudar a investigar el problema.
 Share log, title ID and folders	Compartir registro, ID y carpetas
+Share the session report	Compartir informe
+Sharper	Más nítido
 Sharpness	Nitidez
 Short messages over the game and in the app, like when the second screen hides or comes back. Off shows none.	Muestra avisos breves en la app y el juego.
 Show	Mostrar
 Show %1$d	Mostrar %1$d
 Show Advanced	Mostrar ajustes avanzados
+Show all	Mostrar todo
 Show details	Mostrar detalles
 Show older releases	Mostrar versiones anteriores
+Show the log over the game	Mostrar registro sobre el juego
 Show the overlay over the game	Mostrar superposición en el juego
 Showing the rows made for testing: Advanced resolution, Upscaler and Dynamic resolution	Muestra resolución avanzada, reescalado y resolución dinámica para pruebas
 Shows the frame rate and other values over the game. Tap the row to pick what it shows.	Toca para elegir qué datos mostrar sobre el juego, como los FPS.
@@ -738,14 +1159,20 @@ Shows the messages only testers need, such as an unknown switch or an ignored ad
 Shows the rows made for testing in a game's settings: advanced resolution, Upscaler and Dynamic resolution.	Muestra opciones de prueba en los ajustes del juego, como resolución avanzada, reescalado y resolución dinámica.
 Size	Tamaño
 Skip	Omitir
+Skipped	Omitido
 Skips layers drawn over later	Omite capas que se cubrirán después
 Slower	Más lento
 Slows down with the frame rate	La velocidad baja con los FPS
+Small	Pequeño
 Smooth Experience	Experiencia fluida
+Smoother next start	Más fluidez al reiniciar
+So Peanuts knows where your controller has its A.	Para localizar A en tu mando.
 SoC temperature (hottest CPU / GPU zone)	Temperatura del SoC (zona más caliente de CPU o GPU)
+Soft	Suave
 Soft sounds for each step, choice and Play, in the app and in the in-game menus. Silent when Android's touch sounds are off or the phone is on silent.	Sonidos suaves en los menús. Se silencian con el teléfono o los sonidos táctiles.
 Soft texture levels	Niveles de detalle omitidos
 Soft textures	Reducir detalle de texturas
+Softer	Más suave
 Sort	Ordenar
 Sounds	Sonidos
 Space	Espacio
@@ -758,29 +1185,61 @@ Start screen	Pantalla de inicio
 Starting	Iniciando
 Starts games on the other screen and the companion on this one, for a clip-on top screen. From the next game start.	Intercambia las pantallas del juego y complemento al reiniciar.
 Stats	Estadísticas
+Steadiest	Más estable
+Steady	Estable
+Step %1$d	Paso %1$d
 Step %1$d of %2$d	Paso %1$d de %2$d
+Steps	Pasos
+Stick presses	Pulsación de palancas
+Sticks	Palancas
 Stop	Detener
+Stop all	Detener todo
+Stop building %1$s? You can resume from this point later.	¿Detener la compilación de %1$s? Podrás reanudarla desde este punto.
+Stop the build queue?	¿Detener la cola?
+Stop the build?	¿Detener la compilación?
 Stop the game	Cerrar el juego
 Stop the game?	¿Cerrar el juego?
 Stopped	Detenido
 Stopped by you	Detenido por el usuario
+Stopped by you. What it made so far is kept.	Has detenido la compilación. Se conserva el progreso.
+Stopped: a game file is damaged	Detenido: archivo dañado
+Stopped: a game file is gone	Detenido: falta un archivo
+Stopped: it made no progress	Detenido por falta de progreso
+Stopped: it needs another game version	Detenido: se requiere otra versión
+Stopped: its shaders need the DLC	Detenido: los sombreadores necesitan el DLC
+Stopped: not enough space	Detenido por falta de espacio
+Stopped: the game files cannot be used	Detenido: archivos no válidos
 Stopped: untested game version	Compilación detenida: versión del juego sin probar
 Storage	Almacenamiento
 Stretch	Estirar
+Stretch to screen	Estirar a pantalla completa
+Strong	Fuerte
+Stutters this session: %1$d	Tirones esta sesión: %1$d
+Stutters: %1$d	Tirones: %1$d
 Style	Estilo
 Supported	Compatible
 Supported, slower first build	Compatible, primera compilación más lenta
 Swap screens	Intercambiar pantallas
+Swipe	Deslizar
 Switch 2 Edition	Edición Switch 2
+Switch to Docked	Cambiar a modo TV
+Switching to or from Game owned applies on the next start.	Cambiar el control de FPS del juego requiere reiniciar.
 System	Sistema
 System driver	Controlador del sistema
 System: a TV or monitor shows what Android sends it. Tap to start games on the TV instead.	Android controla la pantalla externa. Toca para iniciar juegos en la TV.
 System: follows Android's animation setting. Tap for reduced motion (fades and progress only).	Usa la animación de Android. Toca para dejar solo fundidos y progreso.
 System: follows Android's touch feedback setting. Tap to turn the app's own haptics off.	Usa la respuesta táctil de Android. Toca para desactivarla en la aplicación.
+THIS SESSION	ESTA SESIÓN
 TV and monitors	TV y monitores
 Table	Tabla
+Tap a Switch button, then press the controller button for it.	Toca un botón de Switch y pulsa el botón correspondiente del mando.
+Tap the arrow or hold %1$s together to finish testing.	Toca la flecha o mantén %1$s a la vez para salir.
 Tap to continue  (A or Start on a gamepad)	Toca para continuar o pulsa A o Start en el mando
+Target frame rate	FPS objetivo
+Target time left: %1$d min	Faltan %1$d min para el objetivo
+Target: %1$s fps. Actual: %2$s fps at full game speed.	Objetivo: %1$s FPS. A plena velocidad: %2$s FPS.
 Temporal sharpness	Nitidez temporal
+Test every button	Probar botones
 Tested builds	Compilaciones probadas
 Tested versions: %1$s	Versiones probadas: %1$s
 Tester settings	Ajustes de prueba
@@ -792,6 +1251,12 @@ Texture data in compressed RAM	Texturas en RAM comprimida
 Textures look slightly softer. Not measured on every game.	Las texturas pierden algo de nitidez. No se ha medido en todos los juegos.
 Textures look softer with more levels.	Cuantos más niveles omitas, menos nítidas serán las texturas.
 Thai	Tailandés
+That is the left stick. Move the right one.	Mueve la palanca derecha.
+That is the right stick. Move the left one.	Mueve la palanca izquierda.
+That one is already set. Press another, or Skip.	Ya está asignado. Pulsa otro u omite.
+The 3D scene as a scale of the window's upscaler output, before the upscaler takes it to the window: lower is faster and softer. Menus and text stay sharp. Made from your game files when the game is prepared; applies at the next start. A DM_ROMFS_OVERLAY line in env.txt wins.	Una escala 3D menor antes de ampliar mejora la velocidad y suaviza la imagen. Menús y texto siguen nítidos. Se genera al preparar y se aplica al reiniciar. Prevalece DM_ROMFS_OVERLAY de env.txt.
+The 3D scene as a share of the picture, set through the game's own settings: higher is sharper and slower, menus and text stay sharp. Sizes are the most the game draws; under load its dynamic resolution lowers them. Applies at the next start. A DM_GAME_ARGS_ADD line in env.txt wins.	Aumentar la escala 3D mejora la nitidez y exige más recursos. Menús y texto siguen nítidos. El juego puede reducir el máximo mostrado. Al reiniciar prevalece DM_GAME_ARGS_ADD de env.txt.
+The Games folder could not be made. Add a folder instead.	No se pudo crear Games. Añade una carpeta existente.
 The Legend of Zelda: Tears of the Kingdom	The Legend of Zelda: Tears of the Kingdom
 The Vulkan driver games run on: the phone's own, or one you installed. A game can have its own.	Elige el controlador Vulkan del sistema o uno instalado, también por juego.
 The app needs All files access to read the games in these folders	Se necesita acceso a todos los archivos para leer los juegos.
@@ -801,23 +1266,36 @@ The app's touch feedback. System follows Android's setting, Off turns the app's 
 The app, credits and licenses	Aplicación, créditos y licencias
 The app, its games, credits, licenses and Peanuts cracked	Aplicación, juegos, créditos, licencias y cacahuetes abiertos
 The app, the games in it and the people who made it.	La aplicación, sus juegos y sus creadores.
+The backup did not finish. The save was only read, never changed.	La copia no se completó. La partida no se modificó.
 The battery is low. The next build starts when the phone charges.	Batería baja. La próxima compilación comenzará al cargar el dispositivo.
+The bottom one	Botón inferior
+The build goes on if you leave the app.	La compilación continúa al salir de la app.
 The build queue has finished	Cola de compilación finalizada
 The build queue is paused	Cola de compilación en pausa
 The build queue was stopped	Se detuvo la cola de compilación
 The build stopped.	Se detuvo la compilación.
+The build stopped. Builds says why and what helps.	Compilación detenida. Consulta las causas y soluciones en Compilaciones.
+The button labelled A	Botón marcado A
 The clock a game sees from its next start.	Hora del juego al volver a iniciarlo.
 The companion beside the game, a TV, rotation, keeping the screen on	Complemento junto al juego, TV, rotación y pantalla activa
+The companion did not install	No se instaló el complemento
 The companion's screen follows the main screen's brightness	El brillo de la segunda pantalla sigue al de la principal
 The console's users, each with saves of their own, and the one games start with.	Elige el usuario inicial. Cada perfil tiene sus propias partidas.
+The controller went away	Mando desconectado
 The controller, or the phone without one	Vibra el mando o, si no hay, el teléfono
+The dot is your stick right now. Let go of it: the yellow circle should just hold the dot. A bigger circle stops drift, a smaller one reacts sooner. Range: a stick that never reaches its edge gets full tilt sooner with less.	Al soltar, el círculo amarillo debe cubrir justo el punto. Amplíalo para evitar la deriva o redúcelo para responder antes. Reduce el recorrido si no llegas al borde.
+The dual-screen companion is deleted from this device. The catalog can install it again.	Se quitará el complemento. Podrás reinstalarlo desde el catálogo.
 The folder where your frontend, such as ES-DE or Cocoon, keeps the covers and pictures it scraped. Each game takes its cover and banner from there, and Game options › Pictures can still choose others. The app only reads the folder.	Lee portadas y banners del frontend sin modificarlos. Puedes cambiarlos por juego.
+The game ends; unsaved progress is lost. The log stays for Share log.	Se perderá el progreso sin guardar. El registro seguirá disponible.
 The game is not ready.	El juego aún no está listo.
 The game is ready to play.	El juego está listo.
+The game kept saving while it was copied. Try again in a moment.	El juego seguía guardando. Inténtalo de nuevo en un momento.
 The game may not start, may crash or display incorrectly. The first build scans every shader and may take longer. Your game files and saves will not change.	Es posible que el juego no se inicie, se cierre inesperadamente o muestre errores gráficos. La primera compilación analiza todos los sombreadores y puede tardar más. Los archivos del juego y las partidas guardadas no se modificarán.
+The game runs on behind this panel; every change applies now and is kept, except those marked for the next start.	El juego sigue en marcha. Los cambios se guardan y aplican al instante salvo los que requieren reiniciar.
 The game stopped	El juego se detuvo
 The game stopped while starting	El juego se detuvo al iniciar
 The game will follow global settings. Extra environment lines are kept.	Se aplicarán los ajustes generales. Se conservarán las variables de entorno adicionales.
+The game will start from the beginning.	El juego empezará desde el principio.
 The game's build is up to date, nothing to do	La compilación del juego ya está actualizada
 The game's files, its pack, its folders and its shortcut.	Archivos, paquete, carpetas y acceso directo del juego.
 The game's own	Predeterminado del juego
@@ -826,15 +1304,31 @@ The game's own switches and its language. Most apply from the next start.	Opcion
 The game's profile decides	Según el perfil del juego
 The game's saves: back one up, bring one back, or give it to another user.	Crea una copia, restaura una partida o cópiala a otro usuario.
 The highest frame rate games run at. A lower cap saves battery and keeps the device cooler.	Limitar los FPS ahorra batería y reduce el calor.
+The in-game panel changes the frame rate cap, Hold 60 fps, Full game speed and frame generation while the game runs.	En el panel del juego puedes ajustar el límite de FPS, mantener 60 FPS, la velocidad completa y la generación de fotogramas.
+The in-game panel changes the upscaler and the window while the game runs; the rest applies at the next start.	Cambia el escalado y la ventana en el panel del juego. El resto se aplica al reiniciar.
+The larger sizes run the game as on a docked console.	Los tamaños mayores usan el modo TV.
+The last build stopped	La última compilación se interrumpió
+The last build was stopped	Se detuvo la última compilación
 The menus' soft open sound when a pop-up comes. Only while Sounds is on.	Reproduce un sonido al aparecer el aviso si el sonido está activo.
+The mod and its files will be deleted. Game files and saves will stay intact.	Se borrarán el mod y sus archivos. El juego y las partidas se conservarán.
+The new order applies from the game's next start.	El orden se aplicará al reiniciar el juego.
+The newest found	Última versión encontrada
 The newest log	Último registro
+The one that lights up. Any letter is fine.	Pulsa el iluminado, sin importar la letra.
+The other one connected shares these settings.	El otro mando comparte estos ajustes.
+The others connected share these settings.	Los demás mandos comparten estos ajustes.
 The phone is hot. The next build starts when it has cooled down.	El dispositivo está caliente. La próxima compilación comenzará cuando se enfríe.
 The phone's clock	Hora del dispositivo
 The phone's own driver.	Controlador del dispositivo.
 The prod.keys of your own console. The app opens NSP and XCI files with them; they never leave this device.	La aplicación usa prod.keys de tu consola en este dispositivo para abrir archivos NSP y XCI.
 The quick menu's Cheats and Mods tabs: the game's cheats and mods while it runs, each tab when the game has some. A game's own Mods & Cheats page can hide them for that game.	Muestra trucos y mods disponibles en el menú rápido. Se pueden ocultar por juego.
+The report could not be written. Try again in a moment.	No se pudo guardar el informe. Inténtalo en un momento.
+The right one, like a Switch	Derecha, como en Switch
 The same look on a game's companion screen	Mismo efecto en la pantalla complementaria
+The save could not be backed up. It was only read, never changed.	No se pudo crear la copia. La partida no cambió.
 The second screen's page made for this game, and what that screen shows while it runs.	Página de la segunda pantalla y contenido durante el juego.
+The settings you changed for this game that have a recommendation for this phone take it again. Your other settings stay.	Restaura los valores recomendados para este dispositivo y juego. Los demás no cambian.
+The shared device save will not change.	La partida compartida del dispositivo no cambiará.
 The size games with a choice of their own draw at.	Resolución de renderizado en juegos compatibles.
 The size of a pop-up's text, and with it the pop-up.	Ajusta el tamaño del texto y del aviso.
 The size of the game's 3D scene inside its window. Menus and text stay sharp. From the next start.	Cambia el tamaño de la escena 3D sin afectar a los menús ni al texto. Se aplica al reiniciar el juego.
@@ -843,26 +1337,46 @@ The time you played every game in this app, counted only while a game runs. Each
 The touch controls over the game: their layout, when they show, their size and opacity, and vibration.	Ajusta diseño, visibilidad, tamaño, opacidad y vibración táctil.
 Theme	Tema
 Then the firmware, then Build	Añade el firmware y compila
+These apply at the next start.	Se aplican al volver a iniciar el juego.
 These games are built, so they play and rebuild without their original dump. Keep the original if you will add a later game update: an update can only be applied to the original.	Puedes jugar y recompilar desde la copia. Conserva los originales para futuras actualizaciones del juego.
+They stay on this device. Nothing is uploaded.	Se quedan en el dispositivo. No se sube nada.
 This GPU has no mesh shading. %1$d%% of draws were skipped. Some models are missing. Changing drivers may not help.	La GPU no admite sombreado de malla. Se omitió el %1$d%% del dibujo y faltan modelos. Cambiar de controlador podría no ayudar.
 This app version does not include this game. Install an app version that includes it.	Esta versión no admite el juego. Instala una versión compatible.
+This build has no frame rate cap.	Esta compilación no limita los FPS.
+This controller cannot rumble.	Este mando no admite vibración.
+This device	Este dispositivo
+This device has no browser.	Este dispositivo no tiene navegador.
+This driver targets %1$s. Your GPU is %2$s. Games may fail to start. You can switch back to the system driver.	Controlador para %1$s. Tu GPU es %2$s. Los juegos podrían no iniciarse. Puedes volver al controlador del sistema.
 This folder is not there now (an SD card that is out, say). Its games come back when it is.	Carpeta no disponible. Los juegos reaparecerán al reconectar el almacenamiento.
 This game	Este juego
+This game changes its frame rate only at its next start, so there is nothing to move now.	Los FPS solo se pueden cambiar al reiniciar.
+This game has a Button mapping of its own. Here you change the controller's buttons for every game; in this game they go over the game's.	Esta asignación global prevalece sobre la del juego.
 This game has no save yet.	Aún no hay partidas guardadas.
+This game picks its own frame rate.	El juego controla los FPS.
+This game runs only at its own frame rate, so there is nothing to move.	Este juego usa sus propios FPS fijos.
 This game stops at startup with Android's fonts. Add your firmware first (Settings › Console › Firmware), then play.	El juego se detiene al usar las fuentes de Android. Añade tu firmware en Ajustes › Consola › Firmware antes de jugar.
 This game version is untested.	Esta versión del juego no se ha probado.
 This game's newest run or build	Última ejecución o compilación del juego
+This game: use the global layout on this screen.	Este juego: usar el diseño global en esta pantalla.
 This goes on without the check that stopped it. The game may not start, may crash, or may draw parts wrongly or not at all. It has not been tested this way. Your game files and saves are not changed.	Si continúas, se omitirá la comprobación que falló. El juego no se ha probado así. Puede que no se inicie, se cierre inesperadamente o muestre gráficos incorrectos o incompletos. Los archivos del juego y las partidas guardadas no se modificarán.
+This save belongs to %1$s.	Esta partida pertenece a %1$s.
+This source has no driver zips in its releases.	Esta fuente no tiene controladores ZIP.
 This step finishes automatically.	Este paso termina automáticamente.
+This version of the app has no frame rate cap.	Esta versión no limita los FPS.
 Throttle dot (green / yellow / red)	Indicador de limitación (verde, amarillo o rojo)
+Time	Tiempo
 Time of day	Hora del día
 Title ID	ID del título
+Today	Hoy
 Too high a limit lets Android kill the game.	Si el límite es demasiado alto, Android puede cerrar el juego.
 Top	Arriba
+Top button	Botón superior
 Top center	Arriba al centro
 Touch	Táctil
+Try	Probar
 Try again	Volver a intentar
 Try anyway	Intentar de todos modos
+Try anyway?	¿Intentarlo igualmente?
 Try this if generated frames look bad when the game runs slowly (raise it); 0 always generates.	Sube este valor si los fotogramas generados se ven mal a pocos FPS. Con 0 siempre se generan.
 Try this if textures reload and stutter although the phone has free memory (Off gives the older behaviour).	Si hay memoria libre y las texturas se recargan con tirones, desactiva esta opción para recuperar el comportamiento anterior.
 Try this if the game is killed for memory (lower it) or textures keep reloading (raise it).	Baja el límite si el juego se cierra por falta de memoria. Súbelo si las texturas se recargan constantemente.
@@ -874,14 +1388,27 @@ Turn ADB control on?	¿Activar el control ADB?
 Turn off	Desactivar
 Turn on	Activar
 Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it, while amiibo is on, and keeps it on this device. Off, the app downloads nothing for amiibo and shows its own card.	Descarga y guarda imágenes de AmiiboAPI en GitHub al verlas. Desactivado, solo usa tarjetas locales.
+Turnip builds and Qualcomm's own drivers, most of them for Adreno 8xx.	Turnip y Qualcomm, principalmente para Adreno 8xx.
+Turnip builds for Adreno, including an edition tuned for Snapdragon 8 Gen 2.	Turnip para Adreno, con versión para Snapdragon 8 Gen 2.
+Turnip builds, and Qualcomm's own drivers taken from other devices.	Turnip y controladores Qualcomm de otros dispositivos.
+Turnip built from Mesa every two weeks, with builds for some phones' quirks.	Turnip de Mesa cada dos semanas, con variantes por dispositivo.
+Turnip test builds aimed at Adreno 8xx. Its author calls them unstable.	Turnip de prueba para Adreno 8xx. El autor indica que es inestable.
+Turnip, the open Mesa driver, in one build for Adreno 6xx, 7xx and 8xx.	Turnip de Mesa para Adreno 6xx, 7xx y 8xx.
 Two menus	Dos menús
+Unavailable for this game	No disponible en este juego
+Undo	Deshacer
 Unknown	Desconocido
+Unknown until the first run	Se sabrá al iniciar
 Unpacking	Descomprimiendo
 Unsaved progress is lost. The log stays for Share log.	Perderás el progreso sin guardar. Podrás compartir el registro más tarde.
 Untested	Sin probar
 Untested game version	Versión del juego sin probar
 Untested game version, building it anyway	Compilando una versión del juego sin probar
+Untested on this game: it may look wrong or not start; pick Fit to go back.	Sin probar. Si falla la imagen o el inicio, vuelve a Ajustar.
 Untested: it may not start or may crash. Play asks first.	Versión sin probar. El juego podría no iniciarse o cerrarse inesperadamente. Se pedirá confirmación antes de jugar.
+Unverified	Sin verificar
+Up next	A continuación
+Up to date	Actualizado
 Up to four	Hasta cuatro
 Update	Actualizar
 Update %1$s	Actualización %1$s
@@ -896,27 +1423,42 @@ Use Download	Usar Descargas
 Use fast cores	Usar núcleos rápidos
 Use recommended	Usar ajustes recomendados
 Use the Games folder	Usar la carpeta Games
+Used as it is	Se usa tal cual
 Used by games and companions. Missing characters in Android's fonts can prevent a game from starting.	Los juegos y complementos usan estas fuentes. Si faltan caracteres en Android, el juego puede no arrancar.
 Users	Usuarios
 Users, Miis and amiibo	Usuarios, Mii y amiibo
 Version	Versión
+Versions	Versiones
+Versions…	Versiones…
 Vibrate on each step	Vibrar en cada paso
 View	Vista
+Waiting	En espera
 Waiting for another game's build to finish	Esperando a que termine la compilación de otro juego
 Waiting for file access	Esperando acceso a archivos
+Waiting for file access: allow All files access for the app, and the firmware is read.	Permite el acceso a todos los archivos para leer el firmware.
+Waiting for the charger	Esperando el cargador
+Waiting for the night	Esperando el horario nocturno
 Waiting to build	En espera de compilación
+Waiting: a game is running	Esperando a que termine el juego
+Waiting: the battery is low	En espera por batería baja
+Waiting: the phone is hot	Esperando a que se enfríe el dispositivo
+Weak	Débil
 Website	Sitio web
 Welcome	Bienvenido
+What Peanuts keeps for this controller	Configuración guardada
 What a connected TV or monitor shows. System leaves it to Android and the device, as for any app. Play on the TV starts a game full screen there, and the screen it left goes black.	Deja la pantalla externa a Android o juega a pantalla completa en la TV con la pantalla local en negro.
 What each screen shows, where the companion goes, and when the screen stays on.	Contenido de cada pantalla, ubicación del complemento y cuándo mantener la pantalla activa.
 What games find on a console of their own: its keys, its firmware and its clock.	Claves, firmware y reloj de la consola emulada.
+What helps	Soluciones
 What is in the folder?	¿Qué contiene la carpeta?
 What is new in %1$s	Novedades de %1$s
 What the game's GPU timestamps measure. Per segment lets its dynamic resolution see the real GPU time.	Elige cómo medir el tiempo de GPU. Por segmento permite ajustar la resolución al tiempo real de la GPU.
 What the game's GPU timestamps measure: per segment lets its dynamic resolution see the real GPU time	La medición por segmento permite adaptar la resolución al tiempo real de la GPU
 What the second screen shows while you play a game that has no companion: Android's own screen, the game's live stats, or its cover. The stats page's gear picks what it shows and its OLED guards.	Sin complemento, muestra Android, estadísticas o portada. El engranaje ajusta datos y protección OLED.
 What's new	Novedades
+When two mods that are on have the same file, the one higher in the list wins.	Si dos mods usan el mismo archivo, gana el que está más arriba.
 When you come back to the game from another app, it waits paused until a tap.	Al volver desde otra aplicación, el juego sigue en pausa hasta que toques la pantalla.
+Where and how	Ubicación y método
 Where are your games?	¿Dónde están tus juegos?
 Where every game's save goes, for a sync app such as Syncthing	Partidas para sincronizar con Syncthing o similares
 Where new builds are written, on the phone or on an SD card. The first folder is the default, and a game page can pick another.	Guarda compilaciones en el dispositivo o la SD. La primera carpeta es la predeterminada. Puedes cambiarla por juego.
@@ -934,14 +1476,23 @@ Window and 3D picture together; lower is faster and softer. In a running game th
 With bottom stats	Con estadísticas abajo
 Working	Procesando
 Wrong version	Versión incompatible
+Xbox layout	Diseño Xbox
+Xbox: A at the bottom	Xbox: A abajo
 Yes	Sí
+Yesterday	Ayer
+You can keep playing without updating. Rebuilding shaders with the new translator may take a long time. Keep the device charging.	Puedes jugar sin actualizar. Regenerar los sombreadores puede tardar. Mantén el dispositivo cargando.
 Your amiibo and every one this game uses: what each does here, the game's data on it, and Import.	Tus amiibo y los compatibles, sus funciones, datos del juego e importación.
+Your choice applies to games using the app default.	Se aplica a juegos con el controlador predeterminado.
+Your choice applies to this game on its next start.	Se aplica al volver a iniciar este juego.
 Your console's firmware, from a folder or a .zip. The app takes its fonts and Mii parts from it. Use the same version as your keys.	Importa fuentes y componentes Mii del firmware en carpeta o ZIP. Usa la versión de las claves.
 Your console's prod.keys. The app needs them to read inside NSP and XCI files and to build a game. They stay inside the app.	La app conserva prod.keys para leer NSP y XCI y compilar juegos.
+Your game files and saves do not change.	Los archivos y las partidas no cambian.
 Your games	Tus juegos
 Your games are ready to play	Tus juegos están listos
 Your games are set up	Juegos configurados
+Your games show on Home now. Anything here can be changed later in Settings.	Tus juegos aparecen en Inicio. Puedes cambiar todo en Ajustes.
 Your own Switch games, built for this device. Four short steps: file access, your keys, your firmware, your games.	Prepara tus juegos de Switch en cuatro pasos. Configura el acceso a archivos, las claves, el firmware y los juegos.
+Your own values stay: change any setting below.	Se conservan tus valores. Puedes ajustarlos abajo.
 Your play time, the newest log for a bug report, and the game's details.	Tiempo de juego, último registro para informar de errores y detalles del juego.
 Zip file	Archivo ZIP
 [PEANUTS] `=<r>` or `=<l>,<r>` (Android, default 0) radial anti-deadzone applied past `DM_PAD_DEADZONE`, mapping `(m - dz) / (1 - dz)` into `[anti_dz, 1]` (`input_map.c`)	Tras DM_PAD_DEADZONE, ajusta la salida entre el mínimo indicado y 1. Un valor o dos separados por coma para izquierda y derecha. Por defecto 0.
@@ -955,7 +1506,11 @@ Zip file	Archivo ZIP
 amiibo pictures	Imágenes de amiibo
 buttons as in Settings	botones según ajustes
 in progress	en curso
+motion no	Sin movimiento
+motion yes	Con movimiento
+no buttons moved	Sin cambios
 not a console language, so English (US)	idioma no compatible, se usa inglés (EE. UU.)
+nothing	Sin asignar
 own buttons	botones personalizados
 prod.keys added	prod.keys añadido
 prod.keys is in the app (%1$d bytes)	prod.keys importado (%1$d bytes)

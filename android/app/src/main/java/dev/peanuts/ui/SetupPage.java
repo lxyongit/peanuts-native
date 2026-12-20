@@ -28,7 +28,6 @@ import dev.peanuts.setup.SetupSteps.Step;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * The first-run setup, a page of its own on Home in place of the library (Library.render) until a game folder is set and the setup has ended. The app's
@@ -247,7 +246,7 @@ final class SetupPage {
         b.append('|').append(st.keys).append(st.firmware).append(st.keysLater).append(st.firmwareLater).append(keysRejected).append(Environment.isExternalStorageManager());
         b.append('|').append(LibrarySettings.firmwareState()).append('|').append(PeanutsPrefs.firmwareDir(a));
         for (FolderKind k : new FolderKind[] {FolderKinds.GAMES, FolderKinds.ADDONS})
-            for (String d : k.list(a)) b.append('|').append(k.key).append(':').append(d).append('=').append(holds(k, d));
+            for (String d : k.list(a)) b.append('|').append(k.key).append(':').append(d).append('=').append(holds(a, k, d));
         b.append('|').append(gamesFound());
         Library lib = Library.now();
         if (s == Step.DONE) b.append('|').append(lib != null && lib.scanningNow());
@@ -554,10 +553,10 @@ final class SetupPage {
         }
         for (FolderKind k : new FolderKind[] {FolderKinds.GAMES, FolderKinds.ADDONS}) {
             for (String d : k.list(a)) {
-                String held = holds(k, d);
-                View c = chip(a, k.icon, shortPath(d), held, Chip.NORMAL, v -> LibraryFolders.folderSheet(a, k, d));
+                String held = holds(a, k, d);
+                View c = chip(a, k.icon, shortPath(a, d), held, Chip.NORMAL, v -> LibraryFolders.folderSheet(a, k, d));
                 c.setTag("folder:" + d);
-                c.setContentDescription(k.title + ", " + d + (held != null ? ", " + held : ""));
+                c.setContentDescription(UiText.label(a, k.title) + ", " + d + (held != null ? ", " + held : ""));
                 chips.addView(c);
             }
         }
@@ -678,10 +677,10 @@ final class SetupPage {
             case WELCOME:
                 e.title = "Welcome"; e.place = "Set up";
                 e.text = "Four steps, about a minute. Everything can be changed later in Settings.";
-                e.rows.add(new CharSequence[] {"File access", "Step 1"});
-                e.rows.add(new CharSequence[] {"Keys", "Step 2"});
-                e.rows.add(new CharSequence[] {"Firmware", "Step 3"});
-                e.rows.add(new CharSequence[] {"Your games", "Step 4"});
+                e.rows.add(new CharSequence[] {"File access", UiText.format(a, "Step %1$d", 1)});
+                e.rows.add(new CharSequence[] {"Keys", UiText.format(a, "Step %1$d", 2)});
+                e.rows.add(new CharSequence[] {"Firmware", UiText.format(a, "Step %1$d", 3)});
+                e.rows.add(new CharSequence[] {"Your games", UiText.format(a, "Step %1$d", 4)});
                 e.keys.add(new String[] {"A", "Set up"});
                 break;
             case ACCESS:
@@ -846,12 +845,12 @@ final class SetupPage {
     }
 
     /** A folder's path in a chip: the volume as a word (an SD card's ID says nothing), the rest as it is */
-    static String shortPath(String path) {
+    static String shortPath(Activity a, String path) {
         String p = FolderList.clean(path);
         if (p == null) return "";
-        if (p.startsWith("/storage/emulated/0")) return "Phone" + p.substring("/storage/emulated/0".length());
+        if (p.startsWith("/storage/emulated/0")) return UiText.label(a, "Phone") + p.substring("/storage/emulated/0".length());
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("/storage/[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}(.*)").matcher(p);
-        if (m.matches()) return "SD card" + m.group(1);
+        if (m.matches()) return UiText.label(a, "SD card") + m.group(1);
         return p;
     }
 
@@ -861,7 +860,7 @@ final class SetupPage {
     }
 
     /** What the library found in a folder ("6 games", "4 updates, 2 DLC"), null before the scan has */
-    private static String holds(FolderKind k, String path) {
+    private static String holds(Activity a, FolderKind k, String path) {
         List<LibraryScanner.Title> titles = Library.titlesNow();
         if (titles == null || !Library.scannedOnce()) return null;
         List<String> one = java.util.Collections.singletonList(path);
@@ -873,12 +872,10 @@ final class SetupPage {
         }
         if (k == FolderKinds.ADDONS) {
             if (updates == 0 && dlc == 0) return null;
-            return updates == 0 ? dlc + " DLC" : dlc == 0 ? count(updates, "update") : count(updates, "update") + ", " + dlc + " DLC";
+            return UiText.label(a, "Updates") + ": " + updates + " · DLC: " + dlc;
         }
         return String.valueOf(games);
     }
-
-    private static String count(int n, String what) { return String.format(Locale.ROOT, "%d %s%s", n, what, n == 1 ? "" : "s"); }
 
     /** Chips side by side, on as many lines as they need */
     private static final class Flow extends ViewGroup {

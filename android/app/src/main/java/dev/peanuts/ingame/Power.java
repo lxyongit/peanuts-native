@@ -1,5 +1,7 @@
 package dev.peanuts.ingame;
 
+import dev.peanuts.ui.UiText;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
@@ -98,19 +100,21 @@ public final class Power {
     public static String line(Context c) {
         float w = Session.watts();
         int left = Session.minutesLeft();
-        StringBuilder s = new StringBuilder();
-        if (Session.charging()) s.append("Charging.");
-        else if (!Float.isNaN(w)) s.append(String.format(java.util.Locale.ROOT, "Now %.1f W", w)).append(left > 0 ? ", about " + dev.peanuts.ui.GameStats.duration(left) + " left." : ".");
-        else if (left > 0) s.append("About ").append(dev.peanuts.ui.GameStats.duration(left)).append(" left.");
-        int cur = caps == null ? -1 : caps.current();
-        String at = cur == 0 ? "the game's own rate" : cur + " fps";
-        if (goal > 0 && cur >= 0) {
-            long l = left();
-            if (l <= 0) s.append(s.length() > 0 ? " " : "").append("The time to play for is over; the cap stays at ").append(at).append('.');
-            else s.append(s.length() > 0 ? " " : "").append("To last another ").append(dev.peanuts.ui.GameStats.duration((int) Math.ceil(l / 60_000.0))).append(", Peanuts holds ").append(at).append('.');
-        } else if (cur >= 0) {
-            s.append(s.length() > 0 ? " " : "").append("Frame rate cap: ").append(at).append('.');
+        java.util.List<String> parts = new java.util.ArrayList<>();
+        if (Session.charging()) parts.add(UiText.label(c, "Charging"));
+        else {
+            if (!Float.isNaN(w)) parts.add(UiText.label(c, "Now") + ": " + String.format(java.util.Locale.ROOT, "%.1f W", w));
+            if (left > 0) parts.add(UiText.format(c, "About %1$d min left", left));
         }
-        return s.toString();
+        int cur = caps == null ? -1 : caps.current();
+        if (cur >= 0) {
+            if (goal > 0) {
+                long ms = left();
+                parts.add(ms <= 0 ? UiText.label(c, "Play time reached") :
+                        UiText.format(c, "Target time left: %1$d min", (long) Math.ceil(ms / 60000.0)));
+            }
+            parts.add(UiText.label(c, "Frame rate cap") + ": " + (cur == 0 ? UiText.label(c, "Game owned") : cur + " fps"));
+        }
+        return String.join(" · ", parts);
     }
 }

@@ -1,5 +1,7 @@
 package dev.peanuts.controllers;
 
+import dev.peanuts.ui.UiText;
+
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -125,12 +127,13 @@ public final class JoinScreen extends FrameLayout {
         shown = raw + touchOffered;
         this.touchOffered = touchOffered;
         Context c = getContext();
-        sub.setText(s.wants(game));
+        String title = game == null || game.trim().isEmpty() || game.equals("null") ? UiText.label(c, "This game") : game;
+        sub.setText(title + " · " + UiText.label(c, "Players") + ": " + (s.min == s.max ? s.max : Math.max(1, s.min) + "–" + s.max));
         how.setText(s.how());
         boolean can = s.canEnd;
         String missing = s.missing();
         cont.setEnabled(can);
-        cont.setText(can || missing == null ? "Continue" : missing);
+        cont.setText(can || missing == null ? "Continue" : UiText.format(c, "Players still needed: %1$d", Math.max(1, s.min) - s.joined()));
         cont.setBackground(Look.round(can ? Look.YELLOW : Look.CHIP, Look.dp(c, 999)));
         cont.setTextColor(can ? Look.ON_YELLOW : Look.QUIET);
         cont.setCompoundDrawablesRelative(can ? glyph(c, "A", true) : null, null, null, null);
@@ -305,7 +308,7 @@ public final class JoinScreen extends FrameLayout {
     }
 
     private static TextView text(Context c, String s, float sp, int colour, boolean bold) {
-        TextView t = new TextView(c);
+        TextView t = new UiText.Label(c);
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(colour);

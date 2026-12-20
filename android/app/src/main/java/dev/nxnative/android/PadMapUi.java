@@ -1,5 +1,7 @@
 package dev.nxnative.android;
 
+import dev.peanuts.ui.UiText;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.view.InputDevice;
@@ -27,24 +29,28 @@ final class PadMapUi {
     /** Game settings › Button mapping: this game's own; Reset follows Settings again */
     static void forGame(Activity a, Game g, Runnable done) {
         String id = g.titleId;
-        edit(a, "Button mapping · " + g.name, "For " + g.name + " only, from its next start. Reset: back to Settings' mapping.", Prefs.padMap(a, id),
+        edit(a, "Button mapping · " + g.name, UiText.format(a, "For %1$s only. Restart to apply. Reset restores the global mapping.", g.name), Prefs.padMap(a, id),
                 0 /* PEANUTS: Xbox button label swap removed */, spec -> { Prefs.padMap(a, id, spec); done.run(); }, "Reset to default", () -> { Prefs.padMap(a, id, null); done.run(); });
     }
 
     /** The value a settings row shows */
     static String label(Activity a, String titleId) {
-        if (titleId == null) return PadMap.summary(Prefs.padMap(a));
-        return PadMap.gameLabel(Prefs.ownPadMap(a, titleId), Prefs.padMap(a, titleId));
+        String spec = titleId == null ? Prefs.padMap(a) : Prefs.padMap(a, titleId);
+        boolean inherited = titleId != null && !Prefs.ownPadMap(a, titleId);
+        int changes = spec == null || spec.isEmpty() ? 0 : PadMap.changedCount(spec);
+        String value = changes > 0 ? UiText.format(a, "Remapped buttons: %1$d", changes)
+                : UiText.label(a, spec == null || spec.isEmpty() ? (inherited ? "no buttons moved" : "Default") : "Custom (as the default)");
+        return inherited ? UiText.label(a, "As in Settings") + ": " + value : value;
     }
 
     private static void edit(Activity a, String title, String note, String spec, int labelled, Consumer<String> save, String resetName, Runnable reset) {
         PadMap m = PadMap.parse(spec, labelled);
         dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(a);
-        box.text(note + " Tap a Switch button, then press the controller button for it.");
+        box.text(UiText.label(a, note) + " " + UiText.label(a, "Tap a Switch button, then press the controller button for it."));
         Ui.Setting[] rows = new Ui.Setting[PadMap.SWITCH.length];
         Runnable refresh = () -> { for (int sw : PadMap.EDIT_ORDER) rows[sw].value("Controller: " + m.pressedBy(sw)); };
         for (int sw : PadMap.EDIT_ORDER) {
-            rows[sw] = new Ui.Setting(a, "🎮", "Switch " + PadMap.SWITCH_NAMES[sw], v -> capture(a, sw, src -> { m.assign(src, sw); refresh.run(); })).chevron(a);
+            rows[sw] = new Ui.Setting(a, "🎮", "Switch " + UiText.label(a, PadMap.SWITCH_NAMES[sw]), v -> capture(a, sw, src -> { m.assign(src, sw); refresh.run(); })).chevron(a);
             box.row(rows[sw].view);
         }
         refresh.run();
@@ -55,12 +61,12 @@ final class PadMapUi {
     /** Waits for one controller button (a key, an analog trigger past half way, or the hat) and hands its source on; Back or Cancel ends it */
     private static void capture(Activity a, int sw, java.util.function.IntConsumer picked) {
         FrameLayout f = new FrameLayout(a);
-        TextView t = Ui.small(a, "Press the controller button for Switch " + PadMap.SWITCH_NAMES[sw] + ".");
+        TextView t = Ui.small(a, UiText.format(a, "Press the controller button for Switch %1$s.", UiText.label(a, PadMap.SWITCH_NAMES[sw])));
         t.setTextSize(16);
         f.addView(t);
         f.setFocusable(true);
         f.setFocusableInTouchMode(true);
-        AlertDialog d = Ui.sheet(a, "Switch " + PadMap.SWITCH_NAMES[sw], f).setNegativeButton("Cancel", null).create();
+        AlertDialog d = Ui.sheet(a, "Switch " + UiText.label(a, PadMap.SWITCH_NAMES[sw]), f).setNegativeButton("Cancel", null).create();
         boolean[] done = {false};
         java.util.function.IntConsumer take = src -> {
             if (done[0] || src < 0) return;
